@@ -1,4 +1,4 @@
-console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{constructor(){this.eventListeners=new Map}generateSearchResultsHTML(e,t,s){return s?`
+console.log("Vinted Messages UI Utils скачать");class VintedMessagesUIUtils{constructor(){this.eventListeners=new Map}generateSearchResultsHTML(e,t,s){return s?`
                 <div class="vd-search-loading">
                     <div class="vd-spinner"></div>
                     <p>Поиск продолжается...</p>
@@ -7,7 +7,7 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
                 <div class="vd-no-search-results">
                     <div class="vd-empty-icon">🔍</div>
                     <h4>Результаты не найдены</h4>
-                    <p>Für "${this.escapeHtml(t)}" wurden keine Ergebnisse gefunden.</p>
+                    <p>Для${this.escapeHtml(t)}«Результатов не найдено».</p>
                 </div>
             `:0<e.length?`
                 <div class="vd-search-results">
@@ -25,7 +25,7 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
                  title="Нажмите, чтобы открыть">
                 <div class="vd-search-result-header">
                     <span class="vd-search-result-type">${{conversation:"Unterhaltung",message:"Сообщение",user:"Benutzer"}[e.type]}</span>
-                    <span class="vd-search-result-score">Relevanz: ${Math.round(e.score)}</span>
+                    <span class="vd-search-result-score">Релеванц: ${Math.round(e.score)}</span>
                 </div>
                 
                 <div class="vd-search-result-content">
@@ -43,11 +43,11 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
             </div>
         `}getSearchResultTitle(e){switch(e.type){case"user":return this.escapeHtml(e.login);case"message":return this.escapeHtml(e.conversationTitle);default:return this.escapeHtml(e.title)}}getSearchResultMeta(e){return"message"===e.type?`
                 <div class="vd-search-result-meta">
-                    <span>Von: ${this.escapeHtml(e.user)} • ${this.formatDate(e.timestamp)}</span>
+                    <span>Из: ${this.escapeHtml(e.user)} • ${this.formatDate(e.timestamp)}</span>
                 </div>
             `:"user"===e.type?`
                 <div class="vd-search-result-meta">
-                    <span>${e.conversationsCount} Unterhaltungen</span>
+                    <span>${e.conversationsCount} Разговоры</span>
                     ${e.location?`• <span>${this.escapeHtml(e.location)}</span>`:""}
                 </div>
             `:""}generateConversationsHTML(e,t){return 0===e.length?this.generateEmptyConversationsHTML():e.map(e=>this.createConversationItemHTML(e,t)).join("")}createConversationItemHTML(e,t){var s=e.opposite_user,a=t===e.id,n=e.unread,i=new Date(e.updated_at),t=this.getTimeAgo(i),i=this.getUserAvatarUrl(s);return`
@@ -106,7 +106,7 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
             <div class="vd-messages-actions">
                 <button class="vd-btn vd-btn-secondary" data-action="view-profile" 
                         data-user-id="${e.id}">
-                    Profil anzeigen
+                    Показать профиль
                 </button>
             </div>
         `}generateMessageListHTML(e,t,s){return e.length?e.map(e=>this.createMessageHTML(e,t,s)).join(""):`
@@ -134,7 +134,7 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
             </div>
         `}generateReplyAreaHTML(e){return!1===e?.allow_reply?`
                 <div class="vd-message-reply-disabled">
-                    Antworten sind in dieser Unterhaltung nicht möglich.
+                    Ответов в этом разговоре не может быть.
                 </div>
             `:`
             <div class="vd-message-input-area">
@@ -153,7 +153,7 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
                     <button class="vd-btn vd-btn-primary" 
                             id="send-message-btn" 
                             disabled>
-                        Senden
+                        Отправить
                     </button>
                 </div>
             </div>
@@ -170,4 +170,4 @@ console.log("Vinted Messages UI Utils geladen");class VintedMessagesUIUtils{cons
                     <div class="vd-spinner"></div>
                     <p>Загрузка сообщений...</p>
                 </div>
-            `)}escapeHtml(e){if(!e)return"";const t=document.createElement("div");return t.textContent=e,t.innerHTML}escapeAttribute(e){return this.escapeHtml(e).replace(/"/g,"&quot;").replace(/'/g,"&#39;")}escapeRegex(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}getUserAvatarUrl(e){return e&&(e.photo?.thumbnails?.find(e=>"thumb100"===e.type)?.url||e.photo?.url)||"https://static.vinted.com/assets/no-photo/user-clothing/system-photo/default.png"}validateMessageInput(e){e=e.trim();return e?1e3<e.length?{valid:!1,error:"Сообщение слишком длинное (максимум 1000 символов)."}:{valid:!0,text:e}:{valid:!1,error:"Сообщение не может быть пустым."}}destroy(){this.removeAllEventListeners(),console.log("✅ Messages UI Utils bereinigt")}}
+            `)}escapeHtml(e){if(!e)return"";const t=document.createElement("div");return t.textContent=e,t.innerHTML}escapeAttribute(e){return this.escapeHtml(e).replace(/"/g,"&quot;").replace(/'/g,"&#39;")}escapeRegex(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}getUserAvatarUrl(e){return e&&(e.photo?.thumbnails?.find(e=>"thumb100"===e.type)?.url||e.photo?.url)||"https://static.vinted.com/assets/no-photo/user-clothing/system-photo/default.png"}validateMessageInput(e){e=e.trim();return e?1e3<e.length?{valid:!1,error:"Сообщение слишком длинное (максимум 1000 символов)."}:{valid:!0,text:e}:{valid:!1,error:"Сообщение не может быть пустым."}}destroy(){this.removeAllEventListeners(),console.log("Сообщения UI Utils Cleaned Up")}}

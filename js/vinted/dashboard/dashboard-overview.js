@@ -1,4 +1,4 @@
-console.log("Dashboard Overview Komponente - Vereinfacht geladen");class DashboardOverviewComponent{constructor(t,a){this.helper=t,this.templateManager=a,this.stats={templates:0,ads:0,messages:0}}async loadData(){try{await this.loadTemplateStats(),await this.loadAdsStats(),await this.loadMessagesStats()}catch(t){console.error("Fehler beim Laden der Overview-Daten:",t)}}generateHTML(){return`
+console.log("Dashboard Overview Component - упрощенная загрузка");class DashboardOverviewComponent{constructor(t,a){this.helper=t,this.templateManager=a,this.stats={templates:0,ads:0,messages:0}}async loadData(){try{await this.loadTemplateStats(),await this.loadAdsStats(),await this.loadMessagesStats()}catch(t){console.error("Fehler beim Laden der Overview-Daten:",t)}}generateHTML(){return`
             <div class="vinted-dashboard-overview">
                 <!-- Welcome Header -->
                 <div class="vd-welcome-header">

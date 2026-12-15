@@ -1,11 +1,11 @@
-class OnboardingModal{constructor(){this.modal=document.getElementById("onboardingModal"),this.modal?(this.STORAGE_KEY="onboarding.completed",this.STORAGE_KEY_CHECKLIST_HIDDEN="onboarding.checklist.hidden",this.currentStep=0,this.steps=this._buildSteps(),this.totalSteps=this.steps.length,this.stepCounter=document.getElementById("onboardingStepCounter"),this.progressBar=document.getElementById("onboardingProgressBar"),this.stepContent=document.getElementById("onboardingStepContent"),this.btnBack=document.getElementById("onboardingBtnBack"),this.btnNext=document.getElementById("onboardingBtnNext"),this.btnSkip=document.getElementById("onboardingBtnSkip"),this._registerEvents()):console.warn("[OnboardingModal] Element #onboardingModal nicht gefunden.")}_buildSteps(){const e=[{id:"welcome",forBusiness:!1,build:()=>this._stepWelcome()},{id:"login-account",forBusiness:!1,build:()=>this._stepLoginAccount()},{id:"plan-features",forBusiness:!1,build:()=>this._stepPlanFeatures()},{id:"dashboard-tour",forBusiness:!1,build:()=>this._stepDashboardTour()},{id:"profile-settings",forBusiness:!1,build:()=>this._stepProfileSettings()},{id:"inventar",forBusiness:!1,build:()=>this._stepInventar()},{id:"ai-creation",forBusiness:!1,build:()=>this._stepAiCreation()},{id:"cross-posting",forBusiness:!1,build:()=>this._stepCrossPosting()},{id:"backup",forBusiness:!1,build:()=>this._stepBackup()},{id:"integrations",forBusiness:!0,build:()=>this._stepIntegrations()},{id:"automation",forBusiness:!0,build:()=>this._stepAutomation()},{id:"help-billing",forBusiness:!1,build:()=>this._stepHelpBilling()},{id:"finish",forBusiness:!1,build:()=>this._stepFinish()}],i=!State.isPrivatePlan&&!State.basic;return e.filter(e=>!e.forBusiness||i)}async checkAndShow(){await Storage.get(this.STORAGE_KEY)||setTimeout(()=>this.show(),1500)}show(){this.modal&&(this.currentStep=0,this._renderStep(),$(this.modal).modal("show"),analytics("onboarding","show"))}async _complete(){await Storage.set(this.STORAGE_KEY,Date.now()),$(this.modal).modal("hide"),analytics("onboarding","completed")}async _skip(){await Storage.set(this.STORAGE_KEY,Date.now()),$(this.modal).modal("hide"),analytics("onboarding","skipped")}restart(){this.currentStep=0,this.steps=this._buildSteps(),this.totalSteps=this.steps.length,this._renderStep(),$(this.modal).modal("show"),analytics("onboarding","restart")}_goNext(){this.currentStep>=this.totalSteps-1?this._complete():(this.currentStep++,this._renderStep(),analytics("onboarding","step-"+this.steps[this.currentStep].id))}_goBack(){this.currentStep<=0||(this.currentStep--,this._renderStep())}_renderStep(){const e=this.steps[this.currentStep];this.stepCounter.textContent=`Schritt ${this.currentStep+1} von `+this.totalSteps;var i=(this.currentStep+1)/this.totalSteps*100;this.progressBar.style.width=i+"%",this.progressBar.setAttribute("aria-valuenow",Math.round(i)),this.stepContent.innerHTML=e.build(),this.btnBack.classList.toggle("d-none",0===this.currentStep),this.btnSkip.classList.toggle("d-none",0!==this.currentStep),this.currentStep===this.totalSteps-1?this.btnNext.innerHTML='<i class="bi bi-check-circle mr-1"></i> Los geht\'s!':this.btnNext.innerHTML='Weiter <i class="bi bi-arrow-right ml-1"></i>',"login-account"===e.id&&this._checkKleinanzeigenLoginStatus(),this.stepContent.scrollTop=0}_registerEvents(){this.btnNext.addEventListener("click",()=>this._goNext()),this.btnBack.addEventListener("click",()=>this._goBack()),this.btnSkip.addEventListener("click",()=>this._skip()),this.stepContent.addEventListener("click",e=>{var i=e.target.closest("[data-onboarding-action]");if(i){e=i.dataset.onboardingAction;const n=i.dataset.onboardingTarget;if("section"===e){$(this.modal).modal("hide");const t=document.getElementById("v-pills-tabContent");t&&t.querySelectorAll(".tab-pane").forEach(e=>{e.classList.remove("show","active")});const s=document.getElementById(n);s&&s.classList.add("show","active"),window.location.hash=n,window.scrollTo({top:0,behavior:"instant"}),window.dashboardInstance?.renderSection&&window.dashboardInstance.renderSection(n)}else"settings"===e?($(this.modal).modal("hide"),setTimeout(()=>{const e=document.getElementById("openGeneralSettingsModal");e&&e.click(),n&&setTimeout(()=>{$(`#generalSettingsModal a[href="#${n}"]`).tab("show")},300)},300)):"external"===e&&window.open(n,"_blank")}}),$(this.modal).on("hidden.bs.modal",async()=>{await Storage.get(this.STORAGE_KEY)||(await Storage.set(this.STORAGE_KEY,Date.now()),analytics("onboarding","dismissed-via-close"))})}async _checkKleinanzeigenLoginStatus(){const i=document.getElementById("onboarding-ka-login-status");if(i)try{await getCSRF()?(i.innerHTML='<i class="bi bi-check-circle-fill text-success mr-2"></i>Du bist bei Kleinanzeigen.de eingeloggt!',i.classList.add("onboarding-status-success")):i.innerHTML='<i class="bi bi-exclamation-triangle-fill text-warning mr-2"></i>Du bist noch nicht bei Kleinanzeigen.de eingeloggt. Bitte in einem anderen Tab anmelden.'}catch(e){i.innerHTML='<i class="bi bi-exclamation-triangle-fill text-warning mr-2"></i>Login-Status konnte nicht geprüft werden.'}}_stepWelcome(){return`
+class OnboardingModal{constructor(){this.modal=document.getElementById("onboardingModal"),this.modal?(this.STORAGE_KEY="onboarding.completed",this.STORAGE_KEY_CHECKLIST_HIDDEN="onboarding.checklist.hidden",this.currentStep=0,this.steps=this._buildSteps(),this.totalSteps=this.steps.length,this.stepCounter=document.getElementById("onboardingStepCounter"),this.progressBar=document.getElementById("onboardingProgressBar"),this.stepContent=document.getElementById("onboardingStepContent"),this.btnBack=document.getElementById("onboardingBtnBack"),this.btnNext=document.getElementById("onboardingBtnNext"),this.btnSkip=document.getElementById("onboardingBtnSkip"),this._registerEvents()):console.warn("[OnboardingModal] Элемент #onboardingModal Не найдено.")}_buildSteps(){const e=[{id:"welcome",forBusiness:!1,build:()=>this._stepWelcome()},{id:"login-account",forBusiness:!1,build:()=>this._stepLoginAccount()},{id:"plan-features",forBusiness:!1,build:()=>this._stepPlanFeatures()},{id:"dashboard-tour",forBusiness:!1,build:()=>this._stepDashboardTour()},{id:"profile-settings",forBusiness:!1,build:()=>this._stepProfileSettings()},{id:"inventar",forBusiness:!1,build:()=>this._stepInventar()},{id:"ai-creation",forBusiness:!1,build:()=>this._stepAiCreation()},{id:"cross-posting",forBusiness:!1,build:()=>this._stepCrossPosting()},{id:"backup",forBusiness:!1,build:()=>this._stepBackup()},{id:"integrations",forBusiness:!0,build:()=>this._stepIntegrations()},{id:"automation",forBusiness:!0,build:()=>this._stepAutomation()},{id:"help-billing",forBusiness:!1,build:()=>this._stepHelpBilling()},{id:"finish",forBusiness:!1,build:()=>this._stepFinish()}],i=!State.isPrivatePlan&&!State.basic;return e.filter(e=>!e.forBusiness||i)}async checkAndShow(){await Storage.get(this.STORAGE_KEY)||setTimeout(()=>this.show(),1500)}show(){this.modal&&(this.currentStep=0,this._renderStep(),$(this.modal).modal("show"),analytics("onboarding","show"))}async _complete(){await Storage.set(this.STORAGE_KEY,Date.now()),$(this.modal).modal("hide"),analytics("onboarding","completed")}async _skip(){await Storage.set(this.STORAGE_KEY,Date.now()),$(this.modal).modal("hide"),analytics("onboarding","skipped")}restart(){this.currentStep=0,this.steps=this._buildSteps(),this.totalSteps=this.steps.length,this._renderStep(),$(this.modal).modal("show"),analytics("onboarding","restart")}_goNext(){this.currentStep>=this.totalSteps-1?this._complete():(this.currentStep++,this._renderStep(),analytics("onboarding","step-"+this.steps[this.currentStep].id))}_goBack(){this.currentStep<=0||(this.currentStep--,this._renderStep())}_renderStep(){const e=this.steps[this.currentStep];this.stepCounter.textContent=`Шаг вперед. ${this.currentStep+1} из `+this.totalSteps;var i=(this.currentStep+1)/this.totalSteps*100;this.progressBar.style.width=i+"%",this.progressBar.setAttribute("aria-valuenow",Math.round(i)),this.stepContent.innerHTML=e.build(),this.btnBack.classList.toggle("d-none",0===this.currentStep),this.btnSkip.classList.toggle("d-none",0!==this.currentStep),this.currentStep===this.totalSteps-1?this.btnNext.innerHTML='<i class="bi bi-check-circle mr-1"></i> Los geht\'s!':this.btnNext.innerHTML='Weiter <i class="bi bi-arrow-right ml-1"></i>',"login-account"===e.id&&this._checkKleinanzeigenLoginStatus(),this.stepContent.scrollTop=0}_registerEvents(){this.btnNext.addEventListener("click",()=>this._goNext()),this.btnBack.addEventListener("click",()=>this._goBack()),this.btnSkip.addEventListener("click",()=>this._skip()),this.stepContent.addEventListener("click",e=>{var i=e.target.closest("[data-onboarding-action]");if(i){e=i.dataset.onboardingAction;const n=i.dataset.onboardingTarget;if("section"===e){$(this.modal).modal("hide");const t=document.getElementById("v-pills-tabContent");t&&t.querySelectorAll(".tab-pane").forEach(e=>{e.classList.remove("show","active")});const s=document.getElementById(n);s&&s.classList.add("show","active"),window.location.hash=n,window.scrollTo({top:0,behavior:"instant"}),window.dashboardInstance?.renderSection&&window.dashboardInstance.renderSection(n)}else"settings"===e?($(this.modal).modal("hide"),setTimeout(()=>{const e=document.getElementById("openGeneralSettingsModal");e&&e.click(),n&&setTimeout(()=>{$(`#generalSettingsModal a[href="#${n}"]`).tab("show")},300)},300)):"external"===e&&window.open(n,"_blank")}}),$(this.modal).on("hidden.bs.modal",async()=>{await Storage.get(this.STORAGE_KEY)||(await Storage.set(this.STORAGE_KEY,Date.now()),analytics("onboarding","dismissed-via-close"))})}async _checkKleinanzeigenLoginStatus(){const i=document.getElementById("onboarding-ka-login-status");if(i)try{await getCSRF()?(i.innerHTML='<i class="bi bi-check-circle-fill text-success mr-2"></i>Вы зарегистрированы на сайте Kleinanzeigen.de!',i.classList.add("onboarding-status-success")):i.innerHTML='<i class="bi bi-exclamation-triangle-fill text-warning mr-2"></i>Вы еще не вошли в Kleinanzeigen.de. Пожалуйста, зарегистрируйтесь на другой вкладке.'}catch(e){i.innerHTML='<i class="bi bi-exclamation-triangle-fill text-warning mr-2"></i>Статус входа проверить не удалось.'}}_stepWelcome(){return`
             <div class="onboarding-step">
                 <div class="onboarding-icon-large text-center">
-                    <img src="images/Logo.svg" alt="Logo" width="64" height="64">
+                    <img src="images/Logo.svg" alt="Логотип" width="64" height="64">
                 </div>
                 <h3 class="onboarding-step-title text-center">Добро пожаловать в Расширенные объявления!</h3>
                 <p class="onboarding-step-text text-center">
-                    Schön, dass du da bist! Dieses kurze Tutorial zeigt dir die wichtigsten Funktionen.
+                    Приятно, что вы там! это краткое руководство показывает вам самые важные функции.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -22,7 +22,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                     </div>
                 </div>
                 <p class="onboarding-time-hint mt-3 text-center">
-                    <i class="bi bi-clock mr-1"></i> Dauer: ca. 2-3 Minuten
+                    <i class="bi bi-clock mr-1"></i> Продолжительность: около 2-3 минут
                 </p>
             </div>
         `}_stepLoginAccount(){return`
@@ -32,7 +32,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Ваши два аккаунта</h3>
                 <p class="onboarding-step-text text-center">
-                    Es gibt <strong>два разных аккаунта</strong>, die du unterscheiden solltest:
+                    Есть: <strong>два разных аккаунта</strong>Те, которые вы должны различать:
                 </p>
                 <div class="row">
                     <div class="col-md-6">
@@ -40,7 +40,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                             <h5><i class="bi bi-key-fill mr-2 text-warning"></i>Активировать лицензию</h5>
                             <p>Ваш аккаунт в <strong>Classifieds-enhanced.de</strong>. Вы вводите свой адрес электронной почты и пароль один раз — это активирует вашу лицензию и разблокирует все забронированные функции.</p>
                             <a href="https://kleinanzeigen-enhanced.de/anleitung/lizenz-aktivieren/" target="_blank" class="text-warning small">
-                                <i class="bi bi-book mr-1"></i>Zur Anleitung →
+                                <i class="bi bi-book mr-1"></i>Наставление
                             </a>
                         </div>
                     </div>
@@ -52,14 +52,14 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                                 <div class="spinner-border spinner-border-sm text-warning mr-2" role="status">
                                     <span class="sr-only">Проверьте...</span>
                                 </div>
-                                Prüfe Login...
+                                Проверьте логин...
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="onboarding-hint mt-3">
                     <i class="bi bi-info-circle mr-1 text-warning"></i>
-                    Das Aktivieren der Lizenz ist <strong>необязательно</strong>. Ohne Konto stehen dir die kostenlosen Basisfunktionen zur Verfügung.
+                    Активация лицензии является <strong>необязательно</strong>Без учетной записи доступны бесплатные базовые функции.
                 </div>
             </div>
         `}_stepPlanFeatures(){var e=State.current||"Basic",i=State.maxTemplates||MAX_TEMPLATES_FREE;let n="";if(State.basic)n=`
@@ -67,13 +67,13 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                     <p>Вы используете это <strong>бесплатный базовый план</strong>. Благодаря этому вы можете:</p>
                     <ul class="onboarding-feature-list">
                         <li><i class="bi bi-check text-success mr-2"></i>Сохраняйте и управляйте объявлениями</li>
-                        <li><i class="bi bi-check text-success mr-2"></i>Bis zu ${i} Artikel im Inventar speichern</li>
+                        <li><i class="bi bi-check text-success mr-2"></i>Вплоть до ${i} Сохранить предметы в инвентаре</li>
                         <li><i class="bi bi-check text-success mr-2"></i>Создание текстовых шаблонов</li>
                         <li><i class="bi bi-check text-success mr-2"></i>Ручной кросспостинг</li>
                     </ul>
                     <p class="mt-3">
                         <a href="https://kleinanzeigen-enhanced.de/preise" target="_blank" class="text-warning">
-                            <i class="bi bi-arrow-up-circle mr-1"></i>Mehr Features mit einer Lizenz freischalten
+                            <i class="bi bi-arrow-up-circle mr-1"></i>Разблокировать больше функций с лицензией
                         </a>
                     </p>
                 </div>
@@ -81,7 +81,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 <div class="onboarding-plan-info">
                     <p>Ваш текущий план: <strong class="text-warning">${e}</strong></p>
                     <ul class="onboarding-feature-list">
-                        <li><i class="bi bi-check text-success mr-2"></i>Bis zu ${i} Artikel im Inventar</li>
+                        <li><i class="bi bi-check text-success mr-2"></i>Вплоть до ${i} Предметы в инвентаре</li>
                         ${t.join("")}
                     </ul>
                 </div>
@@ -100,7 +100,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Ваша панель управления</h3>
                 <p class="onboarding-step-text text-center">
-                    In der Seitenleiste links findest du die wichtigsten Bereiche:
+                    В боковой панели слева вы найдете наиболее важные области:
                 </p>
                 <div class="onboarding-nav-grid">
                     <div class="onboarding-nav-item">
@@ -140,8 +140,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Профиль и настройки</h3>
                 <p class="onboarding-step-text text-center">
-                    In den <strong>глобальные настройки</strong> (символ шестеренки вверху справа) вы найдете вкладку <strong>«Профиль»</strong>.
-                    Dort hinterlegst du deine Kontaktdaten, die automatisch beim Erstellen von Anzeigen verwendet werden.
+                    В этом <strong>глобальные настройки</strong> (символ шестеренки вверху справа) вы найдете вкладку <strong>«Профиль»</strong>Там вы будете хранить свою контактную информацию, которая будет использоваться автоматически при создании объявлений.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -159,7 +158,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <div class="onboarding-hint mt-3">
                     <i class="bi bi-lightbulb mr-1 text-warning"></i>
-                    Tipp: Fülle dein Profil gleich nach dem Onboarding aus &ndash; so sparst du dir die Eingabe bei jeder neuen Anzeige.
+                    Совет: Заполните свой профиль сразу после входа в систему, чтобы сохранить вход для каждого нового объявления.
                 </div>
             </div>
         `}_stepInventar(){return`
@@ -169,8 +168,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Инвентарь</h3>
                 <p class="onboarding-step-text text-center">
-                    Das Inventar ist das <strong>Центральная часть</strong> von Kleinanzeigen-Enhanced.
-                    Früher hieß es "Vorlagen" &ndash; jetzt findest du alles zentral im <strong>Инвентарь</strong>.
+                    Инвентаризация заключается в том, что <strong>Центральная часть</strong> Раньше это называлось «шаблоны» — теперь вы можете найти все в центре. <strong>Инвентарь</strong>.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -194,7 +192,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Реклама с помощью ИИ</h3>
                 <p class="onboarding-step-text text-center">
-                    Erstelle komplette Anzeigen in Sekunden &ndash; mit der integrierten <strong>Создание рекламы с помощью ИИ</strong>.
+                    Создавайте полную объявление за считанные секунды - с интегрированной <strong>Создание рекламы с помощью ИИ</strong>.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -213,12 +211,12 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 <div class="onboarding-info-box mt-3">
                     <div class="onboarding-info-item">
                         <i class="bi bi-coin mr-2 text-warning"></i>
-                        <span><strong>Кредиты:</strong> ${State.isPrivatePlan?"Dein Paket enthält monatliche Credits &ndash; z.&thinsp;B. 100 oder 200 je nach Lizenz. Die Credits werden für KI-Inserierungen und die Betrugserkennung genutzt.":"Dein Business-Paket enthält monatliche Credits entsprechend deiner Paketgröße (z.&thinsp;B. Business 100 = 100 Credits). Die Credits werden für KI-Inserierungen, Betrugserkennung und Shop-Übertragungen genutzt."}</span>
+                        <span><strong>Кредиты:</strong> ${State.isPrivatePlan?"Ваш пакет содержит ежемесячные кредиты - например, 100 или 200 в зависимости от лицензии.":"Ваш бизнес-пакет содержит ежемесячные кредиты в соответствии с размером вашего пакета (например, Business 100 = 100 кредитов)."}</span>
                     </div>
                 </div>
                 <div class="onboarding-hint mt-3">
                     <i class="bi bi-lightbulb mr-1 text-warning"></i>
-                    Du findest den Button "Mit KI inserieren" oben in der Menüleiste des Dashboards.
+                    Вы найдете кнопку «Реклама с ИИ» в верхней части панели меню приборной панели.
                 </div>
             </div>
         `}_stepCrossPosting(){return`
@@ -228,7 +226,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Кросс-постинг</h3>
                 <p class="onboarding-step-text text-center">
-                    Übertrage deine Anzeigen oder Artikel aus dem Inventar mit wenigen Klicks zu <strong>другие платформы</strong>.
+                    Перенесите свои объявления или статьи из инвентаря всего за несколько кликов. <strong>другие платформы</strong>.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -246,7 +244,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <div class="onboarding-hint mt-3">
                     <i class="bi bi-lightbulb mr-1 text-warning"></i>
-                    Tipp: Unter Einstellungen &rarr; Plattformen &rarr; „Sichtbare Marktplätze" legst du fest, welche Plattformen dir zum Übertragen angeboten werden &ndash; im Dashboard und auf kleinanzeigen.de.
+                    Совет: В разделе «Настройки» → Платформы → «Видимые рынки» вы указываете, какие платформы вам предлагаются для передачи — в панели инструментов и на Kleinanzeigen.de.
                 </div>
             </div>
         `}_stepBackup(){return`
@@ -256,7 +254,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Резервное копирование данных</h3>
                 <p class="onboarding-step-text text-center">
-                    Deine Daten &ndash; Artikel, Bilder, Einstellungen &ndash; werden <strong>локально в вашем браузере</strong> gespeichert.
+                    Ваши данные – статьи, фотографии, настройки – будут <strong>локально в вашем браузере</strong> Хранилище.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -270,7 +268,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <div class="onboarding-hint mt-3">
                     <i class="bi bi-lightbulb mr-1 text-warning"></i>
-                    Erstelle am besten gleich nach dem Einrichten dein erstes Backup &ndash; so bist du auf der sicheren Seite.
+                    Лучше всего создать свою первую резервную копию сразу после настройки - так что вы на безопасной стороне.
                 </div>
             </div>
         `}_stepIntegrations(){return`
@@ -280,7 +278,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Интеграции и импорт</h3>
                 <p class="onboarding-step-text text-center">
-                    Verbinde deinen Online-Shop und importiere Produkte automatisch.
+                    Подключите свой интернет-магазин и импортируйте товары автоматически.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -298,7 +296,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <div class="onboarding-hint mt-3">
                     <i class="bi bi-info-circle mr-1"></i>
-                    Tipp: Stelle sicher, dass Pop-ups im Browser erlaubt sind &ndash; das wird für die eBay-Authentifizierung benötigt.
+                    Совет: убедитесь, что всплывающие окна разрешены в браузере - это будет для вашего браузера. eBayТребуется аутентификация.
                 </div>
             </div>
         `}_stepAutomation(){return`
@@ -308,7 +306,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Автоматизация</h3>
                 <p class="onboarding-step-text text-center">
-                    Spare Zeit mit automatischen Funktionen.
+                    Экономьте время с автоматическими функциями.
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -332,7 +330,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Помощь, часто задаваемые вопросы и самообслуживание</h3>
                 <p class="onboarding-step-text text-center">
-                    Alles rund um Hilfe und deinen Account findest du zentral an einem Ort:
+                    Все о помощи и вашем аккаунте можно найти в одном месте:
                 </p>
                 <div class="onboarding-info-box">
                     <div class="onboarding-info-item">
@@ -345,7 +343,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                             <a href="https://kleinanzeigen-enhanced.de/nutzerwelt" target="_blank" class="text-warning">
                                 <strong>Вызовите мир пользователей</strong>
                             </a>
-                            &ndash; Rechnungen herunterladen, Abo verwalten oder kündigen
+                            Скачивать счета, управлять или отменять подписки
                         </span>
                     </div>
                     <div class="onboarding-info-item">
@@ -361,7 +359,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                 </div>
                 <h3 class="onboarding-step-title text-center">Все готово!</h3>
                 <p class="onboarding-step-text text-center">
-                    Du kannst jetzt loslegen. Klick die Schritte direkt an — die Tour startest du jederzeit über „Erste Schritte" auf der Startseite.
+                    Нажмите на шаги напрямую — вы можете начать тур в любое время через «Первые шаги» на главной странице.
                 </p>
                 <div class="onboarding-checklist-preview">
                     <h6 class="mb-3">Ваши первые шаги:</h6>

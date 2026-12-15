@@ -1,243 +1,244 @@
+// Русский словарь DataTables: https://datatables.net/plug-ins/i18n/Russian.html
 const dataTableLanguageDE = {
-    "emptyTable": "Keine Daten in der Tabelle vorhanden",
-    "info": "_START_ bis _END_ von _TOTAL_ Einträgen",
-    "infoEmpty": "Keine Daten vorhanden",
-    "infoFiltered": "(gefiltert von _MAX_ Einträgen)",
+    "emptyTable": "В таблице отсутствуют данные",
+    "info": "Записи с _START_ до _END_ из _TOTAL_ записей",
+    "infoEmpty": "Нет записей",
+    "infoFiltered": "(отфильтровано из _MAX_ записей)",
     "infoThousands": ".",
-    "loadingRecords": "Wird geladen ..",
-    "processing": "Bitte warten ..",
+    "loadingRecords": "Загрузка записей…",
+    "processing": "Обработка…",
     "paginate": {
-        "first": "Erste",
-        "next": "Nächste",
-        "last": "Letzte",
-        "previous": "Vorherige"
+        "first": "Первая",
+        "next": "Следующая",
+        "last": "Последняя",
+        "previous": "Предыдущая"
     },
     "aria": {
-        "sortAscending": ": aktivieren, um Spalte aufsteigend zu sortieren",
-        "sortDescending": ": aktivieren, um Spalte absteigend zu sortieren"
+        "sortAscending": ": активировать для сортировки столбца по возрастанию",
+        "sortDescending": ": активировать для сортировки столбца по убыванию"
     },
     "select": {
         "rows": {
-            "_": "%d Zeilen ausgewählt",
-            "1": "1 Zeile ausgewählt"
+            "1": "Выбрана одна запись",
+            "_": "Выбрано записей: %d"
         },
         "cells": {
-            "1": "1 Zelle ausgewählt",
-            "_": "%d Zellen ausgewählt"
+            "1": "Выбрана 1 ячейка",
+            "_": "Выбрано %d ячеек"
         },
         "columns": {
-            "1": "1 Spalte ausgewählt",
-            "_": "%d Spalten ausgewählt"
+            "1": "Выбран 1 столбец",
+            "_": "Выбрано %d столбцов"
         }
     },
     "buttons": {
-        "print": "Drucken",
-        "copy": "Kopieren",
-        "copyTitle": "In Zwischenablage kopieren",
+        "print": "Печать",
+        "copy": "Копировать",
+        "copyTitle": "Скопировать в буфер обмена",
         "copySuccess": {
-            "_": "%d Zeilen kopiert",
-            "1": "1 Zeile kopiert"
+            "1": "Строка скопирована в буфер обмена",
+            "_": "Скопировано %d строк в буфер обмена"
         },
-        "collection": "Aktionen <span class=\"ui-button-icon-primary ui-icon ui-icon-triangle-1-s\"><\/span>",
-        "colvis": "Spaltensichtbarkeit",
-        "colvisRestore": "Sichtbarkeit wiederherstellen",
+        "collection": "Действия <span class=\"ui-button-icon-primary ui-icon ui-icon-triangle-1-s\"></span>",
+        "colvis": "Видимость столбцов",
+        "colvisRestore": "Восстановить видимость",
         "csv": "CSV",
-        "excel": "Excel",
+        "excel": "Эксель",
         "pageLength": {
-            "-1": "Alle Zeilen anzeigen",
-            "1": "Zeige 1 Zeile",
-            "_": "Zeige %d Zeilen"
+            "1": "Показать 1 строку",
+            "-1": "Показать все строки",
+            "_": "Показать %d строк"
         },
         "pdf": "PDF",
-        "createState": "Ansicht erstellen",
-        "removeAllStates": "Alle Ansichten entfernen",
-        "removeState": "Entfernen",
-        "renameState": "Umbenennen",
-        "savedStates": "Gespeicherte Ansicht",
-        "stateRestore": "Ansicht %d",
-        "updateState": "Aktualisieren",
-        "copyKeys": "Taste <i>STRG&lt;\\\/i&gt; oder <i>⌘&lt;\\\/i&gt; + <i>C&lt;\\\/i&gt; drücken um die Tabelle<br \/>in den Zwischenspeicher zu kopieren.<br \/><br \/>Um den Vorgang abzubrechen, Nachricht anklicken oder Escape-Taste drücken.<\/i><\/i><\/i>"
+        "createState": "Создать состояние",
+        "removeAllStates": "Удалить все состояния",
+        "removeState": "Удалить",
+        "renameState": "Переименовать",
+        "savedStates": "Сохраненные состояния",
+        "stateRestore": "Состояние %d",
+        "updateState": "Обновить",
+        "copyKeys": "Нажмите <kbd>Ctrl</kbd> или <kbd>⌘</kbd> + <kbd>C</kbd>, чтобы скопировать таблицу. Чтобы отменить действие, нажмите <kbd>Esc</kbd> или щёлкните по этому сообщению."
     },
     "autoFill": {
-        "cancel": "Abbrechen",
-        "fill": "Alle Zellen mit <i>%d<i> füllen<\/i><\/i>",
-        "fillHorizontal": "Alle horizontalen Zellen füllen",
-        "fillVertical": "Alle vertikalen Zellen füllen",
-        "info": "Automatische Vervollständigung"
+        "cancel": "Отменить",
+        "fill": "Заполнить все ячейки значением <i>%d</i>",
+        "fillHorizontal": "Заполнить ячейки по горизонтали",
+        "fillVertical": "Заполнить ячейки по вертикали",
+        "info": "Информация"
     },
     "decimal": ",",
-    "search": "",
+    "search": "Поиск:",
     "searchBuilder": {
-        "add": "Bedingung hinzufügen",
+        "add": "Добавить условие",
         "button": {
-            "0": "Such-Baukasten",
-            "_": "Such-Baukasten (%d)"
+            "0": "Конструктор фильтров",
+            "_": "Конструктор фильтров (%d)"
         },
-        "condition": "Bedingung",
+        "condition": "Условие",
         "conditions": {
             "date": {
-                "after": "Nach",
-                "before": "Vor",
-                "between": "Zwischen",
-                "empty": "Leer",
-                "not": "Nicht",
-                "notBetween": "Nicht zwischen",
-                "notEmpty": "Nicht leer",
-                "equals": "Gleich"
+                "after": "После",
+                "before": "До",
+                "between": "Между",
+                "empty": "Пусто",
+                "not": "Не",
+                "notBetween": "Не между",
+                "notEmpty": "Не пусто",
+                "equals": "Равно"
             },
             "number": {
-                "between": "Zwischen",
-                "empty": "Leer",
-                "equals": "Entspricht",
-                "gt": "Größer als",
-                "gte": "Größer als oder gleich",
-                "lt": "Kleiner als",
-                "lte": "Kleiner als oder gleich",
-                "not": "Nicht",
-                "notBetween": "Nicht zwischen",
-                "notEmpty": "Nicht leer"
+                "between": "Между",
+                "empty": "Пусто",
+                "equals": "Равно",
+                "gt": "Больше чем",
+                "gte": "Больше, чем равно",
+                "lt": "Меньше чем",
+                "lte": "Меньше, чем равно",
+                "not": "Не",
+                "notBetween": "Не между ними",
+                "notEmpty": "Не пусто"
             },
             "string": {
-                "contains": "Beinhaltet",
-                "empty": "Leer",
-                "endsWith": "Endet mit",
-                "equals": "Entspricht",
-                "not": "Nicht",
-                "notEmpty": "Nicht leer",
-                "startsWith": "Startet mit",
-                "notContains": "enthält nicht",
-                "notStartsWith": "startet nicht mit",
-                "notEndsWith": "endet nicht mit"
+                "contains": "Содержит",
+                "empty": "Пусто",
+                "endsWith": "Заканчивается на",
+                "equals": "Равно",
+                "not": "Не",
+                "notEmpty": "Не пусто",
+                "startsWith": "Начинается с",
+                "notContains": "Не содержит",
+                "notStartsWith": "Не начинается на",
+                "notEndsWith": "Не заканчивается на"
             },
             "array": {
-                "equals": "ist gleich",
-                "empty": "ist leer",
-                "contains": "enthält",
-                "not": "ist ungleich",
-                "notEmpty": "ist nicht leer",
-                "without": "aber nicht"
+                "equals": "Равно",
+                "empty": "Пусто",
+                "contains": "Содержит",
+                "not": "Не равно",
+                "notEmpty": "Не пусто",
+                "without": "Без"
             }
         },
-        "data": "Daten",
-        "deleteTitle": "Filterregel entfernen",
-        "leftTitle": "Äußere Kriterien",
-        "rightTitle": "Innere Kriterien",
+        "data": "Данные",
+        "deleteTitle": "Удалить условие фильтрации",
+        "leftTitle": "Внешнее условие",
+        "rightTitle": "Внутреннее условие",
         "title": {
-            "0": "Such-Baukasten",
-            "_": "Such-Baukasten (%d)"
+            "0": "Конструктор фильтров",
+            "_": "Конструктор фильтров (%d)"
         },
-        "value": "Wert",
-        "clearAll": "Alle entfernen",
-        "logicAnd": "Und",
-        "logicOr": "Oder"
+        "value": "Значение",
+        "clearAll": "Очистить всё",
+        "logicAnd": "И",
+        "logicOr": "Или"
     },
     "searchPanes": {
-        "clearMessage": "Leeren",
+        "clearMessage": "Очистить всё",
         "collapse": {
-            "0": "Suchmasken",
-            "_": "Suchmasken (%d)"
+            "0": "Фильтры",
+            "_": "Фильтры (%d)"
         },
         "countFiltered": "{shown} ({total})",
-        "emptyPanes": "Keine Suchmasken",
-        "title": "Aktive Filter: %d",
-        "showMessage": "zeige Alle",
-        "collapseMessage": "Alle einklappen",
+        "emptyPanes": "Нет панелей поиска",
+        "title": "Фильтры активны - %d",
+        "showMessage": "Показать все",
+        "collapseMessage": "Скрыть все",
         "count": "{total}",
-        "loadMessage": "Lade Suchmasken .."
+        "loadMessage": "Загрузка панелей поиска"
     },
     "thousands": ".",
-    "zeroRecords": "Keine passenden Einträge gefunden",
-    "lengthMenu": "_MENU_ Zeilen anzeigen",
+    "zeroRecords": "Записи отсутствуют.",
+    "lengthMenu": "Показать _MENU_ записей",
     "datetime": {
-        "previous": "Vorher",
-        "next": "Nachher",
-        "hours": "Stunden",
-        "minutes": "Minuten",
-        "seconds": "Sekunden",
-        "unknown": "Unbekannt",
+        "previous": "Предыдущий",
+        "next": "Следующий",
+        "hours": "Часы",
+        "minutes": "Минуты",
+        "seconds": "Секунды",
+        "unknown": "Неизвестный",
         "weekdays": [
-            "Sonntag",
-            "Montag",
-            "Dienstag",
-            "Mittwoch",
-            "Donnerstag",
-            "Freitag",
-            "Samstag"
+            "Воскресенье",
+            "Понедельник",
+            "Вторник",
+            "Среда",
+            "Четверг",
+            "Пятница",
+            "Суббота"
         ],
         "months": [
-            "Januar",
-            "Februar",
-            "März",
-            "April",
-            "Mai",
-            "Juni",
-            "Juli",
-            "August",
-            "September",
-            "Oktober",
-            "November",
-            "Dezember"
+            "Январь",
+            "Февраль",
+            "Март",
+            "Апрель",
+            "Май",
+            "Июнь",
+            "Июль",
+            "Август",
+            "Сентябрь",
+            "Октябрь",
+            "Ноябрь",
+            "Декабрь"
         ]
     },
     "editor": {
-        "close": "Schließen",
+        "close": "Закрыть",
         "create": {
-            "button": "Neu",
-            "title": "Neuen Eintrag erstellen",
-            "submit": "Erstellen"
+            "button": "Новый",
+            "title": "Создать новую запись",
+            "submit": "Создать"
         },
         "remove": {
             "confirm": {
-                "_": "Sollen %d Zeilen gelöscht werden?",
-                "1": "Soll diese Zeile gelöscht werden?"
+                "1": "Вы точно хотите удалить 1 строку?",
+                "_": "Вы точно хотите удалить %d строк?"
             },
-            "button": "Entfernen",
-            "title": "Entfernen",
-            "submit": "Entfernen"
+            "button": "Удалить",
+            "title": "Удалить",
+            "submit": "Удалить"
         },
         "error": {
-            "system": "Ein Systemfehler ist aufgetreten"
+            "system": "Возникла системная ошибка (<a target=\"\\\" rel=\"nofollow\" href=\"\\\">Подробнее</a>)."
         },
         "multi": {
-            "title": "Mehrere Werte",
-            "restore": "Änderungen zurücksetzen",
-            "noMulti": "Dieses Feld kann nur einzeln bearbeitet werden, nicht als Teil einer Mengen-Änderung.",
-            "info": "Die ausgewählten Elemente enthalten mehrere Werte für dieses Feld. Um alle Elemente für dieses Feld zu bearbeiten und auf denselben Wert zu setzen, hier klicken oder tippen, andernfalls behalten diese ihre individuellen Werte bei."
+            "title": "Несколько значений",
+            "restore": "Отменить изменения",
+            "noMulti": "Это поле должно редактироваться отдельно, а не как часть группы",
+            "info": "Выбранные элементы содержат разные значения для этого входа. Чтобы отредактировать и установить для всех элементов этого ввода одинаковое значение, нажмите или коснитесь здесь, в противном случае они сохранят свои индивидуальные значения."
         },
         "edit": {
-            "button": "Bearbeiten",
-            "title": "Eintrag bearbeiten",
-            "submit": "Bearbeiten"
+            "button": "Изменить",
+            "title": "Изменить запись",
+            "submit": "Изменить"
         }
     },
-    "searchPlaceholder": "Suchen...",
+    "searchPlaceholder": "Что ищете?",
     "stateRestore": {
         "creationModal": {
-            "button": "Erstellen",
+            "button": "Создать",
             "columns": {
-                "search": "Spalten Suche",
-                "visible": "Spalten Sichtbarkeit"
+                "search": "Поиск по столбцам",
+                "visible": "Видимость столбцов"
             },
-            "name": "Name:",
-            "order": "Sortieren",
-            "paging": "Seiten",
-            "scroller": "Scroll Position",
-            "search": "Suche",
-            "searchBuilder": "Such-Baukasten",
-            "select": "Auswahl",
-            "title": "Neue Ansicht erstellen",
-            "toggleLabel": "Inkludiert:"
+            "name": "Имя:",
+            "order": "Сортировка",
+            "paging": "Страницы",
+            "scroller": "Позиция прокрутки",
+            "search": "Поиск",
+            "searchBuilder": "Конструктор фильтров",
+            "select": "Выделение",
+            "title": "Создать новое состояние",
+            "toggleLabel": "Включает:"
         },
-        "duplicateError": "Eine Ansicht mit diesem Namen existiert bereits.",
-        "emptyError": "Name darf nicht leer sein.",
-        "emptyStates": "Keine gespeicherten Ansichten",
-        "removeError": "Entfernen der Ansicht fehlgeschlagen.",
-        "removeJoiner": " und ",
-        "removeSubmit": "Entfernen",
-        "removeTitle": "Ansicht entfernen",
-        "renameButton": "Umbenennen",
-        "renameLabel": "Neuer Name für %s:",
-        "renameTitle": "Ansicht umbenennen",
-        "removeConfirm": "Sicher dass %s entfernt werden soll?"
+        "duplicateError": "Состояние с таким именем уже существует.",
+        "emptyError": "Имя не может быть пустым.",
+        "emptyStates": "Нет сохраненных состояний",
+        "removeError": "Не удалось удалить состояние.",
+        "removeJoiner": " и ",
+        "removeSubmit": "Удалить",
+        "removeTitle": "Удалить состояние",
+        "renameButton": "Переименовать",
+        "renameLabel": "Новое имя для %s:",
+        "renameTitle": "Переименовать состояние",
+        "removeConfirm": "Вы уверены, что хотите удалить %s?"
     }
-}
+};

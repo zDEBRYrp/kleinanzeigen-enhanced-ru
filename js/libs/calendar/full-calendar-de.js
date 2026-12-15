@@ -1,28 +1,28 @@
 FullCalendar.globalLocales.push(function () {
-  'use strict';
+  "use strict";
 
   var de = {
-    code: 'de',
+    code: 'ru',
     week: {
       dow: 1, // Monday is the first day of the week.
       doy: 4, // The week that contains Jan 4th is the first week of the year.
     },
     buttonText: {
-      prev: 'Zurück',
-      next: 'Vor',
-      today: 'Heute',
-      year: 'Jahr',
-      month: 'Monat',
-      week: 'Woche',
-      day: 'Tag',
-      list: 'Terminübersicht',
+      prev: "Назад",
+      next: "Вперёд",
+      today: "Сегодня",
+      year: "Год",
+      month: "Месяц",
+      week: "Неделя",
+      day: "День",
+      list: "Расписание",
     },
-    weekText: 'KW',
-    allDayText: 'Ganztägig',
+    weekText: 'Неделя',
+    allDayText: "Весь день",
     moreLinkText: function(n) {
-      return '+ weitere ' + n
+      return "Ещё " + n
     },
-    noEventsText: 'Keine geplanten Anzeigen vorhanden',
+    noEventsText: "Нет запланированных объявлений",
   };
 
   return de;

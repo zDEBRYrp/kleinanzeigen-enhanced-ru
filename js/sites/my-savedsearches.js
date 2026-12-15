@@ -2,7 +2,7 @@ class SavedSearches{constructor(){State?.premium&&(this.initSavedSearches(),this
                     
                     <p class="SavedSearchItem KEStopSavedSearchItem">
                     <br>
-                        <a data-id=${n} class="stopSavedSearch">Стоп</a> (${r?"Intervall: "+r.periodInMinutes:""}min)
+                        <a data-id=${n} class="stopSavedSearch">Стоп</a> (${r?"Intervall: "+r.periodInMinutes:""}мин.
                     </p>
                 `)):l.insertAdjacentHTML("afterend",`
                     

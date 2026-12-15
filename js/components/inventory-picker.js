@@ -25,7 +25,7 @@ const InventoryPicker={containerId:"ke-inventory-picker",isInitialized:!1,templa
 
                         <div class="ke-inventory-picker__footer">
                             <button type="button" class="ke-inventory-picker__show-all" id="ke-inventory-show-all">
-                                Alle anzeigen
+                                Показать все
                             </button>
                             <button type="button" class="ke-inventory-picker__reload-btn" id="ke-inventory-reload" title="Обновить статью">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
@@ -34,7 +34,7 @@ const InventoryPicker={containerId:"ke-inventory-picker",isInitialized:!1,templa
                                 </svg>
                             </button>
                             <button type="button" class="ke-inventory-picker__dashboard-link" id="ke-inventory-open-dashboard">
-                                Dashboard öffnen
+                                Открыть панель управления
                             </button>
                         </div>
 
@@ -46,7 +46,7 @@ const InventoryPicker={containerId:"ke-inventory-picker",isInitialized:!1,templa
 
                 <div class="ke-inventory-picker__actions" id="ke-inventory-actions" style="display: none;">
                     <button type="button" class="ke-button ke-inventory-picker__load-btn" id="ke-inventory-load">
-                        Artikel laden
+                        Загрузить статью
                     </button>
                     <button type="button" class="ke-inventory-picker__clear-btn" id="ke-inventory-clear" title="Удалить статью">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -499,7 +499,7 @@ const InventoryPicker={containerId:"ke-inventory-picker",isInitialized:!1,templa
                 flex: 0 0 44px !important;
             }
             `:""}
-        `,document.head.appendChild(t)}},updateList(){const e=document.getElementById("ke-inventory-list"),t=document.getElementById("ke-inventory-empty"),i=document.getElementById("ke-inventory-show-all");if(e){const r=this.filteredTemplates.slice(0,this.previewLimit);if(0===r.length)return e.style.display="none",t.style.display="block",void(i?.parentElement&&(i.parentElement.style.display="none"));e.style.display="block",t.style.display="none";var n=this.filteredTemplates.length-this.previewLimit;i&&(0<n?(i.textContent=`Alle anzeigen (+${n} weitere)`,i.style.display="block",i.parentElement&&(i.parentElement.style.display="flex")):i.style.display="none"),e.innerHTML=r.map((e,t)=>{var i=e.title||"Ohne Titel",n=e.data?.priceAmount?e.data.priceAmount+" €":"",r=e.created_at?new Date(e.created_at).toLocaleDateString("de-DE"):"";return`
+        `,document.head.appendChild(t)}},updateList(){const e=document.getElementById("ke-inventory-list"),t=document.getElementById("ke-inventory-empty"),i=document.getElementById("ke-inventory-show-all");if(e){const r=this.filteredTemplates.slice(0,this.previewLimit);if(0===r.length)return e.style.display="none",t.style.display="block",void(i?.parentElement&&(i.parentElement.style.display="none"));e.style.display="block",t.style.display="none";var n=this.filteredTemplates.length-this.previewLimit;i&&(0<n?(i.textContent=`Показать все (+)${n} Другие`,i.style.display="block",i.parentElement&&(i.parentElement.style.display="flex")):i.style.display="none"),e.innerHTML=r.map((e,t)=>{var i=e.title||"Ohne Titel",n=e.data?.priceAmount?e.data.priceAmount+" €":"",r=e.created_at?new Date(e.created_at).toLocaleDateString("de-DE"):"";return`
                 <button type="button"
                         class="ke-inventory-picker__item${this.selectedTemplate?.title===e.title?" selected":""}"
                         data-template-title="${this.escapeHtml(e.title)}"
@@ -541,4 +541,4 @@ const InventoryPicker={containerId:"ke-inventory-picker",isInitialized:!1,templa
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="ke-inventory-picker__chevron">
                 <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
             </svg>
-        `,t.style.display="none",this.updateList()},async deleteSelectedTemplate(){if(this.selectedTemplate){const t=this.selectedTemplate.title;new Confirm("Artikel löschen",`"${t}" wirklich aus dem Inventar löschen?`,"Löschen",async e=>{if(e)try{if(!await Template.delete(t))return void alert("Ошибка удаления предмета из инвентаря.","","warning");await chrome.runtime.sendMessage({action:"deleteTemplateImages",templateTitle:t}),await chrome.runtime.sendMessage({action:"deleteTemplatePDFs",templateTitle:t}),this.imageCache.delete(t),this.templates=this.templates.filter(e=>e.title!==t),this.filteredTemplates=this.filteredTemplates.filter(e=>e.title!==t),this.clearSelection(),alert("Предмет был успешно удален из инвентаря."),analytics("deleteTemplateFromInventoryPicker")}catch(e){console.error("[InventoryPicker] Error deleting template:",e),alert("Ошибка удаления предмета из инвентаря.","","warning")}})}},async loadOnKleinanzeigen(e){if(!e?.data)return!1;const t={...e.data};return delete t.adId,delete t.latitude,delete t.longitude,t.flow="true","function"==typeof detectPrivateCommercialMismatch&&await detectPrivateCommercialMismatch(t.posterType)?(alert(Helper.getNoBusinessLicenseInfo().message,"","warning"),!1):(await Storage.set("edit_template_title",e.title),Template.openOnEK(e,!1,!0,"picker"))},escapeHtml(e){if(!e)return"";const t=document.createElement("div");return t.textContent=e,t.innerHTML},destroy(){const e=document.getElementById(this.containerId);e&&e.remove(),this.isInitialized=!1,this.templates=[],this.filteredTemplates=[],this.selectedTemplate=null}};
+        `,t.style.display="none",this.updateList()},async deleteSelectedTemplate(){if(this.selectedTemplate){const t=this.selectedTemplate.title;new Confirm("Удалить товар",`"${t}"Правда, вычеркнуть из инвентаря?"`,"Удалить",async e=>{if(e)try{if(!await Template.delete(t))return void alert("Ошибка удаления предмета из инвентаря.","","warning");await chrome.runtime.sendMessage({action:"deleteTemplateImages",templateTitle:t}),await chrome.runtime.sendMessage({action:"deleteTemplatePDFs",templateTitle:t}),this.imageCache.delete(t),this.templates=this.templates.filter(e=>e.title!==t),this.filteredTemplates=this.filteredTemplates.filter(e=>e.title!==t),this.clearSelection(),alert("Предмет был успешно удален из инвентаря."),analytics("deleteTemplateFromInventoryPicker")}catch(e){console.error("[InventoryPicker] Error deleting template:",e),alert("Ошибка удаления предмета из инвентаря.","","warning")}})}},async loadOnKleinanzeigen(e){if(!e?.data)return!1;const t={...e.data};return delete t.adId,delete t.latitude,delete t.longitude,t.flow="true","function"==typeof detectPrivateCommercialMismatch&&await detectPrivateCommercialMismatch(t.posterType)?(alert(Helper.getNoBusinessLicenseInfo().message,"","warning"),!1):(await Storage.set("edit_template_title",e.title),Template.openOnEK(e,!1,!0,"picker"))},escapeHtml(e){if(!e)return"";const t=document.createElement("div");return t.textContent=e,t.innerHTML},destroy(){const e=document.getElementById(this.containerId);e&&e.remove(),this.isInitialized=!1,this.templates=[],this.filteredTemplates=[],this.selectedTemplate=null}};

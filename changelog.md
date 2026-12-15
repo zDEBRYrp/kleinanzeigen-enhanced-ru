@@ -1,4 +1,4 @@
-# Changelog
+# История изменений
 
 ## 5.9.38.1
 
@@ -7,957 +7,957 @@
 - Для автоматического продления объявлений нужно включить соответствующую настройку.
 
 ## 5.9.38
-* Verbesserung: Die Nutzungsstatistik, die du in den Einstellungen abschalten kannst, sendet statt der Adresse einer Seite nur noch ihre Art (etwa „Anzeige“ oder „Nachrichten“), also keine Anzeigennummern, Unterhaltungen oder Suchbegriffe mehr
-* Verbesserung: Bei PRO-Konten erfasst sie jetzt grob, wie Paket und Sichtbarkeitspaket ausgelastet sind (nur Stufen und Zahlen)
+* Улучшение: Статистика использования, которую вы можете отключить в настройках, отправляет вместо адреса страницы только ее тип (например, «объявление» или «Сообщения»), то есть больше нет номеров объявлений, разговоров или поисковых терминов.
+* Улучшение: С учетными записями PRO теперь примерно фиксируется, как используются пакеты и пакеты видимости (только уровни и цифры).
 
 ## 5.9.37
-* Verbesserung: Das Fenster „Was ist neu?“ öffnet sich nur noch, wenn eine Version neue Funktionen bringt. Kleine Verbesserungen und Korrekturen zeigt es dann gesammelt mit
+* Улучшение: Окно «Что нового?» открывается только тогда, когда версия приносит новые функции.
 
 ## 5.9.36
-* Verbesserung: Wird deine Lizenz in einem anderen Browser aktiviert, sagt dir das Dashboard, warum du hier abgemeldet wurdest, und du kannst sie mit einem Klick wieder hier aktivieren
+* Улучшение: если ваша лицензия активирована в другом браузере, панель мониторинга сообщит вам, почему вы вышли из аккаунта. Лицензию можно активировать снова одним нажатием.
 
 ## 5.9.35
-* Verbesserung: Der Hinweis auf Aktionen erscheint nicht auf Geräten, auf denen schon eine Lizenz aktiv war
+* Улучшение: Ссылка на действия не появляется на устройствах, на которых лицензия уже была активна.
 
 ## 5.9.34
-* NEU: Nutzer ohne Abo sehen bei Aktionen einmal einen Hinweis im Dashboard, der sich wegklicken lässt
-* Verbesserung: Business 50 mit Monatszahlung bekommt im Dashboard das Angebot zur Jahreslizenz mit 2 geschenkten Monaten
+* Новое: Пользователи без подписки видят заметку на панели инструментов для действий, которые можно отщелкнуть
+* Улучшение: Бизнес-50 с ежемесячной оплатой получает предложение о годовой лицензии с 2 подаренными месяцами в приборной панели
 
 ## 5.9.33
-* Verbesserung: Mehrfachbearbeitung im Inventar: Telefonnummern lassen sich bei allen ausgewählten Artikeln auf einmal entfernen, und eine neu eingetragene Nummer wird in der Anzeige auch gezeigt
-* FIX: Gewerbliche Konten: Nach dem Laden eines Artikels ins Anzeigenformular lässt sich die Telefonnummer wieder eintragen, ändern und entfernen
-* FIX: Business Portal: In der neuen Tabellenansicht von „Meine Anzeigen“ steht die Kleinanzeigen-Enhanced-Leiste wieder in voller Breite unter der Überschrift statt schmal und hochkant daneben
+* Улучшение: Множественное редактирование в инвентаре: номера телефонов могут быть удалены сразу для всех выбранных элементов, а новый номер также будет показан в объявлении.
+* Исправление: Коммерческие учетные записи: после загрузки элемента в форму объявления номер телефона может быть повторно введен, изменен и удален.
+* Исправление: Business Portal: В новом представлении таблицы «Мои объявления» полоса с улучшенной классификацией снова в полной ширине под заголовком вместо узкой и вертикальной рядом с ней.
 
 ## 5.9.32
-* Verbesserung: Kleinanzeigen-Enhanced fragt bei der Installation nicht mehr nach dem Zugriff auf alle Websites. Wer einen Feed, Shop oder Import mit Bildern von anderen Websites einrichtet, erlaubt den Zugriff nur auf genau diese Websites, einmal mit einem Klick
-* Verbesserung: Feed, Shop und Import inserieren keine Anzeigen ohne Bilder mehr, wenn der Zugriff auf die Website mit den Bildern fehlt, sondern sagen, was fehlt
-* FIX: Business Portal: In der neuen Tabellenansicht von „Meine Anzeigen“ stehen „Speichern“ und „Auf anderen Plattformen veröffentlichen“ wieder an jeder Anzeige
+* Улучшение: Расширенное классифицированное объявление больше не будет запрашивать доступ ко всем веб-сайтам при установке, и если вы настроите ленту, магазин или импорт с изображениями с других веб-сайтов, вы сможете получить доступ к этим веб-сайтам только один раз одним щелчком мыши.
+* Улучшение: Кормить, покупать и импортировать больше не рекламируют без изображений, если отсутствует доступ к веб-сайту с изображениями, но говорят, что отсутствует.
+* Исправление: Business Portal: В новой таблице «Мои объявления», «Сохранить» и «Опубликовать на других платформах» снова на каждом объявлении
 
 ## 5.9.31
-* FIX: Feed-Import: Eine doppelte ID im Feed stoppt nicht mehr den ganzen Abgleich – aus dem Feed entfernte Produkte werden wieder gelöscht
-* FIX: Feed-Import: „Mit KI inserieren (Auswahl)“ legt für Produkte, die schon eine Anzeige haben, keine zweite mehr an
-* Verbesserung: Feed-Import: Bevor mehr als die Hälfte der verknüpften Anzeigen gelöscht oder pausiert wird, fragt der Abgleich nach
-* FIX: Feed-Auto-Sync läuft nach einer korrigierten Produkt-ID wieder von selbst an, ohne dass der Feed-Import geöffnet werden muss
-* Verbesserung: KI-Funktionen sind besser gegen fremde Nutzung abgesichert
+* Исправление: Импорт корма: дубликат идентификатора в корме больше не останавливает всю подборку - продукты, удаленные из корма, снова удаляются.
+* Исправление: Импорт кормов: «объявление с ИИ (отбором)» не создает второй для продуктов, у которых уже есть объявление
+* Улучшение: до того, как более половины связанных объявлений будут удалены или приостановлены, матч просит
+* Исправление: Feed-Auto-Sync начинается снова самостоятельно после исправления идентификатора продукта, без необходимости открытия импорта корма.
+* Улучшение: функции ИИ лучше защищены от стороннего использования
 
 ## 5.9.30
-* FIX: Neue Auto-, Motor- und Immobilienanzeigen von Privatkonten gehen wieder online – Kleinanzeigen fragt dort seit Kurzem nach einem Paket, Kleinanzeigen-Enhanced wählt jetzt das kostenlose Basis-Paket
+* Исправление: Новые объявления об автомобилях, автомобилях и недвижимости из частных аккаунтов снова выходят в интернет - объявлений, недавно начавших запрашивать пакет, теперь выбирает бесплатный базовый пакет.
 
 ## 5.9.29
-* NEU: Version 6 jetzt als Beta testen – alle Infos und die Installation unter kleinanzeigen-enhanced.de/v6. Mit einer Lizenz Privat oder Business gilt deine Lizenz dort schon
+* Новое: Тестовая версия 6 теперь как бета-версия - вся информация и установка под классифицированным ad-enhanced.de/v6. С частной или деловой лицензией ваша лицензия уже действует там
 
 ## 5.9.28
-* FIX: Bei vielen Lizenzprüfungen kurz hintereinander wurdest du teils von deiner Lizenz abgemeldet
-* Verbesserung: Hintergrundaufgaben laufen zuverlässiger
+* Исправление: Во многих лицензионных экзаменах вскоре после друг друга вы были частично исключены из своей лицензии.
+* Улучшение: фоновые задачи выполняются более надежно
 
 ## 5.9.27
-* NEU: In der Mehrfachbearbeitung lassen sich bei gewerblichen Anzeigen Gewährleistung, Zustandshinweise, Produkthersteller sowie Warn- und Sicherheitshinweise für viele Anzeigen auf einmal setzen – neue Hersteller legst du direkt dort an. Anzeigen, deren Kategorie diese Angaben bei Kleinanzeigen nicht hat, werden dabei übersprungen
-* NEU: Standardwerte für Produktsicherheit und Gewährleistung neuer gewerblicher Anzeigen in den Einstellungen unter „Profil“ (Hersteller, Gewährleistung, Warnhinweise)
-* FIX: Beim Bearbeiten gewerblicher Anzeigen gingen die Angaben zu Produktsicherheit, Gewährleistung und Grundpreis verloren – betroffen waren Einzel- und Mehrfachbearbeitung sowie der Abgleich mit Shop oder Feed
+* Новое: При многократной обработке информация о гарантии, состоянии, производителях продуктов и инструкциях по предупреждению и безопасности для многих объявлений может быть установлена сразу для коммерческих объявлений - новые производители создают непосредственно там.
+* Новое: По умолчанию для безопасности продукции и гарантии новых коммерческих объявлений в настройках в разделе «Профиль» (производитель, гарантия, предупреждения)
+* Исправление: При редактировании коммерческой объявлений информация о безопасности продукции, гарантии и базовой цене была потеряна - пострадали индивидуальная и многократная обработка и сравнение с магазином или кормом.
 
 ## 5.9.26
-* FIX: Beim Öffnen eines Artikels über „Meine Anzeigen“ kamen die Fotos bei Kleinanzeigen teils nur unscharf in Miniaturgröße an
-* FIX: Bei der Übernahme von Willhaben kamen die Fotos nur in kleiner Auflösung an
+* Исправление: При открытии статьи о «Моих объявлениях» фотографии попали в засекреченные объявления, частично размытые в миниатюрном размере.
+* Исправление: При захвате Willhaben фотографии появились только в небольшом разрешении
 
 ## 5.9.25
-* FIX: „Im Editor öffnen“ im Feed-Import zeigte den Ort des Kontos statt der PLZ aus dem Feed und ließ den Partner-Link weg
-* FIX: Bei der Übertragung zu Quoka ohne Bilder erschien ein Hinweis, man solle zuerst eine Kategorie wählen
+* Исправление: «Открытый в редакторе» в импорте корма показал расположение аккаунта вместо почтового кода из корма и опустил партнерскую ссылку
+* Исправление: При переводе в Квоку без картинок появился намек, что сначала следует выбрать категорию
 
 ## 5.9.24
-* NEU: Vorbereitung auf Version 6 – die Beta startet erst in einigen Wochen und ist noch nicht verfügbar. Wer sie dann neben Version 5 testet, kann Version 5 von dort aus pausieren: Autoresponder, Kalender, automatisches Verlängern, Suchaufträge sowie Shop- und Feed-Abgleich ruhen, damit nichts doppelt passiert. Solange die Pause läuft, zeigt das Kleinanzeigen-Enhanced-Symbol in der Browserleiste ein Pausezeichen, und im Dashboard bringt „Version 5 wieder aktivieren“ alles zurück, ohne verpasste Termine nachzuholen. Bis dahin ändert sich nichts
-* FIX: Bei vollem PRO-Paket hieß es, eine andere Anzeige müsse offline gehen – deaktivierte Anzeigen zählen aber mit, Platz schafft nur das Löschen einer Anzeige oder ein größeres Paket
-* FIX: Die Startseite kündigte bei gewerblichen Paketen Gebühren für weitere Anzeigen an, obwohl Kleinanzeigen am Paketlimit das Inserieren sperrt
+* Новое: Подготовка к версии 6 - бета-тестирование начнется не раньше нескольких недель и пока недоступно. Если протестировать его рядом с версией 5, версия 5 может сделать паузу оттуда: автоответчики, календари, автоматическое обновление, поиски, совпадение по магазинам и кормам, чтобы ничего не происходило дважды. Пока пауза запущена, на значке с расширенным объявлением отображается знак паузы в панели браузера, а на приборной панели "Re-enable version 5" все возвращается, не восполняя пропущенные встречи. До этого ничего не меняется.
+* Исправление: С полным пакетом PRO было сказано, что другое объявление должно было выйти в автономном режиме, но деактивированное количество объявлений, пространство только создает удаление объявления или большего пакета.
+* Исправление: На главной странице объявлены сборы за большее количество объявлений в коммерческих пакетах, хотя объявления в ограниченном пакете блокируют объявления.
 
 ## 5.9.23
-* FIX: Lehnte Kleinanzeigen eine Anzeige ab, erschien beim Inserieren nur „Error: Invalid response.“ – jetzt steht dort der Grund von Kleinanzeigen, und er landet im Diagnosebericht
-* FIX: Die automatische Kategorie-Erkennung für Kleinanzeigen funktionierte nicht mehr zuverlässig – betroffen waren unter anderem Übertragungen von anderen Plattformen und Vorlagen
-* FIX: Die Hilfe beschrieb „Lizenz aktivieren" oben rechts im Dashboard, der Knopf sitzt aber oben links
-* FIX: Manche Unterhaltungen ließen sich nicht als PDF speichern und meldeten fälschlich ein Login-Problem – jetzt wird der im Dashboard gespeicherte Verlauf genutzt
-* FIX: Im Nachrichten-PDF stehen Nachrichten jetzt genau so, wie sie geschrieben wurden, und ein nicht ladbares Bild bricht den Export nicht mehr ab
-* FIX: Im Nachrichten-PDF erscheint die Bewertungsbitte von Kleinanzeigen als Hinweiszeile statt als leere Nachricht der Gegenseite
+* Исправление: Если в объявлении отказали в объявлении, то в объявлении появлялась только «Ошибка: Недействительный ответ» — теперь есть причина для объявлений, и она попадает в диагностический отчет
+* Исправление: Автоматическое распознавание категорий для классифицированных объявлений больше не работает надежно - это повлияло, среди прочего, на передачи с других платформ и шаблонов
+* Исправление: Помощник описывает «Активировать лицензию» в правом верхнем углу приборной панели, но кнопка находится в левом верхнем углу.
+* Исправление: Некоторые разговоры не могли быть сохранены в формате PDF и неправильно сообщали о проблеме входа в систему - теперь используется история, хранящаяся на панели инструментов.
+* Исправление: В PDF новости теперь точно такие, как они были написаны, и не загружаемое изображение больше не отменяет экспорт.
+* Исправление: В новостном PDF запрос на рейтинг объявлений выглядит как опорная линия, а не как пустое сообщение с противоположной стороны.
 
 ## 5.9.22
-* FIX: Übertragungen zu eBay mit Bildern funktionieren auch nach dem 30.09.2026 weiter – eBay schaltet an diesem Tag den bisherigen Bild-Upload ab
+* Исправление: переводы на eBay с картинками продолжают работать после 30.09.2026 - eBay Выключите предыдущую загрузку изображения в этот день
 
 ## 5.9.21
-* NEU: „Fehlende Bilder wiederherstellen" holt die Bilder jetzt auch aus dem verknüpften Shop-Produkt (Shopify, WooCommerce, Shopware), eine Kopie im Inventar ist dafür nicht mehr nötig – vor dem Start lassen sich Bildquelle und Abgleich der Bildanzahl wählen, die Auswahl wird gemerkt
-* NEU: Filter „Warten auf Rückmeldung" im Postfach zeigt nur Unterhaltungen, in denen du zuletzt geschrieben hast und die Antwort noch aussteht
-* FIX: Die Übertragung zu Vinted brach mit „Element #price nicht gefunden" ab – Vinted zeigt das Preisfeld erst nach der Kategoriewahl, der Preis wird jetzt danach eingetragen, bei manueller Kategoriewahl automatisch nachgetragen
+* Новое: «Восстановление отсутствующих изображений» теперь также извлекает изображения из связанного с ним магазинного продукта (Shopify, WooCommerce, Shopware), для этого больше не нужна копия в инвентаре — перед началом можно выбрать источник изображения и сравнение номера изображения, отмечается выбор
+* Новое: Фильтр «В ожидании обратной связи» в почтовом ящике показывает только разговоры, в которых вы в последний раз писали, и ответ находится на рассмотрении.
+* Исправление: Перенос на Vinted закончился фразой «Элемент #цена не найден» — Vinted показывает ценовое поле только после выбора категории, цена теперь вводится после этого, автоматически добавляется, если категория выбрана вручную.
 
 ## 5.9.20
-* FIX: Anzeigen von Willhaben ließen sich nicht zu Kleinanzeigen übertragen, weil angeblich Postleitzahl und Ort fehlten – verwendet wird jetzt immer die in den Einstellungen hinterlegte Postleitzahl
-* Verbesserung: Bei der Postleitzahl in den Einstellungen und vor der Übertragung von Willhaben steht jetzt, dass Kleinanzeigen nur deutsche Postleitzahlen akzeptiert
-* FIX: Die Merkliste im Dashboard blieb leer, obwohl auf kleinanzeigen.de Anzeigen gemerkt waren
-* FIX: Von der Merkliste entfernte Anzeigen waren in Suchergebnissen weiter als gemerkt markiert
-* FIX: Suchaufträge meldeten neue Anzeigen, obwohl keine hinzugekommen waren
-* FIX: Ein Wechsel des Kleinanzeigen-Kontos wurde auf den neuen Kleinanzeigen-Seiten (Anzeigenformular, Business-Portal) nicht erkannt, sodass Nachrichten und Anzeigen des vorherigen Kontos stehen blieben
+* Исправление: объявление из Willhaben не могла быть передана в классифицированные объявления, потому что почтовый индекс и местоположение отсутствовали - теперь почтовый индекс, хранящийся в настройках, всегда используется.
+* Улучшение: С почтовым индексом в настройках и перед передачей Willhaben теперь стоит, что классифицированные объявления принимают только немецкие почтовые индексы.
+* Исправление: Список часов на панели приборов оставался пустым, хотя объявления были замечены на классифицированных ads.de
+* Исправление: Объявления, удаленные из списка, были отмечены в результатах поиска дальше, чем были замечены
+* Исправление: поисковые запросы сообщают о новых объявлениях, хотя ни одно из них не было добавлено.
+* Исправление: Изменение учетной записи объявлений не было обнаружено на новых страницах объявлений (форма объявлений, бизнес-портал), поэтому сообщения и объявления предыдущей учетной записи прекратились.
 
 ## 5.9.19
-* NEU: „Fehlende Bilder aus dem Inventar wiederherstellen" kann auf Wunsch auch die Bildanzahl abgleichen – bei Anzeigen mit weniger Bildern als ihr verknüpfter Artikel werden die Bilder dann ebenfalls komplett durch die des Artikels ersetzt (Schalter in den Anzeigen-Einstellungen)
-* NEU: Ist das Kleinanzeigen-Konto erst wenige Tage alt, weisen kleinanzeigen.de und das Dashboard darauf hin, vorerst nur die manuellen Funktionen zu nutzen und automatisches Inserieren, Bearbeiten und Übertragungen zurückzustellen – Kleinanzeigen sperrt neue Konten sonst schnell
-* NEU: Spalte „Käufe" in der Anzeigen-Tabelle zeigt gebuchte Hervorhebungen (Hochschieben, Highlight, TOP-Anzeige, Galerie, dauerhafte Features) als Symbole mit Restlaufzeit, und der neue Filter „Hervorhebung" neben den Status-Buttons blendet nur hervorgehobene, nicht hervorgehobene oder Anzeigen mit einer bestimmten Hervorhebung ein – enthalten ab Business 200
-* FIX: Dauerhafte TOP-Anzeigen aus dem PRO-Paket erschienen in der Spalte „Käufe" nicht
-* Verbesserung: „Dashboard" im Kleinanzeigen-Menü und der Klick auf eine Benachrichtigung wechseln in den bereits offenen Dashboard-Tab, statt jedes Mal einen neuen zu öffnen – Strg-/Cmd-Klick öffnet weiterhin einen weiteren Tab
-* FIX: Bei einer Störung von Vinted erschien der Störungs-Hinweis auf der Fehlerseite „Server error" nicht
-* Verbesserung: Scheitert eine geplante Anzeige im Kalender an der fehlenden Kleinanzeigen-Anmeldung, steht dort jetzt ein verständlicher Hinweis mit Link zu kleinanzeigen.de statt „no-csrf"
+* Новое: «Восстановление отсутствующих изображений из инвентаря» также может соответствовать количеству изображений по запросу - для объявлений с меньшим количеством изображений, чем их связанная статья, изображения затем также полностью заменяются изображениями статьи (переключатель в настройках объявлений).
+* Новое: Если учетная запись объявлений имеет возраст всего несколько дней, небольшие рекламные объявления.de и панель инструментов указывают на использование только ручных функций на данный момент и сброс автоматических объявлений, редактирование и переводы - в противном случае классифицированные объявления быстро блокируют новые учетные записи.
+* Новое: Колонка «Покупки» в таблице объявлений показывает забронированные основные моменты (слайд вверх, выделение, ТОП-дисплей, галерея, постоянные функции) в качестве значков с оставшимся временем, а новый фильтр «Выделение» рядом с кнопками состояния только отображает выделенные, невыделенные или объявления с конкретным выделением - включено из Business 200
+* Исправление: Постоянные ТОП-объявлений из пакета PRO не появились в колонке «Покупки»
+* Улучшение: «Диспетчерская панель» в меню объявлений и клик по переключателю уведомлений на уже открытую вкладку панели инструментов вместо открытия новой каждый раз - клик Ctrl / Cmd продолжает открывать другую вкладку
+* Исправление: если Vinted неисправен, сообщение о неисправности не отображается на странице ошибки сервера
+* Улучшение: если запланированное объявление в календаре не регистрирует отсутствующие классифицированные объявления, теперь есть понятная записка со ссылкой на классифицированный ads.de вместо «no-csrf»
 
 ## 5.9.18
-* FIX: „Im Inventar speichern" ersetzte bei Anzeigen, deren Bilder auf Kleinanzeigen teilweise fehlen, die vollständige lokale Bildkopie des Artikels durch die wenigen noch ladbaren Bilder. Eine vorhandene größere Kopie bleibt jetzt erhalten
-* NEU: „Fehlende Bilder aus dem Inventar wiederherstellen" in den Anzeigen-Einstellungen – ersetzt fehlende Bilder auf Kleinanzeigen durch die gespeicherten Bilder des verknüpften Artikels, ohne Neu-Inserieren
+* Исправление: «Сохранение в инвентаре» заменило полную локальную копию статьи несколькими все еще загружаемыми изображениями для объявлений, изображения которых частично отсутствуют в классифицированных объявлениях.
+* Новое: «Восстановить недостающие изображения из инвентаря» в настройках объявлений — заменить недостающие изображения на объявлениях сохраненными изображениями связанной статьи, без повторной объявлений
 
 ## 5.9.17
-* FIX: Nach der Mehrfachbearbeitung zeigten Anzeigen auf Kleinanzeigen nur noch leere Bildplatzhalter, und das Übernehmen ins Inventar scheiterte mit „Bilder konnten nicht heruntergeladen werden"
-* Verbesserung: Beim Übernehmen ins Inventar werden Bilder als JPG statt PNG gespeichert und brauchen deutlich weniger Speicher
-* FIX: „Als PDF speichern" auf der Anzeigenseite lieferte ein PDF ohne Bilder, Details, Kategorie, Datum und Verkäufer
+* Исправление: После многократного редактирования объявления на объявлениях показывали только пустые держатели экрана, а передача в инвентарь провалилась с «Изображения не могли быть загружены»
+* Улучшение: при переносе в инвентарь изображения хранятся в виде JPG вместо PNG и требуют значительно меньше памяти.
+* Исправление: «Сохранить как PDF» на странице объявлений предоставляется PDF без изображений, деталей, категории, даты и продавца
 
 ## 5.9.16
-* Verbesserung: Auf der Erstellen-Seite ersetzt die Textvorlagen-Liste das Auswahlfeld unter der Beschreibung – dieselbe Liste mit Titel und Vorschau wie im Postfach, samt „Verwalten" und dem Weg zur ersten Vorlage
-* NEU: Der Knopf „Textvorlage einfügen" im Postfach und beim Anschreiben eines Anbieters steht jetzt immer da, auch ohne angelegte Vorlagen. Ohne Vorlagen zeigt die Liste, wofür sie gut ist, und führt mit einem Klick zum Anlegen der ersten Vorlage. Mit Vorlagen steht rechts in der Kopfzeile „Verwalten" und öffnet die Textvorlagen im Dashboard
-* FIX: In der Textvorlagen-Liste waren alle Einträge ab dem zweiten leicht nach rechts versetzt
-* FIX: Im Fenster „Nachricht schreiben" auf der Anzeigenseite stand der Knopf „Textvorlage einfügen" zwischen Beschriftung und Nachrichtenfeld und drückte das Feld auf einen schmalen Streifen zusammen – er steht jetzt über dem Feld
-* FIX: Der Autoresponder stand auf „an" und antwortete trotzdem nicht. Nach einem Update der Erweiterung blieb er stumm, bis das Postfach im Dashboard wieder geöffnet wurde – ohne jede Meldung. Er meldet sich jetzt von selbst zurück
-* FIX: Bei Suchaufträgen ging die Überwachung nach einem Update der Erweiterung verloren – die Aufträge standen anschließend auf „nicht überwacht", ohne dass erkennbar war, dass je eine Überwachung lief. Sie wird jetzt gemerkt und selbstständig wiederhergestellt
-* FIX: Geplante Anzeigen blieben mitunter liegen und gingen erst Stunden später oder gar nicht online. Der Hintergrundtermin, der den Kalender abarbeitet, ging bei einem Update der Erweiterung oder nach einer gestörten Lizenzprüfung verloren und kam erst zurück, wenn das Dashboard geöffnet wurde. Er stellt sich jetzt bei jedem Start von selbst wieder her, und ein dabei verpasster Termin steht mit Uhrzeit im Monitoring-Log des Kalenders
-* FIX: Bei gewerblichen Konten hieß der Dashboard-Eintrag im Menü „Mein Business" fälschlich „Business Portal" – er heißt jetzt überall „Dashboard"
-* FIX: Bei Immobilien-Paketen ohne Monatslimit zeigte die Kontingent-Anzeige eine riesige Zahl – die Kachel „Neu diesen Monat" entfällt dort jetzt
+* Улучшение: На странице «Создать» список шаблонов текста заменяет поле выбора под описанием — тот же список с заголовком и предварительным просмотром, что и в почтовом ящике, включая «Управление» и путь к первому шаблону.
+* Новое: Кнопка «Вставить шаблон текста» в почтовый ящик и когда сопроводительное письмо провайдера теперь всегда есть, даже без шаблонов. Без шаблонов список показывает, для чего он хорош, и приводит одним щелчком мыши к созданию первого шаблона. С шаблонами он говорит «Управление» справа в заголовке и открывает шаблоны текста на панели инструментов.
+* Исправление: В текстовом списке шаблонов все записи были слегка сдвинуты вправо со второго.
+* Исправление: В окне «Письменное сообщение» на странице рекламы кнопка «Вставить текстовый шаблон» была помещена между подписью и полем сообщения и сжала поле на узкую полоску — теперь оно над полем.
+* Исправление: Автоответчик был включен и до сих пор не ответил. После обновления расширения он промолчал, пока почтовый ящик не был вновь открыт в приборной панели без какого-либо сообщения.
+* Исправление: Для поисковых работ мониторинг был потерян после обновления расширения - рабочие места были тогда «неконтролируемыми», без того, чтобы было очевидно, что мониторинг когда-либо работал.
+* Исправление: Запланированные объявления иногда застопорились и не выходили в интернет до нескольких часов спустя, или вообще не выходили. Фоновая дата, которая запускается из календаря, была потеряна во время обновления расширения или после нарушенной проверки лицензии и вернулась только после открытия панели инструментов. Теперь она восстанавливается при каждом запуске, а пропущенная дата находится в журнале мониторинга календаря со временем.
+* Исправление: Для коммерческих аккаунтов вход в меню «Мой бизнес» был неправильно назван «Бизнес-порталом» — теперь он повсеместно называется «Дэшборд».
+* Исправление: Для пакетов недвижимости без месячного лимита квотный дисплей показал огромное количество - плитка "Новый в этом месяце" сейчас там отсутствует
 
 ## 5.9.15
-* FIX: Direkt nach der Installation erschienen beim ersten Öffnen des Dashboards zwei Fenster übereinander – die Einführungstour und „Was ist neu?". Jetzt kommt erst die Tour, die Neuigkeiten folgen beim nächsten Dashboard-Start
-* NEU: Nachrichten aufräumen – im Postfach des Dashboards lassen sich mehrere Nachrichten per Häkchen oder gleich ein ganzer Zeitraum in einem Lauf löschen. Enthalten ab Privat 200 und in jeder Business-Lizenz; bis Business 50 gilt ein Monatskontingent von 500 Löschungen, ab Business 200 ohne Limit
-* NEU: Textvorlagen jetzt auch im Postfach – der Knopf neben dem Kamerasymbol öffnet die Liste mit Titel und Vorschau, ein Klick setzt den Text in die Antwort
-* FIX: Die Textvorlagen beim Anschreiben eines Anbieters sind wieder da – der Knopf steht jetzt über dem Nachrichtenfeld, auch im Fenster „Verkäufer kontaktieren" bei „Sicher bezahlen"
-* FIX: Der Eintrag „Dashboard" im Kleinanzeigen-Menü „Meins" ist wieder da – und jetzt auf jeder Seite von kleinanzeigen.de; gewerbliche Konten finden ihn unter „Mein Business"
-* FIX: Die Online-Sicherung beschädigte Textvorlagen mit Zeilenumbrüchen, Anführungszeichen oder Backslashes, und das Wiederherstellen des Inventars blieb ohne Wirkung – beides funktioniert jetzt zuverlässig. Produktverknüpfungen, Shopify-Stand und Feed-Einstellungen werden jetzt mitgesichert
-* FIX: Die automatische Nachrichtenprüfung hielt bei jeder kurzen Störung mit einer Fehlermeldung an – sie läuft jetzt durch, auch nach dem Ruhezustand des Rechners, und meldet sich nur noch, wenn du bei Kleinanzeigen tatsächlich abgemeldet bist. Mit mehreren offenen Dashboards prüft nur noch eines statt aller gleichzeitig
-* FIX: Der Knopf „Nachrichten übersichtlicher verwalten" unter „Meine Nachrichten" war nach dem Umbau des Postfachs verschwunden
-* FIX: Ein Klick auf das Aktualisieren-Symbol über der Nachrichtenliste sah oft aus, als passiere nichts: Der Abruf dauert einige Sekunden ohne Rückmeldung, und hat sich nichts geändert, bleibt die Liste zu Recht unverändert stehen. Das Symbol pulsiert jetzt, solange geprüft wird, und danach sagt ein kurzer Hinweis, was dabei herauskam – „Keine neuen Nachrichten" oder die Zahl der aktualisierten
-* FIX: Ein zweiter Klick während einer laufenden Prüfung verpuffte wirkungslos. Der Knopf ist jetzt gesperrt, solange sie läuft
-* FIX: Ließ sich beim Aktualisieren nichts laden, wurde die gesamte Nachrichtenliste geleert und durch „Noch keine Nachrichten vorhanden" ersetzt – bei einer kurzen Störung sah es also so aus, als wären alle Nachrichten verschwunden. Die Liste bleibt jetzt stehen, und die Zeile darüber sagt, woran es liegt
-* Verbesserung: Ist das Postfach wirklich leer, steht dort jetzt schlicht „Noch keine Nachrichten vorhanden" – der angehängte Rat, den Login zu prüfen, stimmte seit der Trennung von leer und nicht geladen nicht mehr
+* Исправление: Сразу после установки два окна появились друг на друге, когда приборная панель была впервые открыта - вводный тур и "Что нового?"
+* Новое: Очистка сообщений - в почтовом ящике приборной панели можно удалить несколько сообщений по чек-марке или за целый период в одном прогоне. Содержит от Private 200 и в каждой лицензии Business; до Business 50 действует ежемесячная квота в 500 удалений, от Business 200 без ограничений
+* Новое: Текстовые шаблоны теперь также в почтовом ящике – кнопка рядом с значком камеры открывает список с заголовком и предварительным просмотром, одним щелчком мыши помещает текст в ответ
+* Исправление: текстовые шаблоны, когда сопроводительное письмо провайдера возвращается - кнопка теперь находится над полем сообщения, также в окне «Контактный продавец» на «Безусловно платите»
+* Исправление: Запись «Dashboard» в меню объявлений «My» вернулась — и теперь на каждой странице объявлений.de; коммерческие учетные записи могут найти ее в разделе «Мой бизнес»
+* Исправление: Онлайн резервное копирование поврежденных шаблонов текста с перерывами в строках, цитатами или обратными сокращениями, а восстановление запасов не сработало - оба теперь работают надежно. Ярлыки продукта, настройки Shopify и настройки корма теперь резервируются
+* Исправление: Автоматическая проверка сообщений прекращается с сообщением об ошибке для каждого короткого сбоя — теперь он проходит, даже после того, как компьютер спит, и регистрируется только тогда, когда вы фактически вышли из объявлений.
+* Исправление: Кнопка «Управлять сообщениями более четко» под «Мои сообщения» исчезла после конвертации почтового ящика
+* Исправление: Нажатие на значок обновления над списком новостей часто выглядело так, как будто ничего не происходило: без обратной связи проходит несколько секунд, а если ничего не изменилось, список по праву не изменился. Иконка теперь пульсирует до тех пор, пока проверяется, а затем короткий намек говорит, что вышло - "Нет новых сообщений" или количество обновленных сообщений.
+* Исправление: второй щелчок во время бегового теста был неэффективен. Кнопка теперь заблокирована во время работы
+* Исправление: Если ничего не загружалось во время обновления, весь список новостей был опустошен и заменен на «еще нет новостей» - так что в коротком беспорядке казалось, что все новости исчезли.
+* Улучшение: если почтовый ящик действительно пуст, то теперь он просто «ни одного сообщения по-прежнему нет» - прилагаемый совет проверить логин был неверным, так как разделение пустого и не загруженного
 
 ## 5.9.14
-* FIX: Die automatische Verlängerung lief in der Praxis fast immer direkt nach dem Browserstart statt im vorgesehenen 12-Stunden-Takt – also zu einem Zeitpunkt, an dem die Anmeldung bei Kleinanzeigen oft noch nicht vorlag. Sie blieb dadurch häufig wirkungslos, ohne dass es auffiel
-* NEU: Störungen werden jetzt auch auf Vinted erkannt und dort als Vinted-Störung gemeldet – bisher gab es die Erkennung nur auf Kleinanzeigen, und jede automatisch erkannte Störung zählte als Kleinanzeigen-Störung, egal wo sie auftrat
-* NEU: Läuft auf kleinanzeigen-stoerungen.de gerade schon eine Störung, sagt der Hinweis das direkt – „Störung bei Vinted", dazu die Zahl der Meldungen der letzten Stunde. Du siehst sofort, ob es nur bei dir hakt
-* Verbesserung: In diesem Fall führt der Knopf auf die Störungsseite („Was ist los?") statt in den Melde-Dialog – dort siehst du Karte, Verlauf und kannst dich benachrichtigen lassen. Melden bleibt möglich, ist aber nicht mehr die Hauptsache: Wenn die Störung ohnehin schon erkannt ist, hilft dir die Antwort mehr als eine weitere Meldung
-* NEU: „Nicht mehr fragen" direkt im Hinweis, dazu ein Schalter unter Einstellungen → Erweitert → Störungshinweis
-* Verbesserung: Der Hinweis erscheint nur noch, wenn wirklich etwas dran ist – ein einzelner fehlgeschlagener Aufruf genügt nicht mehr – und höchstens einmal pro Marktplatz und Tag statt bei jedem Seitenwechsel. Nach einer Meldung ist eine Woche Ruhe, nach zweimaligem Wegklicken ein Monat
-* Verbesserung: Der Hinweis sitzt jetzt unten rechts statt mitten im Bild und ist deutlich kleiner
-* FIX: Fehlalarme beseitigt – eine gelöschte Anzeige oder ein alter Link, eine beim Weiterklicken abgebrochene Anfrage und noch ladende Nachrichten galten bisher als Störung
-* FIX: Auf Anmeldeseiten war es genau andersherum: Der Hinweis kam, obwohl nichts kaputt war, während echte Probleme auf der Anmeldeseite von Kleinanzeigen unbemerkt blieben
-* FIX: „Störung melden" im Vinted-Menü öffnete die Kleinanzeigen-Seite statt der Vinted-Seite – von Vinted aus gemeldete Störungen wurden dadurch als Kleinanzeigen-Störungen gezählt
+* Исправление: На практике автоматическое расширение почти всегда запускалось сразу после запуска браузера, а не в запланированном 12-часовом цикле - в то время, когда регистрация для классифицированных объявлений часто еще не была доступна.
+* Новое: Нарушения теперь также обнаруживаются на Vinted и сообщаются там как Vinted возмущение - до сих пор обнаружение было доступно только на объявлениях, и каждое автоматически обнаруженное возмущение считается нарушением классификации, независимо от того, где оно произошло.
+* Новое: Если на kleinanzeigen-stoerungen.de уже сообщают о сбое, в уведомлении сразу появится соответствующее предупреждение.
+* Улучшение: В этом случае кнопка ведет на страницу неисправности ("Что происходит?") вместо диалогового сообщения - где можно увидеть карту, историю и получить уведомление. Отчетность остается возможной, но уже не главное: если неисправность уже обнаружена, ответ поможет вам более чем на одно сообщение
+* Новое: «Не спрашивайте больше» прямо в записке, плюс переключатель в разделе Настройки → Расширенное → Уведомление о сбое
+* Улучшение: Примечание появляется только тогда, когда в нем действительно что-то есть - одного неудавшегося звонка уже недостаточно - и не чаще одного раза на рынке и в день вместо каждой смены страницы.
+* Улучшение: нота теперь находится внизу справа, а не в середине изображения и значительно меньше.
+* Исправление: устранена ложная тревога - удаленное объявление или старая ссылка, отменен запрос при нажатии на него и все еще загрузке сообщений ранее считались ошибкой
+* Исправление: На сайтах регистрации все было наоборот: подсказка пришла, хотя ничего не было сломано, в то время как реальные проблемы на странице регистрации объявлений остались незамеченными.
+* Исправление: «Отчет о неисправности» в меню Vinted открыл страницу объявлений вместо страницы Vinted — нарушения, сообщенные от Vinted, были засчитаны как неисправности объявлений
 
 ## 5.9.13
-* NEU: Übertragung zu Willhaben legt jetzt einen fertigen Entwurf an – mit Kategorie, Zustand, Übergabe, Ort und Bildern; das Formular öffnet sich zum Prüfen und Veröffentlichen (privat und gewerblich)
-* NEU: Einstellungen direkt auf kleinanzeigen.de – im Menü des runden Buttons unter „Einstellungen" und über das Zahnrad in der Leiste auf „Meine Anzeigen" legst du fest, welche Plattformen dir beim Übertragen angeboten werden und was in den Suchergebnissen erscheint; jeder Schalter wirkt sofort
-* NEU: Alter der Anzeige und Preisänderung in den Suchergebnissen lassen sich jetzt ausschalten (Einstellungen → Suchergebnisse)
-* NEU: Auf „Meine Anzeigen" kannst du eine Anzeige jetzt auch zu eBay übertragen – das Dashboard öffnet sich direkt mit dem eBay-Formular
-* Verbesserung: Einstellungen wirken auf kleinanzeigen.de sofort – Suchergebnis-Badges und sichtbare Marktplätze ohne Neuladen der Seite
-* Verbesserung: „Sichtbare Marktplätze" gilt jetzt überall gleich – im Dashboard, in den Marktplatz-Sektionen und auf „Meine Anzeigen"
-* NEU: Direkt nach dem Kauf auf kleinanzeigen-enhanced.de kannst du deine Lizenz auf der Bestellbestätigung aktivieren – ohne Umweg über das Dashboard
-* FIX: Im Anzeigen-Formular saßen Inventar-Auswahl, Emojis, Textvorlagen, Designs und der KI-Button nicht mehr in der Spalte der übrigen Felder – jede Zeile begann an einer anderen Stelle
-* FIX: PDF-Anhänge fehlten in inserierten Anzeigen – beim Speichern eines Artikels wird die PDF jetzt mitgesichert und bei jeder Inserierung neu hochgeladen. Das galt bisher nur für einen Teil der Wege; jetzt für alle: „Meine Anzeigen", Anzeigen-Formular, Import, Shop-Anbindungen, KI-Erstellung und Artikel kopieren
-* FIX: Auch beim Öffnen eines Artikels im Kleinanzeigen-Formular bleibt die PDF jetzt erhalten – bisher war sie beim Bearbeiten noch zu sehen, verschwand aber nach dem Aufgeben der Anzeige
-* Verbesserung: Lässt sich eine PDF nicht übernehmen, sagt Kleinanzeigen-Enhanced das jetzt und nennt den Anhang – bisher ging die Anzeige stillschweigend ohne ihn online
-* Verbesserung: In der Mehrfachbearbeitung wird eine PDF nur noch einmal hochgeladen statt für jeden Artikel einzeln – bei vielen Artikeln dauerte das bisher sehr lange
-* Verbesserung: Die Mehrfachbearbeitung im Inventar zeigt jetzt den gewohnten Fortschritt an – statt eines kleinen Punktes am Speichern-Knopf siehst du, welcher Schritt gerade läuft und wann er fertig ist
-* FIX: Beim Bearbeiten eines Artikels wurde ein PDF-Anhang auch dann als vorhanden angezeigt, wenn die Datei gar nicht mehr verfügbar war – solche Anhänge sind jetzt mit „Datei fehlt" gekennzeichnet
-* NEU: „Fehlende PDF-Kopien nachladen" in den Inventar-Einstellungen holt Anhänge zurück, von denen keine lokale Kopie vorliegt – solange die zugehörige Anzeige noch online ist
-* Verbesserung: Nach dem Laden aus der Online-Sicherung wird darauf hingewiesen, dass PDF-Anhänge ohne Datei zurückkommen – die Online-Sicherung enthält keine Dateien
-* FIX: „Bilder in Originalqualität laden" ließ sich nicht abbrechen – es gibt jetzt einen Abbrechen-Knopf, der auch wirkt
-* FIX: In seltenen Fällen fehlte ein PDF-Anhang in der lokalen Sicherung, ohne dass es auffiel
-* FIX: Der Web-Login auf kleinanzeigen-enhanced.de rutschte unter das Menü und war nur halb sichtbar
-* FIX: Bei der Übertragung zu Willhaben sprang die Beschreibung wieder auf leer zurück – Titel, Preis und Bilder kamen an, der Text nicht
-* Verbesserung: Zu Willhaben werden jetzt die ersten 8 Bilder übertragen – mehr nimmt Willhaben pro Anzeige nicht an, bisher gingen die übrigen unbemerkt verloren
-* Verbesserung: Schlägt das Speichern ins Inventar, Inserieren, Übertragen oder Sichern fehl, fällt uns das jetzt am selben Tag auf – bisher erfuhren wir davon oft erst über eure Rückmeldungen
-* FIX: Die Online-Sicherung meldete einen fehlgeschlagenen Upload als erfolgreich – Fehler werden jetzt erkannt und der Upload wird erneut versucht
-* FIX: Schlug das Speichern einer geplanten Anzeige fehl, blieb der Dialog ohne Rückmeldung stehen
+* Новое: Переезд в Виллхабен теперь создает готовый проект - с категорией, состоянием, передачей, местоположением и изображениями; форма открывается для обзора и публикации (частная и коммерческая)
+* Новое: Настройки непосредственно на Kleinanzeigen.de – в меню круглой кнопки под «Настройки» и с помощью шестерни в баре на «Мои объявления» вы устанавливаете, какие платформы предлагаются вам при передаче и что появляется в результатах поиска; каждый переключатель действует немедленно
+* Новое: Возраст отображения и изменение цены в результатах поиска теперь можно отключить (Настройки → Результаты поиска)
+* Новое: На «Мои объявления» теперь можно просматривать и объявление eBay Трансфер - приборная панель открывается непосредственно с помощью eBayформа
+* Улучшение: Настройки сразу же влияют на Kleinanzeigen.de - значки результатов поиска и видимые рынки без перезагрузки страницы
+* Улучшение: «Видимые рынки» теперь применяются везде одинаково — в панели инструментов, в разделах Marketplace и на «Мои объявления»
+* Новое: Сразу после покупки на классифицированном ads-enhanced.de вы можете активировать свою лицензию на подтверждение заказа - без объезда через панель инструментов
+* Исправление: В рекламной форме выбор инвентаря, смайлики, текстовые шаблоны, дизайны и кнопка AI больше не сидели в столбце оставшихся полей - каждая строка начиналась в другом месте.
+* Исправление: PDF-вложения отсутствовали в объявлении - при сохранении статьи PDF теперь резервируется и перезагружается с каждой объявлением. Это было верно только для части пути; теперь для всех: «Мои объявления», форма объявления, импорт, соединения с магазинами, создание искусственного интеллекта и копирование статей
+* Исправление: Даже при открытии статьи в засекреченной рекламной форме PDF-файл теперь сохраняется - до сих пор он был виден во время редактирования, но исчез после отказа от объявлений.
+* Улучшение: если PDF-файл не может быть принят, говорит классифицированная объявление, усиленная сейчас, и называет вложение - до сих пор объявление молчало без него в Интернете.
+* Улучшение: В многократном редактировании PDF загружается только один раз, а не по отдельности для каждой статьи - для многих статей это заняло очень много времени.
+* Улучшение: множественное редактирование в инвентаре теперь показывает обычный прогресс - вместо небольшой точки на кнопке сохранения вы можете увидеть, какой шаг в настоящее время выполняется и когда он завершен.
+* Исправление: При редактировании статьи вложение PDF отображалось как существующее, даже если файл больше не был доступен - такие вложения теперь помечены как «отсутствующий файл».
+* Новое: «Перезагрузка отсутствующих PDF-копий» в настройках инвентаря извлекает вложения, локальная копия которых недоступна — до тех пор, пока соответствующее объявление все еще находится в Интернете.
+* Улучшение: после загрузки из онлайн-резервной копии рекомендуется, чтобы вложения PDF возвращались без файла - онлайн-резервная копия не содержит никаких файлов.
+* Исправление: «Загрузка картинок в оригинальном качестве» отменить не удалось — теперь работает кнопка отмены
+* Исправление: В редких случаях в локальной резервной копии отсутствовало вложение PDF, которое не было замечено.
+* Исправление: вход в сеть на классифицированном ads-enhanced.de проскользнул под меню и был виден только наполовину
+* Исправление: При переводе в Вильхабен описание снова опустело – название, цена и картинки прибыли, текст не попал.
+* Улучшение: первые 8 изображений теперь передаются в Willhaben - больше Willhaben не принимает на дисплей, пока остальные были потеряны незамеченными.
+* Улучшение: Если инвентарь, реклама, передача или резервное копирование не удается, мы замечаем это в тот же день - до сих пор мы часто узнавали об этом только через ваши отзывы.
+* Исправление: онлайн-резервная копия сообщила о неудачной загрузке как об успешной — ошибки теперь обнаруживаются, и загрузка снова проверяется.
+* Исправление: Если сохранение запланированной объявлений не удалось, диалог прекращается без обратной связи
 
 ## 5.9.12
-* Verbesserung: Kleinanzeigen-Seiten laden deutlich schneller – der PDF-Export wird erst geladen, wenn du ihn nutzt
-* Verbesserung: Der zusätzliche Bilderupload im Anzeigen-Formular ist entfallen – Kleinanzeigen kann Mehrfachauswahl und Sortieren inzwischen selbst
-* Verbesserung: Die Startseite gibt es nur noch in der neuen Ansicht mit deiner Mehrwert-Übersicht; Follower-/Anfragen-Diagramm und der CSV-Export der Nachrichten-Anzahl entfallen damit
-* FIX: Bilder in ungewöhnlichen Formaten (z. B. WebP) fehlten in der Sicherung – nicht lesbare Bilder werden jetzt gemeldet
-* FIX: Ein einzelnes fehlendes Bild im Archiv brach die gesamte Wiederherstellung ab
-* FIX: Abgebrochene Dateiauswahl beim Wiederherstellen blieb ohne Meldung stehen
-* FIX: „Ordner-Sicherung importieren" beachtete weder Vorlagenlimit noch „Nur Artikel importieren"
-* FIX: Nach „Bilder lokal speichern" blieb das Erstellen einer Sicherung ohne Abschluss stehen
-* FIX: Ein beschädigtes Archiv konnte beim Wiederherstellen vorhandene Bilder löschen – es wird jetzt erst vollständig geprüft
-* Verbesserung: Der Fortschritt beim Sichern zeigt durchgehend, was gerade passiert
-* Verbesserung: Die Zusammenfassung nach dem Wiederherstellen nennt ausgelassene Artikel (Vorlagenlimit) und leere Sicherungen
-* FIX: „Suchen & Ersetzen" im Anzeigen-Titel blieb wirkungslos, sobald ein Artikel keinen Anzeigen-Titel hatte
-* FIX: Schlug in der Massenbearbeitung ein Schritt fehl, blieb der Speichern-Button im Ladezustand – jetzt gibt es eine Meldung
-* Verbesserung: Suchbegriff ohne Treffer wird gemeldet, und es wird dann nichts neu gespeichert
-* Verbesserung: „Suchen & Ersetzen" ersetzt alle Vorkommen; auf Wunsch nur die erste Fundstelle
-* FIX: Beim Übernehmen von Anzeigen blieb die Kategorie manchmal leer – jetzt gibt es einen Hinweis, wenn die Anmeldung bei Kleinanzeigen fehlt
-* Verbesserung: Findet Kleinanzeigen keine passende Kategorie, schlägt die KI eine vor – jetzt auch beim Laden in den Editor und beim Speichern im Inventar
+* Улучшение: Маленькие рекламные страницы загружаются намного быстрее - экспорт PDF будет загружаться только при его использовании
+* Улучшение: дополнительная загрузка изображения в форме объявления была исключена - классифицированные объявления теперь могут самостоятельно выбирать и сортировать несколько изображений.
+* Улучшение: Стартовая страница доступна только в новом виде с вашим обзором с добавленной стоимостью; диаграмма подписчика / запроса и экспорт CSV количества сообщений устранены.
+* Исправление: в резервной копии отсутствовали изображения в необычных форматах (например, WebP) - теперь сообщается о нечитаемых изображениях
+* Исправление: одно недостающее изображение в архиве аннулировало все восстановление
+* Исправление: Отмена выбора файлов при восстановлении остановлена без сообщения
+* Исправление: «Import Folder Backup» не соблюдал ограничения шаблона и «Import Items Only»
+* Исправление: После «Сохранить снимки локально» создание резервной копии прекратилось без завершения
+* Исправление: Поврежденный архив может удалить существующие изображения при восстановлении - теперь он полностью проверен
+* Улучшение: прогресс в обеспечении последовательно показывает, что происходит
+* Улучшение: Резюме после восстановления вызовов опущенных предметов (предел шаблона) и пустых предохранителей
+* Исправление: «Поиск и замена» в заголовке объявления оставались неэффективными, когда в статье не было заголовка объявления.
+* Исправление: Если один шаг не удался в массовой обработке, кнопка памяти осталась в состоянии зарядки — теперь есть сообщение
+* Улучшение: Поисковый термин без хитов сообщается, а затем ничего не восстанавливается
+* Улучшение: «Поиск и замена» заменяет все события; по запросу только первая ссылка
+* Исправление: При переходе на объявление категория иногда оставалась пустой — теперь есть намек, если регистрация для классифицированных объявлений отсутствует
+* Улучшение: если в объявлениях не найдена подходящая категория, ИИ предлагает ее — теперь и при загрузке в редактор, и при экономии в инвентаре.
 
 ## 5.9.11
-* FIX: Im Feedback-Formular passierte beim Absenden einer sehr kurzen Nachricht nichts – jetzt zeigt das Formular beim Tippen, wie viele Zeichen noch fehlen
-* Verbesserung: Sendest du beim Feedback den Diagnosebericht mit, enthält er mehr Angaben zu deiner Einrichtung (z. B. verbundene Plattformen und Feed-Zustand) – damit lässt sich dein Anliegen schneller einordnen
+* Исправление: при отправке очень короткого сообщения ничего не происходило в форме обратной связи — теперь форма показывает при наборе, сколько символов все еще отсутствует
+* Улучшение: Если вы отправляете диагностический отчет с обратной связью, он содержит больше информации о вашем объекте (например, подключенных платформах и состоянии подачи) - это облегчает классификацию вашего запроса быстрее.
 
 ## 5.9.10
-* FIX: Das Veröffentlichen mehrerer Artikel aus dem Inventar brach mit einer Fehlermeldung ab – behoben
-* FIX: Feed-, Shop- und Shopify-Sync blieben bei privaten Kleinanzeigen-Konten stehen, sobald das Kontingent erreicht schien
-* Verbesserung: Schlägt das Veröffentlichen fehl, nennt die Meldung jetzt die Ursache
-* Verbesserung: Fehlen Pflichtangaben, werden sie klar benannt (statt technischer Feldnamen und Doppelungen) und lassen sich direkt bei Kleinanzeigen ergänzen
+* Исправление: Публикация нескольких элементов из инвентаря была нарушена сообщением об ошибке - исправлено
+* Исправление: Feed, Shop и Shopify Sync остановились на закрытых счетах, как только квота, казалось, была достигнута
+* Улучшение: если публикация не удалась, в отчете теперь указана причина.
+* Улучшение: Если обязательная информация отсутствует, она четко называется (вместо технических названий полей и дубликатов) и может быть дополнена непосредственно для классифицированных объявлений.
 
 ## 5.9.9
-* NEU: „Als PDF speichern" ist jetzt auch über das Kleinanzeigen-Enhanced-Menü auf jeder Anzeige erreichbar
-* FIX: Auf manchen Anzeigenseiten fehlte der Button „Als PDF speichern" – er wird jetzt zuverlässig gesetzt
-* FIX: In eBay-Kategorien ohne Zustandsauswahl (z. B. Tickets) ließ sich nichts einstellen – es wurde ein Zustand verlangt, den es dort gar nicht gibt
+* Новое: «Сохранить как PDF» теперь также можно получить доступ через классифицированное меню с улучшенной объявлением в каждом объявлении.
+* Исправление: На некоторых рекламных страницах отсутствовала кнопка «Сохранить как PDF» — теперь она надежно установлена
+* Исправление: IN eBayКатегории без выбора штата (например, билеты) не могут быть установлены - требуется государство, которого там не существует
 
 ## 5.9.8
-* NEU: Dein Anzeigenkontingent bei Kleinanzeigen ist jetzt auf der Startseite und in der Anzeigenübersicht sichtbar
-* NEU: Vor dem Veröffentlichen mehrerer Artikel wird gewarnt, wenn dein Kontingent nicht reicht
-* FIX: Bei den neuen gewerblichen Tarifen wurde das Kontingent nicht mehr erkannt – Feed-Sync, Shop-Sync und Bulk-Veröffentlichung prüfen es wieder
-* FIX: Feed- und Shop-Sync berücksichtigen bei privaten Konten jetzt das Anzeigenlimit und zeigen den richtigen Kontingent-Stand an
-* FIX: In manchen eBay-Kategorien (z. B. Tickets) fehlte das Pflichtfeld „Zustand" – eBay lehnte das Einstellen dann mit einer Fehlermeldung ab
-* FIX: Beim Wechsel der eBay-Kategorie bleiben keine Felder der zuvor gewählten Kategorie mehr stehen
+* Новое: Ваша квота объявлений для классифицированных объявлений теперь видна на главной странице и в обзоре объявлений
+* Новое: Вы будете предупреждены о том, чтобы не публиковать несколько статей, если вашей квоты недостаточно.
+* Исправление: Квота больше не была признана в новых коммерческих тарифах - публикация Feed-Sync, Shop-Sync и Bulk снова ее проверяет
+* Исправление: Feed and Shop Sync теперь рассматривает рекламный лимит для частных аккаунтов и показывает правильный уровень квоты
+* Исправление: В некоторых eBay- Категории (например, билеты) отсутствуют в обязательном поле "Условие" - eBay И он отверг его, назвав его ложным.
+* Исправление: при смене eBayКатегория больше не будет оставаться полями ранее выбранной категории.
 
 ## 5.9.7
-* Verbesserung: Das Dashboard startet deutlich schneller – besonders beim ersten Öffnen am Tag
-* Verbesserung: Dauert der Start doch einmal länger, zeigt der Ladebildschirm jetzt an, was gerade passiert
-* FIX: Eine langsame oder gestörte Internetverbindung meldet dich nicht mehr von deiner Lizenz ab – Kleinanzeigen-Enhanced arbeitet dann mit dem zuletzt bekannten Stand weiter
-* NEU: Der eBay-Bereich lässt sich nach Status filtern – wahlweise nur aktive, nur verkaufte oder nur nicht verkaufte Anzeigen; die Auswahl bleibt bis zum nächsten Öffnen erhalten
-* NEU: Ein zusätzlicher Filter zeigt nur Anzeigen einer bestimmten eBay-Kategorie an; die Kategorie steht außerdem als eigene Spalte in der Liste
-* NEU: Der eBay-Bereich zeigt die Artikelnummer (SKU) und die eBay-Artikelnummer als eigene Spalten – beide sortierbar und über die Suche auffindbar
-* Verbesserung: Suche, Filter und Spaltenauswahl im eBay-Bereich sind jetzt genauso aufgebaut wie in den Shop-Bereichen
+* Улучшение: приборная панель начинает работать намного быстрее, особенно при открытии в первый день.
+* Улучшение: если запуск занимает больше времени, экран загрузки теперь показывает, что происходит.
+* Исправление: медленное или нарушенное подключение к Интернету больше не выводит вас из вашей лицензии - расширенная классификация затем продолжит работу с последним известным статусом.
+* Новое: eBay- Канальные фильтры по статусу – выборочно только активные, только продаваемые или только непроданные объявления; выбор остается до следующего открытия
+* Новое: Новый фильтр показывает только объявления определенного eBayКатегория; категория также фигурирует как отдельная колонка в списке.
+* Новое: eBay- Площадь показывает номер статьи (SKU) и eBay- номер статьи в виде отдельных столбцов - как сортируемый, так и находимый с помощью поиска
+* Улучшение: поиск, фильтры и выбор колонок в eBay- В настоящее время территория расположена точно так же, как и в магазинах.
 
 ## 5.9.6
-* FIX: Das Dashboard erkennt jetzt sofort, wenn du dich bei Kleinanzeigen ab- oder wieder anmeldest – bisher blieb die Anzeige bis zum Neustart des Browsers auf dem alten Stand
-* FIX: Ist Kleinanzeigen vorübergehend nicht erreichbar, wird das als Verbindungsproblem angezeigt, statt fälschlich zum Einloggen aufzufordern
-* FIX: Die Sortierung nach Preis im Willhaben-Bereich und in der Merkliste berücksichtigt jetzt den tatsächlichen Betrag
-* FIX: Der Export aus Anzeigen und Inventar erzeugt keine leeren Dateien mehr
-* FIX: Der eBay-Bereich zeigt deine Angebote jetzt auch bei sehr großen eBay-Konten – bisher blieb die Liste dort leer
-* FIX: Verkaufte eBay-Anzeigen erscheinen jetzt in der Übersicht
+* Исправление: Панель приборов теперь распознает сразу же, когда вы выходите из системы или возвращаетесь к засекреченным объявлениям - до перезагрузки браузера объявление оставалось прежним.
+* Исправление: Если объявления временно недоступны, это отображается как проблема подключения, а не неправильное требование войти в систему.
+* Исправление: Сортировка по цене в диапазоне Willhaben и в списке теперь учитывает фактическую сумму
+* Исправление: Экспорт из объявлений и инвентаря больше не генерирует пустые файлы
+* Исправление: The FIX eBay- Район теперь показывает ваши предложения даже с очень большими eBayСчета - пока список там оставался пустым
+* Исправление: Продано eBay- Ads теперь появляются в обзоре
 
 ## 5.9.5
-* NEU: Der Feed-Import kann bei neu erstellten Anzeigen die Kleinanzeigen-Häkchen „Telefonnummer anzeigen" und „Adresse veröffentlichen" automatisch setzen – einstellbar in den Feed-Einstellungen unter „Übertragung" (standardmäßig ausgeschaltet)
-* FIX: Die Häkchen „Telefonnummer anzeigen" und „Adresse veröffentlichen" bleiben beim Aktualisieren bestehender Anzeigen (z. B. beim Feed-Abgleich) jetzt erhalten
+* Новое: Для вновь созданных объявлений импорт кормов может автоматически устанавливать галочки «Показать номер телефона» и «Обнародовать адрес» — регулируемые в настройках корма под «Передача» (выключен по умолчанию)
+* Исправление: теперь флажки «Показать номер телефона» и «Опубликовать адрес» будут сохранены при обновлении существующих объявлений (например, при сопоставлении каналов).
 
 ## 5.9.4
-* NEU: Der eBay-Bereich zeigt jetzt, welches eBay-Konto verbunden ist – mit direktem Link zum eBay-Profil.
-* FIX: Der Willhaben-Bereich zeigt jetzt zuverlässig alle Anzeigen statt nur der ersten 50
+* Новое: eBayАреал показывает, что eBayАккаунт подключен - с прямой ссылкой на eBayПрофиль.
+* Исправление: В зоне Willhaben теперь надежно отображаются все объявления вместо первых 50
 
 ## 5.9.3
-* FIX: Private Anzeigen scheitern nicht mehr mit „Pflichtfelder fehlen: Telefonnummer" – Kleinanzeigen hat das Telefonfeld für private Anzeigen entfernt; eine hinterlegte Telefonnummer (gewerbliche Konten) wird weiterhin übernommen
-* FIX: Die Sicherung als ZIP-Datei enthält jetzt zuverlässig alle Artikel und Bilder; die Erfolgsmeldung zeigt zur Kontrolle die Anzahl der gesicherten Artikel und Bilder an
+* Исправление: Частная объявление больше не терпит неудачу с «обязательными полями, отсутствующими: номер телефона» - засекреченные объявления удалили поле телефона частной объявлений; сохраненный номер телефона (коммерческие учетные записи) будет по-прежнему захватываться.
+* Исправление: резервная копия в виде ZIP-файла теперь надежно содержит все статьи и изображения; сообщение об успехе показывает количество сохраненных статей и изображений для управления.
 
 ## 5.9.2
-* NEU: „Quelle fehlt"-Einträge im Feed-Import lassen sich jetzt direkt in der Übersicht entfernen – einzeln oder als Auswahl
-* Verbesserung: Feed-Einträge, deren Anzeige bei Kleinanzeigen bereits gelöscht wurde, werden beim Abgleich automatisch aufgeräumt
+* Новое: записи «Источник отсутствует» в импорте кормов теперь могут быть удалены непосредственно в обзоре - индивидуально или в виде выбора.
+* Улучшение: записи в лентах, которые уже были удалены для классифицированных объявлений, автоматически очищаются во время сопоставления.
 
 ## 5.9.1
-* NEU: Beim Inserieren zu Kleinanzeigen fragt das Dashboard einmalig nach einer Standard-PLZ, falls noch keine hinterlegt ist – statt dass Anzeigen an der fehlenden Pflichtangabe scheitern
-* NEU: Massenübertragungen halten automatisch an, wenn mehrere Anzeigen in Folge am selben Fehler scheitern, und zeigen die Ursache direkt an
-* FIX: Der im Profil hinterlegte Ort geht beim Speichern der Einstellungen nicht mehr verloren
+* Новое: При объявлении засекреченных объявлений приборная панель запрашивает стандартную открытку, если она уже не хранится, вместо объявлений, которая не работает из-за отсутствия обязательной информации.
+* Новое: Массовые передачи прекращаются автоматически, если несколько объявлений выходят из строя подряд из-за одной и той же ошибки, и показывают причину напрямую.
+* Исправление: местоположение, сохраненное в профиле, больше не теряется при сохранении настроек.
 
 ## 5.9
-* NEU: Die komplett überarbeitete Home zeigt auf einen Blick, wie Kleinanzeigen-Enhanced dir Arbeit und Zeit spart – unter anderem durch Verlängerungen, Inserierungen, Übertragungen und Synchronisierungen
-* NEU: Deine persönlichen Werte werden lokal erfasst und können für verschiedene Zeiträume angesehen werden; die bisherige Home bleibt jederzeit auswählbar
-* NEU: Inventar-Belegung, KI-Credits, Follower und neue Anfragen sind jetzt direkt auf der Home sichtbar
-* Verbesserung: Übertragungen zu Vinted übernehmen Preise zuverlässiger, passen lange Texte automatisch an und unterstützen die Kategorieauswahl
-* Verbesserung: Das Inventar warnt rechtzeitig vor einem vollen Speicher; vorhandene Artikel bleiben auch am Limit sichtbar und können weiterhin verwaltet werden
-* FIX: eBay-Anzeigen werden nach dem erneuten Laden im Dashboard wieder korrekt dargestellt
-* FIX: Der PDF-Export von Nachrichtenverläufen zeigt den Anzeigentitel jetzt auch bei bereits gelöschten Anzeigen
-* NEU: Anzeigen und Inventar zeigen in einer neuen Spalte, ob „Direkt kaufen" aktiviert ist (bei gewerblichen Konten standardmäßig ausgeblendet, über die Spaltenauswahl einblendbar)
-* NEU: „Direkt kaufen" kann jetzt direkt beim Bearbeiten eines Artikels im Inventar aktiviert oder deaktiviert werden
-* NEU: „Direkt kaufen" kann in der Mehrfachbearbeitung von Anzeigen und Inventar für viele Einträge gleichzeitig aktiviert oder deaktiviert werden
-* FIX: „Direkt kaufen" bleibt jetzt erhalten, wenn eine bestehende Anzeige im Inventar gespeichert und später aus dem Inventar veröffentlicht wird
+* Новое: Полностью обновленный Дом показывает с первого взгляда, как повышение уровня объявлений экономит вашу работу и время, в том числе за счет расширений, рекламы, переводов и синхронизации.
+* Новое: Ваши личные ценности регистрируются локально и могут просматриваться в течение разных периодов времени; предыдущий дом остается доступным в любое время.
+* Новое: Занятость инвентаря, кредиты ИИ, подписчики и новые запросы теперь видны прямо на дому
+* Улучшение: переводы на Vinted более надежно определяют цены, автоматически корректируют длинные тексты и поддерживают выбор категорий.
+* Улучшение: инвентарь предупреждает во времени о полной памяти; существующие элементы остаются видимыми на пределе и все еще могут управляться.
+* Исправление: eBay- Рекламные объявления отображаются снова правильно на приборной панели после перезагрузки
+* Исправление: Экспорт PDF историй сообщений теперь показывает заголовок объявления даже для уже удаленных объявлений.
+* Новое: Объявления и инвентарь показывают в новой колонке, активируется ли «покупка напрямую» (скрыто по умолчанию в коммерческих учетных записях, отображается через выбор колонки)
+* Новое: «Купить напрямую» теперь можно активировать или деактивировать непосредственно при редактировании элемента в инвентаре.
+* Новое: «Покупка напрямую» может быть активирована или деактивирована одновременно при многократной обработке объявлений и инвентаря для многих записей.
+* Исправление: «Купить напрямую» теперь сохраняется, если существующее объявление сохранено в инвентаре и позже опубликовано из инвентаря.
 
 ## 5.8.58
-* Verbesserungen und Fehlerbehebungen
+* Улучшения и устранение неполадок
 
 ## 5.8.57
-* FIX: Bilder im PDF-Export von Nachrichtenverläufen werden nicht mehr über Seitenumbrüche hinweg abgeschnitten
-* Verbesserung: Mehrere Anzeigen aktivieren oder pausieren zeigt jetzt einen Live-Fortschritt
+* Исправление: Изображения в PDF-экспорте историй сообщений больше не разрезаются по страницам
+* Улучшение: включите или приостановите несколько объявлений, показывая прогресс в реальном времени
 
 ## 5.8.56
-* FIX: Mehrfachbearbeitung lässt „Versand möglich" bei Business-Anzeigen unverändert, wenn nur Preis oder andere Angaben angepasst werden
+* Исправление: Множественная обработка оставляет «возможной отправку» без изменений для бизнес-объявлений, если скорректирована только цена или другая информация.
 
 ## 5.8.55
-* FIX: Ungesendete Nachrichtentexte bleiben beim Aktualisieren der Nachrichtenansicht erhalten
-* Verbesserung: Die Nachrichtenansicht aktualisiert ruhiger und flackert weniger
+* Исправление: тексты неотправленного сообщения сохраняются при обновлении представления сообщения
+* Улучшение: обновления просмотра новостей более спокойны и меньше мерцают
 
 ## 5.8.54
-* NEU: Auswahl in Anzeigen und Inventar kann optional beim Suchen und Filtern erhalten bleiben
-* FIX: Shopware-Einstellungen bleiben erreichbar, auch wenn die Verbindung wegen falscher URL oder Zugangsdaten nicht hergestellt werden kann
-* Verbesserung: Shopware zeigt bei falscher Shop-URL verständlichere Hinweise
+* Новое: Выбор в объявлении и инвентаризации может быть сохранен при поиске и фильтрации
+* Исправление: настройки Shopware остаются доступными, даже если соединение не может быть установлено из-за неправильного URL или данных доступа.
+* Улучшение: Shopware показывает более понятные подсказки в случае неправильного URL магазина
 
 ## 5.8.53
-* Verbesserung: Die Veröffentlichung und Bearbeitung von Anzeigen wurde im Hintergrund vereinheitlicht
-* Verbesserung: Probleme bei automatischen Abläufen lassen sich künftig gezielter erkennen und beheben
-* Verbesserung: Verständliche Fehlermeldung, wenn die Versanddaten einer Anzeige nicht gelesen werden können
-* Verbesserung: Schlägt der automatische Feed-/Shop-Abgleich einer Anzeige wiederholt fehl, wird er für diese Anzeige pausiert und im Feed-Dashboard angezeigt – statt unbemerkt weiter fehlzuschlagen
+* Улучшение: публикация и редактирование объявлений унифицированы в фоновом режиме
+* Улучшение: Проблемы с автоматическими процессами могут быть определены и решены более конкретно в будущем.
+* Улучшение: понятное сообщение об ошибке, если данные доставки объявления не могут быть прочитаны
+* Улучшение: если автоматическое сравнение объявлений с кормом / магазином неоднократно терпит неудачу, оно приостанавливается для этого объявления и отображается на панели управления кормом - вместо того, чтобы незамеченным далее.
 
 ## 5.8.52
-* NEU: Der App-Menüpunkt im Dashboard zeigt jetzt, dass du dein Inventar einfach zu clasify übertragen kannst
-* Verbesserung: Die Inventar-Übertragung zu clasify kann direkt aus dem App-Hinweis gestartet werden
-* Verbesserung: Wenn kein Inventar vorhanden ist, öffnet der App-Menüpunkt direkt die clasify App
-* Verbesserung: Die automatische Anzeigenverlängerung ist nur noch mit aktiver Lizenz verfügbar
+* Новое: Пункт меню приложения на панели инструментов теперь показывает, что вы можете легко перенести свой инвентарь для классификации.
+* Улучшение: Передача инвентаря для классификации может быть начата непосредственно из подсказки приложения
+* Улучшение: если нет инвентаря, точка меню приложения откроет приложение Clasify напрямую.
+* Улучшение: автоматическое обновление рекламы доступно только с активной лицензией
 
 ## 5.8.51
-* NEU: Das Dashboard weist auf verlängerbare Kleinanzeigen-Anzeigen hin und kann diese direkt prüfen bzw. verlängern
-* Verbesserung: Anzeigen werden bei privaten Kleinanzeigen-Accounts standardmäßig im Hintergrund auf Verlängerung geprüft und können in den Einstellungen deaktiviert werden
-* FIX: Tabellenköpfe bleiben beim Scrollen wieder korrekt ausgerichtet und werden nicht mehr abgeschnitten
-* FIX: Bearbeitete Inventar-Artikel behalten ihr ursprüngliches Erstelldatum und springen dadurch nicht mehr als neue Artikel nach oben
+* Новое: Панель приборов показывает расширяемые объявления и может проверять или расширять их напрямую
+* Улучшение: объявления проверяются на обновление в фоновом режиме для частных учетных записей по умолчанию и могут быть деактивированы в настройках
+* Исправление: Заголовки таблиц остаются правильно выровненными снова при прокрутке и больше не отрезаны
+* Исправление: Отредактированные инвентарные предметы сохраняют свою первоначальную дату создания и больше не прыгают в качестве новых предметов
 
 ## 5.8.50
-* Verbesserung: Hinweise zu clasify Business und dem Shopify Auto-Sync wurden aktualisiert und verständlicher formuliert
+* Улучшение: Заметки о классификации бизнеса и Shopify Auto-Sync были обновлены и сформулированы более понятным образом.
 
 ## 5.8.49
-* FIX: Willhaben-Verbindung – Anzeigen und Übertragungen laden wieder zuverlässig
-* Verbesserung: Feed-Import Optimierungen
+* Исправление: Готовое подключение - снова надежно загружать объявление и передачи
+* Улучшение: оптимизация импорта кормов
 
 ## 5.8.48
-* NEU: eBay – gewerbliche Verkäufer können Rahmenbedingungen für Zahlung, Versand und Rücknahme beim Einstellen verwenden
-* FIX: Google Tabellen im manuellen Import sind im Dunkelmodus wieder ohne Hover lesbar
+* Новое: eBay Коммерческие продавцы могут использовать рамочные условия для оплаты, доставки и возврата при найме.
+* Исправление: таблицы Google в ручном импорте снова можно читать в темном режиме без зависания
 
 ## 5.8.47
-* Verbesserung: PDF-Export zeigt Nachrichtenbilder größer an
-* Verbesserung: Shopify Auto-Sync wird zuverlässiger fortgesetzt und zeigt unterbrochene oder übersprungene Läufe im Status an
-* Verbesserung: Feed Auto-Sync startet und überwacht Hintergrundläufe zuverlässiger
-* FIX: Shopify Auto-Sync erkennt unterbrochene Produktlade-Läufe früher und blockiert den nächsten Sync nicht mehr
+* Улучшение: экспорт PDF показывает изображения сообщений больше
+* Улучшение: Shopify Auto-Sync продолжает работать более надежно, показывая прерванные или пропущенные пробежки в статусе
+* Улучшение: питание Auto-Sync запускается и мониторы фона работают более надежно
+* Исправление: Shopify Auto-Sync обнаруживает прерванную загрузку продукта и прекращает блокировать следующую синхронизацию
 
 ## 5.8.46
-* FIX: Sicherungen übernehmen Shopify-Verknüpfungen zu Kleinanzeigen-Anzeigen wieder zuverlässig
+* Исправление: резервные копии надежно восстанавливают ссылки Shopify на классифицированные объявления
 
 ## 5.8.45
-* FIX: Vorhandene Anzeigen mit Sonderzeichen im Titel werden beim automatischen Pausieren zuverlässiger erkannt
+* Исправление: Существующие объявления со специальными символами в заголовке более надежно распознаются при автоматической паузе
 
 ## 5.8.44
-* Verbesserung: Feed-Import – wiederholt fehlschlagende Produkte werden sichtbar blockiert und können gezielt reaktiviert werden
+* Улучшение: импорт кормов - многократно неисправные продукты заметно блокируются и могут быть специально активированы.
 
 ## 5.8.43
-* Verbesserung: Dashboard-Navigation aufgeräumt – Lizenz, KI, App und Profil werden kompakter und einheitlicher dargestellt
+* Улучшение: Навигация на приборной панели очищена - Лицензия, ИИ, приложение и профиль представлены более компактно и равномерно
 
 ## 5.8.42
-* FIX: Feed-Import – langer Abgleich nun zuverlässiger
-* Verbesserung: Feed-Import – Google-Sheets und Drive-Bilder können nun zuverlässiger genutzt werden
-* Hinweis: Der alte CSV-Import ist veraltet – für neue Produktimporte und regelmäßige Aktualisierungen bitte den Feed-Import nutzen
+* Исправление: Импорт кормов: долгое согласование теперь более надежно
+* Улучшение: импорт кормов - теперь листы Google и изображения дисков можно использовать более надежно
+* Примечание: Старый импорт CSV устарел - используйте импорт кормов для импорта новых продуктов и регулярных обновлений.
 
 ## 5.8.41
-* FIX: Vinted-Dashboard – „Alle auswählen" in der Anzeigen-Tabelle markiert jetzt auch die einzelnen Checkboxen korrekt
-* Verbesserung: Vinted-Dashboard – Systemnachrichten werden lesbarer dargestellt und nicht beantwortbare Unterhaltungen sperren das Antwortfeld
-* Verbesserung: Feed-Import – Google-Sheet- und URL-Links werden robuster verarbeitet
+* Исправление: Винтированная панель инструментов - «Выберите все» в таблице объявлений теперь также правильно помечает отдельные флажки
+* Улучшение: Винтированная панель инструментов - системные сообщения отображаются более читаемым способом, а разговоры без ответа блокируют поле отклика
+* Улучшение: импорт кормов - лист Google и ссылки URL обрабатываются более надежно
 
 ## 5.8.40
-* Verbesserung: Feed-Import – Abgleich mit Live-Fortschritt, Abbrechen-Button und schnellerer Verarbeitung
-* FIX: Feed-Import – geänderte oder auffällige Feed-Dateien können geprüft und bestätigt werden
-* FIX: Versanddaten und Impressum werden beim Feed-Abgleich zuverlässiger übernommen
+* Улучшение: импорт кормов - соответствие с живым прогрессом, кнопка отмены и более быстрая обработка
+* Исправление: Импорт корма - измененные или заметные файлы корма могут быть проверены и подтверждены
+* Исправление: Данные и сведения об издателе отгрузки принимаются более надежно во время сравнения кормов
 
 ## 5.8.39
-* NEU: Vinted – Preistyp und Versand für Kleinanzeigen-Übertragungen einstellbar
-* FIX: Versand und „Direkt kaufen“ werden beim Laden in den Kleinanzeigen-Editor wieder korrekt übernommen
+* Новое: Vinted - тип цены и отгрузка, регулируемые для секретных сообщений
+* Исправление: Отгрузка и «Купить напрямую» корректно возвращаются редактору объявлений при загрузке
 
 ## 5.8.38
-* NEU: Feed-Import (Beta) – deutlich erweitert
-  - XLSX-Dateien und XLSX-URL-Feeds werden unterstützt (auch mit Banner-/Titelzeile vor den Headern)
-  - Neue Spalte „Status" (aktiv/inaktiv) – inaktive Produkte werden beim Sync pausiert oder gelöscht (wählbar)
-  - Preistyp pro Zeile mappbar (Festpreis, VB, Zu verschenken) – erkennt deutsche und englische Schreibweisen wie VHB oder gratis
-  - Versandmethoden über den Picker wählbar
-  - Versand-Änderungen werden auf bestehende Anzeigen übernommen (neuer Toggle „Versand synchronisieren")
-  - Netto-zu-Brutto-Umrechnung mit konfigurierbarem MwSt.-Satz
-  - Optionale Rundung auf ganze Euro
-  - Stellenanzeigen-Support: PLZ pro Anzeige und externer Bewerbungslink (Partner-Link) – Stellenanzeigen werden ohne Preis inseriert
-  - Neuer „Alle abgleichen"-Button mit Vorschau-Dialog
-  - Neuer „Im Editor laden"-Button: Produkte direkt im Kleinanzeigen-Editor öffnen und anpassen
+* Новое: Feed-Import (Beta) – значительно расширена
+  - Поддерживаются файлы XLSX и URL-каналы XLSX (также с линией баннера / заголовка перед заголовками).
+  - Новый столбец «Статус» (активный/неактивный) — неактивные продукты приостанавливаются или удаляются при синхронизации (выбираемые)
+  - Тип цены за строку mappbar (фиксированная цена, VB, To give away) - распознает немецкое и английское написание, такое как VHB или бесплатно
+  - Способы доставки могут быть выбраны через пикер.
+  - Изменения в доставке переносятся на существующие рекламные объявления (новый переключатель «Синхронная доставка»).
+  - Чистая валовая конверсия по настраиваемой ставке НДС
+  - Опциональное округление до всего евро
+  - Поддержка объявлений работы: почтовый код на объявление и внешняя ссылка на приложение (ссылка на партнера) - объявления о работе рекламируются без цены
+  - Новая кнопка «Примирить всех» с диалогом предварительного просмотра
+  - Новая кнопка «Загрузка в редакторе»: откройте и настройте продукты непосредственно в редакторе объявлений
 
 ## 5.8.37
-* FIX: Anpassung an die neue Kleinanzeigen-Suchergebnisliste
-  - Datum-Badge (Alter der Anzeige) und Bookmark-Stern werden in der Listenansicht wieder angezeigt
+* Исправление: Адаптация к новому списку результатов поиска по объявлениям
+  - Знак даты (возраст отображения) и звезда закладок снова отображаются в виде списка
 
 ## 5.8.36
-* Verbesserung: Auswahlzähler in Tabellen mit Mehrfachauswahl ergänzt
-  - Anzeigen, Inventar, Integrationen, Marktplätze, Shops, Feed-Import und Kalender zeigen nun die Anzahl der aktuell ausgewählten Einträge an
+* Улучшение: счетчики выбора в таблицах с несколькими добавками для выбора
+  - объявление, инвентарь, интеграция, рынки, магазины, импорт кормов и календари теперь показывают количество отобранных в настоящее время записей.
 
 ## 5.8.35
-* NEU: Gespeicherte Anzeigen können nun auch direkt über die Anzeigenübersicht geöffnet werden
-* NEU: Schnellbearbeitung unterstützt jetzt Versandmethoden und „Sicher bezahlen"
-* NEU: Mehrfachbearbeitung unterstützt jetzt Versandmethoden inklusive „Nur Abholung"
+* Новое: Сохраненные объявления теперь также можно открывать непосредственно через обзор объявлений
+* Новое: Быстрая обработка теперь поддерживает методы доставки и «безопасную оплату»
+* Новое: Множественная обработка теперь поддерживает методы доставки, включая «только для пикапа»
 
 ## 5.8.34
-* FIX: Shopify-Sync – gelöschte/verwaiste Produkte werden zuverlässiger bereinigt, freie Anzeigen-Slots direkt genutzt und unnötige Reaktivierungen aktiver Anzeigen verhindert
-* FIX: „Meine Anzeigen" und Business Portal – Speichern- und Übertragen-Buttons werden in der neuen Kleinanzeigen-Kartenliste wieder angezeigt
-* Verbesserung: Speichern-Button zeigt direkt an, ob eine Anzeige bereits im Inventar gespeichert ist
+* Исправление: Shopify Sync - Удаленные/Организованные продукты надежно очищены, бесплатные рекламные слоты используются напрямую, и ненужная реактивация активных объявлений предотвращена
+* Исправление: «Мои объявления» и «Бизнес-портал» — кнопки «Сохранить и перенести» снова будут отображаться в новом списке объявлений
+* Улучшение: кнопка «Сохранить» показывает, хранится ли объявление в инвентаре.
 
 ## 5.8.33
-* Verbesserung: Dashboard-Merkliste zeigt gespeicherte Anzeigen-Notizen direkt in der Tabellenübersicht an
-* Verbesserung: Feed-Import – bestehende Anzeigen werden beim Abgleich intelligenter über Produkt-ID, SKU, Titel und Beschreibung zugeordnet
-* FIX: eBay – Startpreis-Feld wird im Auktionsmodus wieder angezeigt
+* Улучшение: список приборной панели показывает сохраненные заметки объявлений непосредственно в обзоре таблицы
+* Улучшение: импорт кормов - существующие объявления более разумно сопоставляются через идентификатор продукта, SKU, название и описание
+* Исправление: eBay Стартовое ценовое поле снова будет отображаться в режиме аукциона
 
 ## 5.8.32
-* FIX: Shopify – Beschreibung aus Metafield wird beim Dashboard-Vollsync und Auto-Sync zuverlässig übernommen
-* FIX: Shopify – Preisänderungen werden beim Dashboard-Vollsync und Auto-Sync wieder zuverlässig übernommen
-* FIX: Shopify – Versandänderungen (z.B. Nur Abholung ↔ individueller Versand) werden beim Abgleich bestehender Anzeigen korrekt übernommen und danach nicht erneut als Änderung erkannt
+* Исправление: Shopify - описание от Metafield надежно принято в панели управления полной синхронизацией и автосинхронизацией
+* Исправление: Shopify - изменения цен надежно перенимаются снова на панели инструментов с полной синхронизацией и автоматической синхронизацией
+* Исправление: Shopify - Изменения в доставке (например, только пикап) правильно принимаются при сопоставлении существующих объявлений и не признаются в качестве изменений после этого.
 
 ## 5.8.31
-* FIX: Versand- und Direkt-kaufen-Einstellungen werden beim Inserieren aus dem Inventar robuster übernommen
+* Исправление: настройки доставки и прямой покупки принимаются более надежно при рекламе из инвентаря
 
 ## 5.8.30
-* Verbesserung: PDF-Dokumente werden jetzt lokal gespeichert und überstehen abgelaufene URLs beim erneuten Inserieren
-* FIX: Shopify-Beschreibungen mit eingebetteten Styles (z.B. für technische Daten-Tabellen) werden jetzt korrekt übertragen
+* Улучшение: PDF-документы теперь хранятся локально и выживают после истечения срока действия URL при повторной рекламе
+* Исправление: описания Shopify со встроенными стилями (например, для таблиц технических данных) теперь передаются правильно.
 
 ## 5.8.29
-* Verbesserung: Kleinanzeigen PRO Business Portal unterstützt
-  - Floating-Button wird im Business Portal rechts unten statt links angezeigt
-  - Neuer Menüeintrag „Kleinanzeigen-Enhanced" in der linken Navigation
-* NEU: „Speichern"-Button in „Meine Anzeigen" jetzt auch im Business Portal
-* Verbesserung: eBay-Übertragung optimiert
-* Verbesserung: eBay – Kategorie-Auswahl überarbeitet
-  - Vorschläge und Suche in einem Feld kombiniert statt zwei getrennter Felder
-  - Kategorien direkt im Dropdown filtern oder per „Bei eBay suchen" neue laden
-* FIX: Kleinanzeigen-Designs im Formular wieder verfügbar
-  - Wieder auf „Anzeige aufgeben" und „Anzeige bearbeiten" sichtbar
-* FIX: Kostenpflichtige Anzeigen werden jetzt erkannt – Nutzer wird informiert, den Artikel manuell auf Kleinanzeigen.de aufzugeben
+* Улучшение: Поддержка малого рекламного портала PRO Business Portal
+  - Плавающая кнопка отображается справа внизу, а не слева на бизнес-портале.
+  - Ввод нового меню «Усовершенствован малый дисплей» в левой навигации
+* Новое: Кнопка «Сохранить» в «Мои объявления» теперь также в Бизнес-портале
+* Улучшение: eBayОптимизированная передача
+* Улучшение: eBay Пересмотренный отбор категорий
+  - Предложения и поиск в одном поле объединяются вместо двух отдельных полей
+  - Категории фильтров непосредственно в выпадающем или через «В» eBay Поиск новых магазинов
+* Исправление: Засекреченные рекламные проекты снова доступны в форме
+  - Снова на «Surrender ad» и «Edit ad»
+* Исправление: Платные объявления теперь признаны - Пользователи проинформированы вручную представить статью на Kleinanzeigen.de
 
 ## 5.8.28
-* NEU: Feed-Import – Preistyp wählbar (Festpreis, VB, Zu verschenken)
-  - Neue Option im Übertragung-Tab der Feed-Einstellungen
+* Новое: Feed-Import - выбор типа цены (фиксированная цена, VB, To give away)
+  - Новая опция во вкладке переноса настроек корма
   - Ermöglicht Versand ohne festen Preis bei VB – ideal für variable Lieferkosten
-* FIX: Versandmethoden (z.B. Individueller Versand) werden jetzt korrekt übernommen, wenn ein Artikel extern bei Kleinanzeigen geöffnet wird
+* Исправление: Методы доставки (например, индивидуальная доставка) теперь правильно приняты, когда статья открывается внешне для классифицированных объявлений.
 
 ## 5.8.27
-* FIX: Anpassung an die neue Kleinanzeigen-Plattform
-  - Anzeigen inserieren, bearbeiten & speichern funktioniert wieder zuverlässig
-* Emojis in der Beschreibung werden vom neuen Kleinanzeigen-Layout nicht mehr unterstützt – nur noch im Titel möglich
+* Исправление: Адаптация к новой платформе объявлений
+  - объявление объявление, редактирование и сохранение работ снова надежно
+* Эмодзи в описании больше не поддерживаются новым классифицированным рекламным макетом - это возможно только в заголовке.
 
 ## 5.8.26
-* NEU: Feed-Import (Beta) – ersetzt den bisherigen Import-Assistenten
-  - Unterstützt URL-Feeds und lokale Dateien (CSV, JSON, XML)
-  - Automatische Erkennung von Feldern (ID, Titel, Preis, Beschreibung, Bilder)
-  - Produkte direkt als Kleinanzeigen mit KI inserieren (Einzel oder Bulk)
-  - Bestehende Anzeigen mit Feed-Produkten abgleichen
-  - Statusanzeige: Neu, Synchron, Geändert, Quelle fehlt
-  - Feed-Einstellungen mit erweiterten Optionen (Feldzuordnung, Sync-Verhalten)
-* NEU: Shopify – PLZ-Abgleich für bestehende Anzeigen
-  - Neue Option „PLZ synchronisieren" in den Shopify-Synchronisationseinstellungen
-  - Gleicht die PLZ aus einem Shopify-Metafield mit der bestehenden Anzeige ab
-  - Erfordert ein konfiguriertes PLZ-Metafield unter Übertragung → Versand & Standort
-* NEU: Shopify – Bilder-Synchronisation für verknüpfte Anzeigen
-  - Neue Option „Bilder synchronisieren" in den Shopify-Synchronisationseinstellungen
-  - Erkennt hinzugefügte, entfernte, ausgetauschte und umgeordnete Bilder
-* Verbesserung: PDF-Export – Verkäuferdaten bei gewerblichen Anbietern
-  - Firmenname, Kontaktperson, Telefon, Adresse und Website werden jetzt korrekt im PDF angezeigt
-* FIX: eBay – Bilder-Upload schlug fehl, wenn eBay eine Warnung bei Bildern unter 1000px zurückgab
-* NEU: eBay – Separater nationaler und internationaler Versand mit eigenen Kosten
+* Новое: Feed-Import (Beta) — заменит предыдущего импортного помощника
+  - Поддерживает URL-каналы и локальные файлы (CSV, JSON, XML)
+  - Автоматическое распознавание полей (ID, название, цена, описание, изображения)
+  - Реклама продуктов непосредственно в виде классифицированных объявлений с ИИ (индивидуальная или массовая)
+  - Сравните существующие объявления с кормовыми продуктами
+  - Индикатор состояния: новый, синхронный, измененный, источник отсутствует
+  - Настройки питания с расширенными опциями (картирование полей, синхронизация поведения)
+* Новое: Shopify - сравнение PLZ для существующих объявлений
+  - Новая опция «Sync PZ» в настройках синхронизации Shopify
+  - Сравнивает PLZ из метаполя Shopify с существующей объявлением
+  - Требуется сконфигурированное метаполе PLZ в разделе Трансфер → Доставка и местоположение
+* Новое: Shopify - Синхронизация изображений для связанных объявлений
+  - Новая опция «Sync Images» в настройках синхронизации Shopify
+  - Распознает добавленные, удаленные, обменные и перестроенные изображения
+* Улучшение: Экспорт PDF - Данные Продавца для коммерческих поставщиков
+  - Имя компании, контактное лицо, телефон, адрес и веб-сайт теперь отображаются правильно в формате PDF.
+* Исправление: eBay - Загрузка изображения не удалась, если eBay вернули предупреждение для изображений ниже 1000px
+* Новое: eBay Отдельное национальное и международное судоходство с собственными затратами
 
 ## 5.8.25
-* Verbesserung: KI füllt jetzt auch optionale Attribute (z.B. Farbe, Material, Marke, Größe)
-  - Höhere Datenqualität bei Kleinanzeigen durch vollständigere Anzeigen
-* Verbesserung: Shopify – Geplante Veröffentlichungen werden berücksichtigt
-  - Produkte mit geplanter Veröffentlichung (z.B. Samstag 18 Uhr) werden erst zum geplanten Zeitpunkt synchronisiert
-  - Verhindert vorzeitiges Erscheinen von Anzeigen auf Kleinanzeigen
+* Улучшение: ИИ теперь также заполняет дополнительные атрибуты (например, цвет, материал, бренд, размер)
+  - Более высокое качество данных для объявлений с помощью более полных объявлений
+* Улучшение: Shopify - рассматриваются запланированные выпуски
+  - Продукты с запланированным выпуском (например, суббота 6 вечера) синхронизируются только в запланированное время.
+  - Предотвращает раннее появление объявлений на классифицированных объявлениях
 
 ## 5.8.24
-* NEU: Vinted-Dashboard – Mehrfachbearbeitung für Preise
-  - Preise von mehreren Vinted-Anzeigen gleichzeitig ändern
-  - Unterstützt absolute Werte, Beträge (z.B. -5, +10) und Prozent (z.B. -10%, +20%)
-  - Vorschau aller Preisänderungen vor der Anwendung
-  - Fortschrittsanzeige mit Abbruchmöglichkeit
-  - Verfügbar ab einem Abo (Privat oder Business)
-  - Befindet sich im Beta-Stadium!
-* NEU: Shopify – Versandoption „Nur Abholung"
-  - Neue Option in den Versandmethoden: Kein Versand – der Käufer holt die Ware vor Ort ab
-* NEU: Shopify – Konfigurierbare Attribut-Metafields
-  - Eigene Shopify-Metafields (z.B. Farbe, Material) können als Attribute für Kleinanzeigen konfiguriert werden
-  - Neue Einstellung „Attribute (Metafields)" im Übertragung-Tab der Shopify-Einstellungen
-  - Attribut-Name, Metafield-Key (namespace.key) und Ebene (Produkt/Variante) frei wählbar
-  - Werte werden automatisch gegen die verfügbaren Kleinanzeigen-Optionen gematcht
-* NEU: Shopify – Kategorie aus Metafield
-  - Neues Feld „Kategorie aus Metafield" in den Shopify-Einstellungen
-  - Eigenes Metafield (z.B. `custom.product_type`) als Quelle für die Kleinanzeigen-Kategorie-Zuordnung
-* Bugfix: Shopify – Verknüpfungen bleiben nicht mehr bestehen, wenn alle Anzeigen auf Kleinanzeigen gelöscht wurden
-* NEU: Versandkosten in der Mehrfachbearbeitung für Anzeigen und Inventar
-  - Individuellen Versandpreis (in Euro) für mehrere Anzeigen/Artikel gleichzeitig setzen
-  - Überschreibt vorhandene Versandeinstellungen und setzt "Individueller Versand"
-  - Versand wird automatisch aktiviert
+* Новое: Винтированная панель приборов – многократная обработка по ценам
+  - Изменение цен на несколько винтовых объявлений одновременно
+  - Поддерживает абсолютные значения, суммы (например, -5, +10) и проценты (например, -10%, +20%).
+  - Предварительный просмотр всех изменений цен перед применением
+  - Показатель прогресса с возможностью прекращения
+  - Доступно по подписке (частная или деловая)
+  - На стадии бета-тестирования!
+* Новое: Shopify - Отгрузка опция «Заберите только»
+  - Новый вариант в способах доставки: Нет доставки - покупатель забирает товар на месте
+* Новое: Главная > Новости > Shopify > Konfigurierbare Attribut-Metafields
+  - Собственные метаполя Shopify (например, цвет, материал) могут быть сконфигурированы как атрибуты для объявлений.
+  - Новая настройка «Атрибут (Метафилды)» в вкладке «Передача» настроек Shopify
+  - Имя атрибута, ключ метаполя (namespace.key) и уровень (продукт/вариант) свободно выбираемые
+  - Значения автоматически сопоставляются с имеющимися классифицированными опционами.
+* Новое: Shopify - Категория из Metafield
+  - Новое поле «Категория из Metafield» в настройках Shopify
+  - Собственное метаполе (например). `custom.product_type`) в качестве источника для распределения категорий классификаций
+* Исправление: Shopify - ярлыки больше не будут существовать, если все объявления о объявлениях будут удалены
+* Новое: Стоимость доставки при многократной обработке для объявлений и инвентаря
+  - Установите индивидуальную цену доставки (в евро) для нескольких объявлений / статей одновременно.
+  - Перезаписывает существующие настройки доставки и устанавливает «индивидуальную доставку»
+  - Автоматически активируется судоходство
 
 ## 5.8.23
-* NEU: Cross-Platform-Übertragung direkt aus den Marktplatz-Sektionen
-  - Anzeigen von eBay, Vinted und Willhaben können jetzt mit einem Klick zu anderen Plattformen übertragen werden
-  - Plattform-Buttons (Facebook, Vinted, Willhaben, Markt.de, Quoka, Flinkanzeigen, eBay) direkt in der Tabelle
-  - Vollständige Datenübernahme: Titel, Beschreibung, Preis, Bilder
-* NEU: Shopify – Manuelle Verknüpfung mit bestehenden Anzeigen
-  - Shopify-Produkte können manuell einer bestehenden Kleinanzeigen-Anzeige zugeordnet werden
-  - Durchsuchbares Dropdown mit Titel, Preis und Anzeigen-ID
-  - Verhindert Duplikate beim Sync, wenn Produkte bereits unter anderem Titel inseriert sind
-  - Verknüpfung kann jederzeit wieder gelöst werden
-  - Manuell verknüpfte Produkte werden beim nächsten Sync automatisch abgeglichen
-* Bugfix: Vinted-Dashboard – Mehrfaches Öffnen von Tabs bei Button-Klicks behoben
-* Verbesserung: Die Community öffnet sich jetzt in einem eigenen Browser-Tab statt im Dashboard direkt
-* NEU: Zustand-Option in der Mehrfachbearbeitung für Anzeigen und Inventar
-  - Zustand (Neu, Sehr Gut, Gut, In Ordnung) für mehrere Anzeigen/Artikel gleichzeitig ändern
-  - Wird nur bei Anzeigen/Artikeln geändert, die ein Zustand-Feld besitzen
-* NEU: Versand-Option in der Mehrfachbearbeitung für Inventar
-  - Versand-Status (Ja/Nein) kann jetzt auch für mehrere Artikel im Inventar gleichzeitig geändert werden
+* Новое: Передача через платформу непосредственно из секций Marketplace
+  - уведомления о eBayVinted и Willhaben теперь можно перенести на другие платформы одним щелчком мыши
+  - Кнопки платформы (Facebook, Vinted, Willhaben, Markt.de, Quoka, быстрая реклама), eBay) непосредственно в таблице
+  - Полная передача данных: название, описание, цена, фотографии
+* Новое: Shopify - Ручная ссылка с существующими объявлениями
+  - Продукты Shopify могут быть вручную назначены на существующую классифицированную объявление.
+  - Поисковое выпадение с заголовком, ценой и идентификатором объявлений
+  - Предотвращает синхронизацию дубликатов, если продукты уже вставлены под другими названиями.
+  - Связь может быть решена в любое время
+  - Ручно связанные продукты автоматически сопоставляются при следующей синхронизации.
+* Исправление: Vinted dashboard - Несколько открываний вкладок, фиксированных для кликов по кнопкам
+* Улучшение: сообщество теперь открывается непосредственно на вкладке браузера, а не на панели инструментов
+* Новое: Вариант штата в многократном редактировании для объявлений и инвентаря
+  - Изменение состояния (новое, очень хорошее, хорошо, хорошо) для нескольких объявлений / статей одновременно.
+  - Изменены только для объявлений / статей, имеющих поле состояния
+* Новое: Вариант доставки при многократной обработке для инвентаризации
+  - Статус отгрузки (да/нет) теперь может быть изменен одновременно для нескольких пунктов в инвентаре.
 
 ## 5.8.22
-* NEU: Self-Healing bei fehlenden Pflichtfeldern
-  - Kleinanzeigen fügt gelegentlich neue Pflichtfelder zu Kategorien hinzu – gespeicherte Artikel haben diese nicht
-  - Verbesserte Fehlermeldungen: Betroffene Feldnamen werden jetzt konkret angezeigt
-* NEU: Shopify – Beschreibung aus eigenem Metafield
-  - Neue Einstellung „Beschreibung aus Metafield" in den Shopify-Einstellungen (Tab Übertragung)
-  - Eigenes Metafield im Format `namespace.key` (z.B. `custom.kleinanzeigen_description`) als Beschreibungsquelle
-  - Überschreibt die Standard-Produktbeschreibung, wenn ein Wert vorhanden ist
-  - Automatischer Fallback auf die normale Beschreibung, wenn das Metafield leer ist
-  - Funktioniert bei allen Übertragungswegen: KI-Inserierung, Editor-Transfer, Abgleich, Auto-Sync und Inventar-Speicherung
-  - Unterstützt mehrzeiligen Text und Rich Text (HTML wird automatisch bereinigt)
+* Новое: Самоисцеление при отсутствии обязательных полей
+  - Реклама класса иногда добавляет новые обязательные поля в категории - сохраненные элементы не имеют их.
+  - Улучшенные сообщения об ошибках: теперь отображаются имена затронутых полей
+* Новое: Shopify — описание из собственного Metafield
+  - Новая настройка «Описание из Metafield» в настройках Shopify (Tab Transfer)
+  - Собственное метаполе в формате `namespace.key` (z.B. `custom.kleinanzeigen_description`) в качестве источника описания
+  - Перезаписывает стандартное описание продукта, если существует значение
+  - Автоматический возврат к нормальному описанию, когда метаполе пусто
+  - Работает на всех путях передачи: вставка ИИ, передача редактора, сопоставление, автосинхронизация и хранение инвентаря
+  - Поддержка многострочного текста и насыщенного текста (HTML автоматически очищается)
 
 ## 5.8.21
-* NEU: Willhaben-Anzeigen zu Kleinanzeigen übertragen
-  - Willhaben-Anzeigen mit KI direkt auf Kleinanzeigen inserieren
-  - Willhaben-Anzeigen im Kleinanzeigen-Editor laden
-  - Vollständige Datenübernahme: Titel, Beschreibung, Preis, Bilder und Attribute
-  - Funktioniert wie bei eBay und Vinted – ab einem Abo verfügbar
-* NEU: Shopify Produktfilter (Whitelist) für Sync
-  - Filterquelle wählbar: Kategorie (Produkttyp), Tags oder Metafield (`namespace.key`)
-  - Komma-getrennte erlaubte Werte, Vergleich case-insensitive
-  - Gilt für manuellen Vollsync und Auto-Sync
-* Verbesserung: Produktfilter für Shopify-Tabelle
-  - Optional "Auch in Produkttabelle anwenden"
+* Новое: Передача объявлений, готовых к объявлению, в классифицированные объявления
+  - Готовые объявления с ИИ напрямую рекламируют на засекреченных объявлениях
+  - объявление с загрузкой в редакторе небольших объявлений
+  - Полная передача данных: название, описание, цена, изображения и атрибуты
+  - Работает как в eBay vinted — доступно по подписке
+* Новое: Shopify Product Filter (Whitelist) для синхронизации
+  - Выбираемый источник фильтра: Категория (тип продукта), Теги или Метаполе ()`namespace.key`)
+  - Допустимые значения, разделенные запятой, сравнение нечувствительных к случаю
+  - Применяется для ручной полной синхронизации и автосинхронизации
+* Улучшение: Фильтр продукта для таблицы Shopify
+  - Оригинальное название: Auch in Produkttabelle anwenden
 
 ## 5.8.20
-* Bugfix: Shopify Sync – Alle Produkte werden jetzt vollständig abgeglichen
-  - Behebt ein Problem, bei dem nur Produkte bis Buchstabe „B" synchronisiert wurden
-  - Paginierung bei Massenabgleich und Auto-Sync korrigiert
-* Bugfix: Shopify Sync – Titel mit Emojis werden nicht mehr endlos neu abgeglichen
+* Исправление: Shopify Sync - все продукты теперь полностью совместимы
+  - Устраняет проблему, когда синхронизированы только продукты до буквы «B».
+  - Исправленная для регулировки массы и автосинхронизации
+* Исправление: Shopify Sync - названия с эмодзи больше не будут повторяться бесконечно
 
 ## 5.8.19
-* NEU: Onboarding-Tour
-  - Beim ersten Öffnen des Dashboards startet automatisch ein kurzes Tutorial
-  - Erklärt die wichtigsten Funktionen in wenigen Schritten
-  - Neuer „Erste Schritte"-Button auf der Startseite mit interaktiver Checkliste
-* Verbesserung: „Hilfe & Support" komplett überarbeitet
-  - Neuer Bereich „Konto & Abo selbst verwalten" mit Direktlinks: Rechnungen, Upgrade/Wechsel, Abo kündigen, E-Mail ändern, Passwort zurücksetzen, Nutzerkonto öffnen
-  - FAQ deutlich erweitert
+* Новое: Экскурсия по интерфейсу
+  - Когда вы впервые откроете панель инструментов, короткий учебник автоматически запустится.
+  - Объясняет наиболее важные функции за несколько шагов
+  - Новая кнопка «Первые шаги» на главной странице с интерактивным списком
+* Улучшение: «Помощь и поддержка» полностью пересмотрено
+  - Новая область «Управлять аккаунтом и подпиской самостоятельно» с прямыми ссылками: счета-фактуры, обновление/изменение, отмена подписки, изменение электронной почты, сброс пароля, открытая учетная запись пользователя
+  - FAQ значительно расширился
 
 ## 5.8.18
-* Bugfix: Shopify Sync – Zuverlässigerer Abgleich bestehender Anzeigen
-* Bugfix: Shopify Sync – Lagerbestand wird jetzt korrekt erkannt
+* Исправление: Shopify Sync - более надежное сравнение существующих объявлений
+* Исправление: Shopify Sync - инвентарь теперь правильно обнаружен
 
 ## 5.8.17
-* Bugfix: Anzeigen-Export (CSV/Excel) funktioniert jetzt für alle Abo-Nutzer
+* Исправление: Ad Export (CSV/Excel) теперь работает для всех пользователей подписки
 
 ## 5.8.16
-* NEU: Shopify – Unterstützung für deutsche Übersetzungen
-  - Neue Einstellung „Deutsche Übersetzung verwenden" in den Shopify-Einstellungen
-  - Nutzt Shopify's offizielle Translation API für Titel und Beschreibung
-  - Ideal für Shops mit englischer Standardsprache, die deutsche Übersetzungen hinterlegt haben
-  - Funktioniert bei manueller Übertragung und automatischem Shopify Auto-Sync
-  - Fallback auf Standard-Werte, wenn keine deutsche Übersetzung vorhanden ist
+* Новое: Shopify - поддержка немецких переводов
+  - Новая настройка «Использовать немецкий перевод» в настройках Shopify
+  - Используйте API официального перевода Shopify для заголовка и описания
+  - Идеально подходит для магазинов со стандартным английским языком, в которых хранятся немецкие переводы.
+  - Работает с ручной передачей и автоматическим Shopify Auto-Sync
+  - Откат к стандартным значениям, если нет немецкого перевода
 
 ## 5.8.15
-* Verbesserung: eBay – Kategorie-Dropdown zeigt jetzt den vollen Pfad
-  - Statt nur dem Kategorienamen (z.B. „Sneaker") wird der gesamte Pfad angezeigt (z.B. „Herrenmode › Sneaker")
-  - Mehrdeutige Kategorien sind nun klar unterscheidbar
-* Verbesserung: eBay – Freitexteingabe bei Artikelmerkmalen mit Vorschlägen
-  - Felder, bei denen eBay Freitext erlaubt, zeigen jetzt ein Eingabefeld mit Vorschlagsliste
-  - Eigene Werte können eingetragen werden, statt nur aus vorgegebenen Optionen zu wählen
-* Bugfix: KI-Anzeigenerstellung funktioniert jetzt auch bei Kategorien ohne Attribute
-  - Betrifft z.B. Kategorien wie „Nutztiere", die keine spezifischen Pflichtfelder haben
+* Улучшение: eBay Категория Dropdown Now показывает полный путь
+  - Вместо простого названия категории (например, «Sneaker») отображается весь путь (например, «Menmode › Sneaker»).
+  - Двусмысленные категории теперь четко различимы.
+* Улучшение: eBay Бесплатный текстовый ввод для статей с предложениями
+  - Поля, в которых: eBay Бесплатный текст разрешен, теперь покажите поле ввода с списком предложений
+  - Собственные значения могут быть введены вместо того, чтобы выбирать только из заранее определенных вариантов.
+* Исправление: создание дисплея ИИ теперь также работает для категорий без атрибутов
+  - Опасения, например, таких категорий, как "фермерские животные", которые не имеют конкретных обязательных полей
 
 ## 5.8.14
-* Verbesserung: Zuverlässigere Erkennung von Kleinanzeigen-Pro/Immobilien-Accounts
-  - Titel-Limit (200 Zeichen) wird jetzt auch bei geänderten Paketnamen korrekt erkannt
+* Улучшение: более надежное обнаружение засекреченных объявлений Pro/счетов недвижимости
+  - Лимит заголовка (200 символов) теперь распознается правильно даже с измененными названиями пакетов
 
 ## 5.8.13
-* Verbesserung: Shopify Auto-Sync optimiert
-  - Neueste Produkte werden zuerst synchronisiert (nach Änderungsdatum)
+* Улучшение: оптимизирована Shopify Auto-Sync
+  - Новейшие продукты сначала синхронизируются (с изменением даты).
 
 ## 5.8.12
-* NEU: Automatischer Shopify Auto-Sync im Hintergrund (ab Business 400)
-  - Periodische Synchronisation (6h, 12h, 24h Intervalle)
-  - Neue Shop-Produkte werden automatisch auf Kleinanzeigen inseriert
-  - Bestehende Anzeigen werden bei Änderungen abgeglichen (Preis, Titel, Beschreibung)
-  - Lagerbestandsaktionen: Anzeigen pausieren/reaktivieren bei Lagerbestands-Änderungen
-  - Sync-Status pro Produkt in der Dashboard-Tabelle sichtbar
-  - Browser-Notification nach jedem Sync-Durchlauf
-  - Dein PC und Browser müssen zur Sync-Zeit aktiv sein
-* NEU: Shopify-Produkte nach Erstellungsdatum sortierbar
-  - Neue Spalte "Erstellt am" in der Produkttabelle
-  - Ermöglicht schnelles Finden und Übertragen neuer Artikel
-* NEU: Standort-Auswahl in den Profil-Einstellungen
-  - Bei PLZ mit mehreren Orten kann jetzt der spezifische Standort gewählt werden
-  - Gewählter Standort wird bei Anzeigen-Inserierung verwendet
+* Новое: Automatic Shopify Auto-Sync в фоновом режиме (из Business 400)
+  - Периодическая синхронизация (6h, 12h, 24h интервалы)
+  - Продукты нового магазина автоматически рекламируются в объявлении
+  - Существующие объявления соответствуют изменениям (цена, название, описание)
+  - Инвентарные действия: приостановка/реактивация объявлений для изменения запасов
+  - Статус синхронизации для продукта, видимого в таблице приборной панели
+  - Уведомление браузера после каждого запуска синхронизации
+  - Ваш компьютер и браузер должны быть активны во время синхронизации.
+* Новое: Shopify продукты сортируются по дате создания
+  - Новая колонка «Создана на» в таблице продуктов
+  - Позволяет быстро находить и передавать новые статьи
+* Новое: Выбор местоположения в настройках профиля
+  - Для PLZ с несколькими местоположениями теперь можно выбрать конкретное местоположение.
+  - Выбранное место используется для вставки объявлений
 
 ## 5.8.11
-* NEU: Vollständiger Shopify-Sync (Beta)
-  - Neue Produkte automatisch mit KI auf Kleinanzeigen inserieren
-  - Gelöschte Produkte erkennen: Anzeige pausieren, löschen oder nur Link entfernen
-  - Produkte per Begriffe im Titel vom Sync ausschließen
-  - Preis-, Titel- und Beschreibungs-Abgleich für bestehende Anzeigen
-  - Lagerbestandsaktionen: Anzeige pausieren/löschen bei Bestand = 0, reaktivieren bei Bestand > 0
-  - Vorschau-Dialog zeigt geplante Aktionen vor der Ausführung
+* Новое: Полная версия Shopify Sync (Beta)
+  - Автоматически рекламировать новые продукты с ИИ на засекреченных объявлениях
+  - Распознать удаленные продукты: приостановить отображение, удалить или просто удалить ссылку
+  - Исключить продукты по терминам в названии из синхронизации
+  - Цена, название и описание для существующих объявлений
+  - Инвентарные действия: отобразить паузу/удаление для запаса = 0, реактивировать для запаса > 0
+  - Диалог предварительного просмотра показывает запланированные действия перед выполнением
   - Anzeige des letzten Sync-Zeitpunkts
 
 ## 5.8.10
-* NEU: Schreibstil-Auswahl für KI-Anzeigenerstellung
-  - Wählbare Stile: Sachlich, Freundlich, Professionell
-  - Fügt passende Anweisung ins KI-Instruktionsfeld ein
-* NEU: "Kleinanzeigen-Enhanced unterstützen" Option
-  - Fügt "Erstellt mit Kleinanzeigen-Enhanced ✨" am Ende der Beschreibung hinzu
-* Verbesserung: Automatische Titel-Kürzung beim Inserieren
-  - Titel werden automatisch auf das erlaubte Limit gekürzt (65 bzw. 200 Zeichen bei Kleinanzeigen Pro)
-  - Zeichenzähler mit Warnung im Artikel-bearbeiten Dialog
+* Новое: Выбор стиля для рекламы ИИ
+  - Выбираемые стили: объективный, дружелюбный, профессиональный
+  - Включить соответствующую инструкцию в поле инструкций ИИ
+* Новое: опция «Поддержка объявлений»
+  - Добавляет «Создано с помощью расширенных объявлений ✨» в конец описания.
+* Улучшение: автоматическое сокращение заголовка при рекламе
+  - Заголовки автоматически сокращаются до допустимого предела (65 или 200 символов для объявлений Pro)
+  - Счетчик символов с предупреждением в диалоге редактирования статьи
 
 ## 5.8.9
-* NEU: Import-Assistent V2 (Beta) - Überarbeiteter Produkt-Import mit Sync-Tracking
+* Новое: Импортный помощник V2 (бета) - пересмотренный импорт продукта с синхронным отслеживанием
   - 1:1 Übertragung von Produkten aus CSV, JSON, XML oder XLSX
-  - Sync-Status zeigt an: Synchron, Preis geändert, Neu, Quelle fehlt
-  - Konfigurierbare Aktionen bei Löschung aus Quelle (markieren, pausieren, löschen)
-* NEU: CSV-Import unterstützt jetzt Gesuche (Kaufgesuche)
-  - Neue Spalte "Inseratsart" mit Werten "Angebot" oder "Gesuch"
-  - Standard ist "Angebot", wenn Spalte nicht angegeben
+  - Статус синхронизации указывает: синхронный, цена изменена, новый, источник отсутствует
+  - Конфигурируемые действия при удалении из источника (маркировка, пауза, удаление)
+* Новое: CSV-Import теперь поддерживает запросы (запрос на покупку)
+  - Новый столбец «Тип рекламы» со значениями «Предложение» или «Приложение»
+  - Стандартом является «Предложение», если колонка не указана.
 
 ## 5.8.8
-* Bugfix: Shop-Integrationen zeigen "Verbindung einrichten"-Button bei nicht verbundenen Shops
-  - WooCommerce, Shopify und Shopware zeigen jetzt einen direkten Button zum Einrichten der Verbindung
-* Verbesserung: Import-Assistent - Erweiterte URL-Unterstützung
-  - URLs ohne Dateiendung (z.B. REST-APIs) werden erkannt
+* Исправление: Интеграция магазинов показывает кнопку «Установить соединение» для неподключенных магазинов
+  - WooCommerce, Shopify и Shopware теперь показывают прямую кнопку для настройки соединения
+* Улучшение: Импортный помощник - расширенная поддержка URL
+  - URL без расширения файла (например, REST API) распознаются.
 
 ## 5.8.7
-* NEU: Profil-Einstellungen für einheitliche Kontaktdaten
-  - Neuer Tab "Profil" in den Einstellungen
-  - Kontaktname, Straße und PLZ zentral hinterlegen
-  - Impressum für gewerbliche Accounts konfigurierbar
-  - Funktioniert bei allen Übertragungen (eBay, Shops, KI-Inserierung)
-* NEU: Versand-Option in der Mehrfachbearbeitung für Anzeigen
-  - Versand-Status (Ja/Nein) für mehrere Anzeigen gleichzeitig ändern
+* Новое: Настройки профиля для однородных контактных данных
+  - Новая вкладка «Профиль» в настройках
+  - Центральное депонирование контактного имени, уличного и почтового кода
+  - Импринт для коммерческих счетов, настраиваемых
+  - Работы по всем передачам ()eBayМагазины, AI реклама
+* Новое: Вариант доставки в нескольких обработках для объявлений
+  - Изменение статуса доставки (да/нет) для нескольких объявлений одновременно
 
 ## 5.8.6
-* NEU: KI-Anzeigenerstellung jetzt für alle Nutzer verfügbar
-  - Kostenlose Nutzer können bis zu 20 KI-Inserierungen pro Monat nutzen
-  - Anzeige der verbleibenden KI-Nutzungen im PopUp
+* Новое: Создание дисплея AI теперь доступно для всех пользователей
+  - Бесплатные пользователи могут использовать до 20 объявлений в месяц
+  - Отображение оставшихся применений ИИ во всплывающем
 
 ## 5.8.5
-* NEU: Sidebar-Submenüs merken sich ihren Zustand
-  - Geöffnete Submenüs (Marktplätze, Shops, Import) bleiben nach Tab-Reload erhalten
-* NEU: Warnung bei Google Drive Import aus geteilten Ablagen (Shared Drives)
-* NEU: Status-Anzeige für verknüpfte Google Tabelle im Import-Bereich
+* Новое: Подменю боковой панели помнят о своем состоянии
+  - Открытое подменю (маркетплейсы, магазины, импорт) остается после загрузки вкладки
+* Новое: Предупреждение об импорте Google Drive с общих дисков
+* Новое: Отображение статуса для связанной таблицы Google в области импорта
 
 ## 5.8.4
-* NEU: Inventar-Picker auf der Anzeige-Erstellen Seite
-  - Artikel direkt aus dem Inventar laden beim Erstellen einer neuen Anzeige
-  - Schnelle Suche und Vorschau mit Bildern, Titel und Preis
-  - Artikel können direkt aus dem Picker gelöscht werden
-  - Reload-Button zum Aktualisieren der Artikelliste
-* NEU: Flinkanzeigen-Integration
-  - Anzeigen und Inventar-Artikel können jetzt zu Flinkanzeigen übertragen werden
-  - Einfache Übertragung mit automatischer Formularausfüllung
-  - Unterstützt Titel, Preis, Beschreibung, PLZ und Bilder
-* NEU: Sichtbare Marktplätze in den Einstellungen konfigurierbar
-  - Unter Einstellungen > Plattformen können einzelne Marktplätze ein-/ausgeblendet werden
-  - Beeinflusst die Spalte "Anzeige/Artikel übertragen" in Anzeigen und Inventar
-  - Alle Marktplätze sind standardmäßig aktiviert
+* Новое: Инвентаризация Picker на странице создания дисплея
+  - Загружайте статьи непосредственно из инвентаря при создании новой объявлений
+  - Быстрый поиск и предварительный просмотр с изображениями, заголовком и ценой
+  - Элементы можно удалить непосредственно из пикера
+  - Перезагрузить кнопку для обновления списка элементов
+* Новое: быстрая интеграция дисплеев
+  - Объявления и товарные запасы теперь могут быть переведены на быструю объявление.
+  - Легкая передача с автоматической заполнением формы
+  - Поддержка названия, цены, описания, почтового кода и изображений
+* Новое: Видимые рынки, настраиваемые в настройках
+  - В разделе «Настройки» > Платформы отдельные рынки могут быть скрыты в / вне
+  - Влияет на колонку «Передача объявлений / статьи» в объявлениях и инвентаризации
+  - Все рынки активируются по умолчанию
 
 ## 5.8.3
-* NEU: Shop-Kleinanzeigen Synchronisation (Shopify, WooCommerce, Shopware)
-  - Neuer "Alle abgleichen"-Button synchronisiert alle verknüpften Produkte auf einmal
-  - Neuer "Verknüpft"-Filter zeigt nur Produkte mit bestehender Kleinanzeigen-Anzeige
-  - Synchronisations-Einstellungen: Titel, Beschreibung und Preis abgleichen
-  - Lagerbestandsaktionen: Anzeige pausieren, löschen oder reaktivieren basierend auf Verfügbarkeit
+* Новое: Синхронизация объявлений в магазинах (Shopify, WooCommerce, Shopware)
+  - Новая кнопка «Примирить все» синхронизирует все связанные продукты одновременно
+  - Новый фильтр «Связанные» показывает только продукты с существующими объявлениями
+  - Настройки синхронизации: название матча, описание и цена
+  - Инвентарные действия: приостановка, удаление или реактивация дисплея на основе доступности
 
 ## 5.8.2
-* NEU: PDF-Export für Anzeigen
-  - Anzeigen können direkt als PDF gespeichert werden
-  - Enthält alle Anzeigendaten: Titel, Preis, Ort, Beschreibung, Verkäufer-Infos und Bilder
-* NEU: Überarbeitete Sidebar mit übersichtlichen Submenüs
-  - Marktplätze (eBay, Vinted), Shops und Import in aufklappbaren Untermenüs gruppiert
-* NEU: Automatische Kategorie-Erkennung beim Editor-Transfer
-  - eBay/Vinted/Shop-Produkte erhalten automatisch eine passende Kleinanzeigen-Kategorie
-  - Funktioniert bei Einzelübertragung und Massenübertragung ins Inventar
-* NEU: Netto-zu-Brutto Preisumrechnung für Shop-Integrationen
-  - Neue Option in den Einstellungen von Shopify, WooCommerce und Shopware
-  - Netto-Preise können automatisch mit konfigurierbarem MwSt.-Satz (Standard: 19%) in Brutto umgerechnet werden
-  - Einstellung über das Zahnrad-Icon im jeweiligen Shop-Tab erreichbar
-* Bugfix: Google Drive Import mit VorlageTitel überträgt jetzt Bilder korrekt
+* Новое: Экспорт PDF для объявлений
+  - Рекламные объявления могут быть сохранены непосредственно в формате PDF.
+  - Содержит все рекламные данные: название, цена, местоположение, описание, информация о продавце и фотографии
+* Новое: Пересмотренная боковая панель с четким подменю
+  - Маркетплейсы (marketplaces)eBay, Vinted , Магазины и Импорт, сгруппированные в раскладном подменю
+* Новое: Автоматическое распознавание категорий при передаче редактора
+  - eBayПродукты Vinted/Shop автоматически получают подходящую категорию объявлений
+  - Работы по однократному и массовому переводу на инвентаризацию
+* Новое: Net-to-Gross Price Conversion для интеграции магазинов
+  - Новая опция в настройках Shopify, WooCommerce и Shopware
+  - Чистые цены могут быть автоматически конвертированы в валовые по настраиваемой ставке НДС (стандарт: 19%).
+  - Настройка через значок шестерни в соответствующей вкладке магазина может быть достигнута
+* Исправление: Google Drive импортирует изображения с помощью TemplateTitle
 
 ## 5.8.1
-* NEU: Erhöhtes Inventar-Limit für kostenlose Nutzer
-  - Inventar-Limit von 20 auf 50 Artikel (Vorlagen) erhöht
-* NEU: Textvorlagen-Limit für Nutzer der kostenlosen Version
-  - Es können bis zu 20 Textvorlagen erstellt werden
-  - Mit Lizenz sind Textvorlagen unbegrenzt
-  - Bestehende Textvorlagen bleiben erhalten (Bestandsschutz)
-* NEU: Shopify-Einstellungen für Übertragung zu Kleinanzeigen
-  - Preistyp wählbar: Festpreis, VB oder Zu verschenken
-  - Versandoptionen konfigurierbar
-  - Einstellungen über das neue Zahnrad-Icon im Shopify-Tab erreichbar
-* Bugfix: eBay-Bilder werden jetzt korrekt in den Kleinanzeigen-Editor übertragen
-  - Behebt das Problem mit Platzhalter-Bildern bei der Editor-Übertragung
+* Новое: Увеличение лимита инвентаризации для бесплатных пользователей
+  - Предел инвентаризации увеличен с 20 до 50 статей (шаблонов)
+* Новое: Предел шаблона текста для пользователей бесплатной версии
+  - Можно создать до 20 текстовых шаблонов
+  - С лицензией текстовые шаблоны неограниченны
+  - Сохранены существующие текстовые шаблоны (защита склада)
+* Новое: Настройки Shopify для перехода на классифицированную рекламу
+  - Тип цены выбираемый: фиксированная цена, VB или To give away
+  - Варианты доставки настраиваемые
+  - Настройки могут быть достигнуты с помощью нового значка снаряжения во вкладке Shopify
+* Исправление: eBayИзображения теперь правильно переданы редактору объявлений
+  - Исправляет проблему с изображениями wildcard во время передачи редактора
 
 ## 5.8.0
-* NEU: "Vorlagen" heißen ab sofort "Inventar"
-  - Der Menüpunkt "Vorlagen" wurde in "Inventar" umbenannt
-  - Die einzelnen Einträge heißen nun "Artikel" statt "Vorlagen"
-  - An der Funktionalität ändert sich nichts – alle deine bisherigen Daten bleiben erhalten
-* NEU: eBay-Anzeigen lassen sich gesammelt mit KI übertragen und im Inventar speichern
-  - Massenübertragung mehrerer eBay-Anzeigen gleichzeitig zu Kleinanzeigen
-  - Mehrere eBay-Anzeigen auf einmal im Inventar speichern
-* NEU: KI-Anzeigenerstellung speichert automatisch im Inventar
-* NEU: Vinted-Anzeigen zu Kleinanzeigen übertragen (Beta)
-  - Vinted-Anzeigen mit KI direkt auf Kleinanzeigen inserieren
-  - Vinted-Anzeigen im Editor laden oder im Inventar speichern
-* NEU: Tabellenansicht für geplante Anzeigen im Kalender
-  - Umschaltbar zwischen Kalender- und Tabellenansicht
-  - Mehrere geplante Anzeigen gleichzeitig löschen
-  - Zeit für mehrere geplante Anzeigen auf einmal ändern
-  - Suche und Sortierung in der Tabelle
+* Новое: "шаблоны" теперь называются "инвентаризация"
+  - Пункт меню «шаблоны» был переименован в «инвентарь»
+  - Отдельные записи теперь называются «Статьи» вместо «шаблоны».
+  - Никаких изменений в функциональности – все ваши предыдущие данные будут сохранены.
+* Новое: eBayAds могут передаваться вместе с ИИ и храниться в инвентаре
+  - Массовая передача нескольких eBayРеклама одновременно с классифицированной объявлением
+  - многократно eBayСохранить объявления в инвентаре сразу
+* Новое: Создание дисплея ИИ автоматически экономит в инвентаре
+* Новое: Перевод винтовых объявлений на небольшие объявления (бета)
+  - объявление винтовых объявлений с ИИ непосредственно на классифицированных объявлениях
+  - Загрузите винтированные объявления в редакторе или сохраните их в инвентаре
+* Новое: Вид таблицы для запланированных объявлений в календаре
+  - Переключение между календарём и видом таблицы
+  - Удалить сразу несколько запланированных объявлений
+  - Время менять несколько объявлений одновременно
+  - Поиск и сортировка в столе
 
 ## 5.7.6
-* NEU: Option in den Dashboard-Einstellungen, um die Kleinanzeigen-Designs beim Inserieren auszublenden
+* Новое: Вариант в настройках панели инструментов, чтобы скрыть дизайн объявлений при рекламе
 
 ## 5.7.5
-* Bugfix: Der gesamte Titel wird nun zu Quoka übertragen
+* Исправление: весь титул теперь будет передан Quoka
 
 ## 5.7.4
-* Bugfix: Vinted Dashboard lädt alle Anzeigen
+* Исправление: Vinted Dashboard загружает все объявления
 
 ## 5.7.3
-* Fehlerbehebungen
+* Исправления ошибок
 
 ## 5.7.2
-* NEU: Google Sheets Import - Tabellen-Picker
-  - Wähle deine Google Tabelle direkt aus einer Liste deiner verfügbaren Sheets
-  - Automatische Auswahl des Tabellenblatts
-  - Manuelle Eingabe von ID und Blattname weiterhin möglich
+* Новое: Google Sheets Import - Tabellen-Picker (США)
+  - Выберите таблицу Google прямо из списка доступных листов
+  - Автоматический выбор листа таблицы
+  - Ручной ввод идентификатора и названия листа все еще возможен
 
 ## 5.7.1
-* NEU: Feedback-Modal im Dashboard für Feature-Wünsche & Bugreports
+* Новое: Модуль обратной связи на панели инструментов для пожеланий функций и отчетов об ошибках
 
 ## 5.7
-* NEU: Ordnerverwaltung für Nachrichten (Premium)
-  - Nachrichten lassen sich jetzt in frei benennbare Ordner verschieben und daraus entfernen
-  - Rechtsklick-Kontextmenü bietet Ordneraktionen, PDF-Export und Löschen direkt an
-* NEU: eBay Rückgaberecht für gewerbliche Accounts
-  - Gewerbliche eBay-Accounts sehen zusätzliche Pflichtfelder für Rückgaberecht
-  - Rückgabefrist (14/30/60 Tage) und Kostenträger (Käufer/Verkäufer) konfigurierbar
-  - Einstellungen werden automatisch gespeichert und bei jeder Übertragung vorausgefüllt
-* Verbesserung: eBay mit Account-Auswahl
-  - Bei mehreren eBay-Accounts wird nun immer die Auswahl angezeigt
-  - Verhindert versehentliche Verbindung mit falschem Account
-* Verbesserung: eBay Status "Nicht verkauft" statt "Abgelaufen"
-* Verbesserung: Einheitliche Versandkonfiguration für KI- & eBay-Übertragungen
+* Новое: Управление папками для сообщений (Premium)
+  - Сообщения теперь можно перемещать в свободно именуемые папки и удалять из них.
+  - Контекстное меню «Правый клик» предлагает действия папки, экспорт PDF и удаление напрямую
+* Новое: eBay Политика возврата для коммерческих счетов
+  - Коммерческая деятельность eBayСчета видят дополнительные обязательные поля для возврата
+  - Срок возврата (14/30/60 дней) и настраиваемый плательщик (покупатель/продавец)
+  - Настройки автоматически сохраняются и предварительно заполняются при каждой передаче.
+* Улучшение: eBay С выбором аккаунта
+  - В случае нескольких eBay- Аккаунты теперь всегда отображаются на выбор
+  - Предотвращает случайное подключение к неправильному аккаунту
+* Улучшение: eBay Статус «Не продано» вместо «Прервано»
+* Улучшение: унифицированная конфигурация доставки для AI & eBayПереводы
 
 ## 5.6.36
-* NEU: Optionale Online-Sicherung beim Login
-  - Die Sicherung enthält z.B. Einstellungen, Textvorlagen, eBay-Vorlagen usw.
-* NEU: Manueller Online-Sicherungs-Download in den Einstellungen
-  - Neue Funktion unter Einstellungen → Sicherung
-  - Online-Sicherung kann jederzeit manuell heruntergeladen werden
-* Verbesserung: Preis-Typ kann in Vorlagen-Einzelbearbeitung ausgewählt werden
+* Новое: Опциональное онлайн-резервное копирование при входе в систему
+  - Резервная копия содержит, например, настройки, текстовые шаблоны, eBayШаблоны и т.д.
+* Новое: Ручная онлайн-загрузка резервной копии в настройках
+  - Новая функция в Settings → Безопасность
+  - Онлайн резервная копия может быть загружена вручную в любое время
+* Улучшение: Тип цены может быть выбран в шаблоне индивидуального редактирования
 
 ## 5.6.35
-* NEU: Vinted-Button in "Meine Anzeigen" für direktes Übertragen
-* Bugfix: Vorlagen-Inserierung begrenzt hochgeladene Bilder auf das zulässige Kontingent (20 bzw. 40 bei Premium)
-* Verbesserung: Listenansicht ist nun die Standarddarstellung für Anzeigen und Vorlagen; Kachelansicht erhält die "Anzeige übertragen"-Buttons
+* Новое: Винтажная кнопка в «Мои объявления» для прямого перевода
+* Исправление: ограничения на вставку шаблонов для загруженных изображений в разрешенную квоту (20 или 40 для премиум-класса)
+* Улучшение: просмотр списка теперь является дисплеем по умолчанию для объявлений и шаблонов; просмотр плитки получает кнопки «Передача объявлений»
 
 ## 5.6.34
-* Verbesserung: Shopify-Produkte – Erweiterte Tabellenansicht
-  - Neue Spalten: Kategorie, Tags und Hersteller werden nun angezeigt
-  - Spalten können individuell ein-/ausgeblendet werden
-  - Erweiterte Suche durchsucht alle Felder: Titel, SKU, Kategorie, Tags und Hersteller
-  - Optimiertes Toolbar-Layout für bessere Übersichtlichkeit
+* Улучшение: Продукты Shopify - Продвинутый просмотр таблиц
+  - Новые колонки: Категория, теги и производители теперь отображаются
+  - Колонны могут быть индивидуально спрятаны в / из
+  - Расширенный поиск по всем полям: Название, SKU, Категория, Теги и Производитель
+  - Оптимизированный макет панели инструментов для лучшей ясности
 
 ## 5.6.33
-* Bugfix: Vinted Anzeigen werden im Vinted-Dashboard wieder geladen
+* Исправление: винтажная объявление перезагружается на приборной панели Vinted
 
 ## 5.6.32
-* NEU: Suchagenten-Benachrichtigungen History
+* Новое: История уведомлений поисковых агентов
   - History-Button in Suchaufträge zeigt die letzten 30 Benachrichtigungen
-  - Verlauf kann komplett gelöscht werden
+  - История может быть полностью удалена
 
 ## 5.6.31
-* Fehlerbehebungen
+* Исправления ошибок
 
 ## 5.6.30
-* NEU: eBay-Preisvorschläge mit automatischen Grenzwerten
-  - Preisvorschläge können bei Festpreis-Anzeigen aktiviert werden
-  - Optional: Automatische Ablehnung unter einem Mindestpreis
-  - Optional: Automatische Annahme ab einem definierten Preis
+* Новое: eBayПредложения по ценам с автоматическими ограничениями
+  - Предложения по ценам могут быть активированы для объявлений с фиксированной ценой
+  - Опционально: Автоматический отказ по минимальной цене
+  - Опционально: автоматическое принятие от определенной цены
 
 ## 5.6.29
-* Hinweis: eBay-Dashboard zeigt bei leerem Konto jetzt einen erklärenden Status statt Verbindungsaufforderung
-* Verbesserung: eBay-Artikel einstellen – Freitextsuche für individuelle Kategorien
+* Примечание: eBayПанель инструментов теперь показывает объяснительный статус вместо запроса на подключение, когда учетная запись пуста.
+* Улучшение: eBayНастройка статей - бесплатный текстовый поиск по отдельным категориям
 
 ## 5.6.28
-* Verbesserung: Shopify-Verbindung lässt sich direkt in den Integrations-Einstellungen trennen
-* Verbesserung: Mehrfachbearbeitung von Anzeigen – Suchen & Ersetzen bietet jetzt optional nur erstes Vorkommen je Feld
+* Улучшение: Подключение Shopify может быть отключено непосредственно в настройках интеграции
+* Улучшение: многократное редактирование объявлений - Поиск и замена теперь предлагает только первые вхождения в поле
 
 ## 5.6.27
-* Verbesserung: Nachrichtenliste zeigt Anzeigenstatus-Indikator
-* NEU: Shopware-Produkte lassen sich gesammelt als Vorlagen speichern
+* Улучшение: в списке новостей показан индикатор состояния рекламы
+* Новое: Продукты Shopware можно сохранить в виде шаблонов
 
 ## 5.6.26
-* NEU: Shopware – Suche per Artikelnummern-Liste
+* Новое: Shopware — поиск по списку артикулов
 
 ## 5.6.25
-* NEU: Wir haben unser neues Logo eingeführt!
-* NEU: Shopify – Tabellen in Produktbeschreibungen werden erkannt und in Textzeilen umgewandelt
-  - Jede Tabellenzeile wird zu einer Zeile, Spalten werden mit " - " getrennt (z. B. "Jahr - 2005")
-  - Gilt ausschließlich für Shopify-Beschreibungen; übriges HTML bleibt unverändert und wird anschließend wie gewohnt bereinigt
-  - Verbessert Lesbarkeit der Beschreibung und KI-Verarbeitung
+* Новое: Мы представили свой новый логотип!
+* Новое: Shopify - Таблицы в описаниях продуктов распознаются и преобразуются в строки текста
+  - Каждая строка таблицы становится строкой, столбцы разделяются на "-" (например, "Год - 2005").
+  - Применяется только к описаниям Shopify; оставшийся HTML остается неизменным, а затем очищается как обычно.
+  - Улучшает читаемость описания и обработки ИИ
 
 ## 5.6.24
-* NEU: Lizenz-Aktivierung mit Passwort-Manager Support
-  - Optionaler Web-Login Link im Login-Modal verfügbar
-  - Unterstützt Passwort-Manager wie 1Password, Bitwarden, LastPass etc.
+* Новое: активация лицензии с помощью Password Manager Support
+  - Необязательная ссылка для входа в Интернет, доступная в режиме входа
+  - Поддерживает менеджеры паролей, такие как 1Password, Bitwarden, LastPass и т.д.
 
 ## 5.6.23
-* NEU: CSV-Import unterstützt jetzt direkte Bild-URLs
-  - Neben Google Drive und OneDrive können jetzt beliebige Bild-URLs verwendet werden
-  - Automatische Erkennung des URL-Typs (direkte URL, Google Drive oder OneDrive)
-  - Unterstützt alle gängigen Bildformate (JPG, PNG, GIF, WebP, BMP, SVG)
-  - Spalte "Bilder" im CSV: Kommagetrennte URLs (z.B. https://example.com/bild1.jpg,https://drive.google.com/...)
-* Bugfix: Shop-Integrationen - Zeilenumbrüche bleiben bei E-Mail-Bereinigung erhalten
+* Новое: CSV-импорт теперь поддерживает прямые URL-адреса изображений
+  - Помимо Google Drive и OneDrive, теперь можно использовать любые URL-адреса изображений.
+  - Автоматическое распознавание типа URL (прямой URL, Google Drive или OneDrive)
+  - Поддерживает все распространенные форматы изображений (JPG, PNG, GIF, WebP, BMP, SVG)
+  - Колонка «Изображения» в CSV: запятая разделена URL (например). https://example.com/bild1.jpg,https://drive.google.com/...)
+* Исправление: Интеграция в магазине - разрывы линий остаются в случае очистки электронной почты
 
 ## 5.6.22
-* Bugfix: Shop-Integrationen - Verbesserte E-Mail-Bereinigung in Produktbeschreibungen
-  - Betrifft alle Shop-Integrationen (Shopify, WooCommerce, Shopware, eBay)
-  - Löst Problem mit verstümmelten Beschreibungen bei Produktübertragungen
-* Bugfix: eBay-Authentifizierung - OAuth-Flow mit direkter Token-Rückgabe stabilisiert
+* Исправление: Интеграция магазинов - улучшенная очистка электронной почты в описаниях продуктов
+  - Влияет на интеграцию всех магазинов (Shopify, WooCommerce, Shopware и т. Д.) eBay)
+  - Решает проблему с изуродованными описаниями при переносе продуктов
+* Исправление: eBay-Аутентификация - поток OAuth стабилизируется с прямым возвратом токена
 
 ## 5.6.20
-* NEU: eBay- und Vinted-Vorlagen in Backup & Restore integriert
-  - eBay-Vorlagen werden automatisch in die Hauptsicherung einbezogen
-  - Vinted-Vorlagen werden automatisch mitgesichert (nur Bild-URLs)
-  - Import-Zusammenfassung zeigt Anzahl der importierten eBay- und Vinted-Vorlagen
-* NEU: Vinted Dashboard - Einstellungen-Bereich mit Import/Export
-  - Neuer Menüpunkt "Einstellungen" im Vinted Dashboard
-  - Separater Import/Export speziell für Vinted-Vorlagen
-* Verbesserung: Robustere Bildverarbeitung mit Retry-Logik und Fallback-Mechanismen
+* Новое: eBay- и винтовые шаблоны, интегрированные в Backup & Restore
+  - eBayШаблоны автоматически включаются в основную резервную копию
+  - Винтированные шаблоны автоматически резервируются (только URL-адреса изображений)
+  - Резюме импорта показывает количество импортируемых eBay- и винтовые шаблоны
+* Новое: Винтажная панель - Настройки с импортом / экспортом
+  - Новый пункт меню «Настройки» в Vinted Dashboard
+  - Отдельный импорт / экспорт, особенно для винтовых шаблонов
+* Улучшение: Обработка изображений Robuster с логикой повторного использования и механизмами резервного копирования
 
 ## 5.6.18
-* NEU: Unterstützung für Partner-Links bei Stellenanzeigen (neues Kleinanzeigen-Feature)
-  - Verfügbar für Business-Kunden mit Basic, Power oder Premium Paket
-  - Neues Feld "Partner-Link" in Mehrfachbearbeitung für Anzeigen und Vorlagen
-  - Automatische Validierung der URL beim Speichern
-  - Nur für Job-Kategorien und gewerbliche Anzeigen
-* NEU: Geplante Anzeigen werden automatisch bei Backup & Restore mitgesichert
-  - Veraltete Einträge (in der Vergangenheit) werden beim Import automatisch aussortiert
-* Verbesserung: Detaillierter Import-Dialog mit Zusammenfassung aller importierten Daten
-* Verbesserung: Import-Mappings werden jetzt in der Datensicherung gespeichert und wiederhergestellt
-* Verbesserung: E-Mail-Adressen werden bei Shop-zu-Kleinanzeigen Übertragungen automatisch entfernt
-  - Beschreibungen werden vor der KI-Verarbeitung von E-Mail-Adressen bereinigt
-  - Verhindert Richtlinienverstöße bei Kleinanzeigen
+* Новое: Поддержка партнерских ссылок для объявлений о вакансиях (новая функция объявлений с засекреченными объявлениями)
+  - Доступен для бизнес-клиентов с базовым, силовым или премиальным пакетом
+  - Новое поле «Партнерская ссылка» в многократном редактировании для объявлений и шаблонов
+  - Автоматическая валидация URL при сохранении
+  - Только для категорий вакансий и коммерческих объявлений
+* Новое: Запланированные объявления автоматически резервируются с помощью резервного копирования и восстановления
+  - Устаревшие записи (в прошлом) автоматически сортируются при импорте.
+* Улучшение: подробный диалог по импорту с кратким изложением всех импортируемых данных
+* Улучшение: теперь карты импорта сохраняются и восстанавливаются в резервной копии данных
+* Улучшение: адреса электронной почты автоматически удаляются для передачи рекламы от магазина к магазину
+  - Описания очищаются перед обработкой адресов электронной почты ИИ
+  - Предотвращение нарушений политики в классифицированных объявлениях
 
 ## 5.6.17
-* Verbesserung: Shop-Integrationen - Fallback für fehlgeschlagene KI-Übertragungen
-  - Bei fehlenden Pflichtfeldern wird automatisch der Editor-Button angezeigt
-  - Speichert vorbereitete Produktdaten für späteren Editor-Transfer
-  - Betrifft Shopify, WooCommerce und Shopware Integrationen
-* Bugfix: Shopware-Integration - Bildübertragung bei URLs mit Leerzeichen
-  - URLs mit Leerzeichen werden jetzt korrekt encodiert
-  - Vorlage speichern funktioniert jetzt auch bei Bildern mit Sonderzeichen im Dateinamen
+* Улучшение: Интеграция магазинов - Обратная связь для неудавшихся передач ИИ
+  - В случае отсутствия обязательных полей кнопка редактора автоматически отображается.
+  - Сохранение готовых данных о продукте для последующей передачи редактора
+  - Интеграция Shopify, WooCommerce и Shopware
+* Исправление: интеграция с Shopware - передача изображений для URL с пробелами
+  - URL-адреса с пробелами теперь закодированы правильно
+  - Сохранить шаблон теперь также работает для изображений со специальными символами в имени файла
 
 ## 5.6.16
-* NEU: PDF-Verwaltung in Mehrfachbearbeitung für Anzeigen und Vorlagen
-  - Mehrere PDFs gleichzeitig zu allen ausgewählten Anzeigen/Vorlagen hinzufügen
-  - PDFs nach Dateinamen suchen und löschen (Groß-/Kleinschreibung wird ignoriert)
-  - Alle PDFs auf einmal aus ausgewählten Anzeigen/Vorlagen entfernen
-  - Nur verfügbar für Premium/Immobilien-Pakete
-* NEU: PDF-Unterstützung in Schnellbearbeitung für Anzeigen und Vorlagen
-  - PDFs können direkt in der Schnellbearbeitung hinzugefügt oder entfernt werden
-  - Nur verfügbar für Nutzer mit passendem Kleinanzeigen-Paket (Premium/Immobilien)
-* NEU: Kalender-Status in Vorlagenübersicht
-  - Symbol zeigt an, ob eine Vorlage im Kalender geplant ist
-  - Neue Spalte "Geplant" in der Vorlagentabelle
-* NEU: Preisänderungen in Vorlagen-Mehrfachbearbeitung
-  - Preise können wie bei Anzeigen prozentual oder absolut angepasst werden
-  - Unterstützt Festpreis/VB-Änderungen
-* Bugfix: Vinted-Dashboard - Helper Fehler behoben
-  - Fehler beim Öffnen von Vorlagen in Vinted korrigiert
-* Bugfix: Backup-Fehler behoben
-* Verbesserung: Progress-Anzeige beim Laden von PLZ & Beschreibung in Anzeigenübersicht
+* Новое: Управление PDF в многократной обработке для объявлений и шаблонов
+  - Добавление нескольких PDF-файлов ко всем выбранным объявлениям/шаблонам одновременно
+  - Найти и удалить PDF-файлы по имени файла (капитализация/запись проигнорирована)
+  - Удалите все PDF-файлы из выбранных объявлений/шаблонов сразу
+  - Доступно только для пакетов Premium / Real Estate
+* Новое: Поддержка PDF в быстром редактировании объявлений и шаблонов
+  - PDF-файлы можно добавлять или удалять непосредственно при быстром редактировании.
+  - Доступен только для пользователей с соответствующим классифицированным рекламным пакетом (премиум/недвижимость)
+* Новое: Статус календаря в шаблонном обзоре
+  - Символ указывает, планируется ли шаблон в календаре.
+  - Новая колонка "Запланировано" в шаблонной таблице
+* Новое: Изменение цен на многократную обработку шаблонов
+  - Цены могут быть скорректированы в процентах или абсолютных, как с объявлением.
+  - Поддерживает фиксированные изменения цены/VB
+* Исправление: Vinted dashboard - исправлена ошибка Helper
+  - Исправлена ошибка при открытии шаблонов в Vinted
+* Исправление: исправленная ошибка резервного копирования
+* Улучшение: Прогресс объявлений при загрузке PLZ & Описание в обзоре объявлений
 
 ## 5.6.15
-* Verbesserung: Shop-Integrationen - Verbesserte Produktübertragung
-  - Validierung von Produktdaten vor KI-Übertragung (prüft Titel und Beschreibung)
-  - Detaillierte Fehlermeldungen bei unvollständigen Produktdaten
-  - Spezifische Kleinanzeigen-Fehlermeldungen werden jetzt korrekt angezeigt
-  - Fehlermeldungen in der Massenübertragung zeigen nun vollständige Details
-* Bugfix: Shop-Integrationen - Fehlerhafte Kategorieübertragung behoben
-  - Kategorien werden jetzt korrekt an die KI übermittelt
-  - Verbesserte Fehlerbehandlung bei fehlenden Kategoriedaten
-* Bugfix: Backup-Funktion - Verbesserte Fehlerbehandlung
-  - Detailliertere Fehlermeldungen bei Backup-Erstellung
-  - Robustere Browser-Kompatibilitätsprüfung
-  - Bessere Behandlung von Speicherplatzproblemen
+* Улучшение: Интеграция магазинов - Улучшенная передача продуктов
+  - Проверка данных о продукте перед передачей ИИ (проверка названия и описания)
+  - Подробные сообщения об ошибках для неполных данных о продукте
+  - Специальные секретные сообщения об ошибках теперь отображаются правильно
+  - Сообщения об ошибках в массовой передаче теперь показывают полные детали
+* Исправление: Интеграция в магазины - исправленная передача ошибочных категорий
+  - Категории теперь правильно передаются в ИИ
+  - Усовершенствованная обработка ошибок для отсутствующих данных категорий
+* Исправление: функция резервного копирования - улучшенное лечение ошибок
+  - Более подробные сообщения об ошибках для создания резервной копии
+  - Более надежные проверки совместимости браузера
+  - Лучшая обработка проблем с пространством для хранения
 
 ## 5.6.14
-* Verbesserung: Shopware-Integration - Erweiterte Funktionen
-  - Suche funktioniert jetzt nach Produktname, Artikelnummer, Kategorie und Beschreibung
-  - Kategorie-Spalte zur Produkttabelle hinzugefügt
-  - Preisfilter hinzugefügt (Von/Bis-Bereich, beide Felder optional)
-  - Alle Produktbilder werden nun korrekt übernommen, wenn als Vorlage gespeichert wird 
+* Улучшение: интеграция Shopware - расширенные функции
+  - Поиск теперь работает с именем продукта, номером элемента, категорией и описанием
+  - Колонка категорий добавлена в таблицу продуктов
+  - Добавлен фильтр цен (от / до диапазона, оба поля необязательно)
+  - Все изображения продуктов теперь правильно взяты, если сохранены в виде шаблона.
 
 ## 5.6.13
-* Verbesserung: Detaillierte Fehlermeldungen bei fehlgeschlagenen Anzeigen-Inserierungen
-  - Spezifische Fehlerhinweise von Kleinanzeigen werden jetzt klar angezeigt
-  - Statt generischer "incomplete"-Meldung werden konkrete Probleme benannt (z.B. "Bitte gib einen Titel ein")
-  - Betrifft alle Bereiche: Vorlagen, eBay-Integration, Shop-Integrationen, Kalender, Import-Assistent und KI-Anzeigenerstellung
-* Bugfix: Shop-Integrationen - Fehler beim Editor-Transfer behoben
-* Verbesserung: Ladeanimation in Shop-Integrationen optimiert
+* Улучшение: подробные сообщения об ошибках для неудачных вставок объявлений
+  - Специфические указания на ошибки классифицированных объявлений теперь четко отображаются
+  - Вместо общих «неполных» сообщений называются конкретные проблемы (например, «введите заголовок»).
+  - по всем направлениям: предложения, eBayИнтеграция, интеграция магазинов, календарь, помощник по импорту и создание дисплея AI
+* Исправление: Shop Integrations - ошибка, исправленная при переносе редактора
+* Улучшение: анимация зарядки оптимизирована в интеграции с магазином
 
 ## 5.6.12
-* NEU: Shopware 6 Integration (Beta)
-  - Produkte aus Shopware-Shop direkt als Anzeigen oder Vorlagen importieren
-  - KI-gestützte Produktübertragung mit automatischer Kategorieerkennung
-  - Massenübertragung mehrerer Produkte gleichzeitig
-  - Suchfunktion zum schnellen Finden von Produkten
-* NEU: Shop-Produkte als Vorlagen speichern
-  - eBay, Shopware, WooCommerce und Shopify Produkte können direkt als Vorlagen gespeichert werden
+* Новое: Интеграция Shopware 6 (бета)
+  - Импорт продуктов из Shopware-Shop напрямую в виде объявлений или шаблонов
+  - Передача продуктов на основе ИИ с автоматическим распознаванием категорий
+  - Массовая передача нескольких продуктов одновременно
+  - Функция поиска для быстрого поиска товаров
+* Новое: Продукты магазина как шаблоны
+  - eBayПродукты Shopware, WooCommerce и Shopify могут храниться непосредственно в виде шаблонов.
 
 ## 5.6.11
-* NEU: Versandoptionen-Auswahl für KI-gestützte Anzeigenerstellung
-  - Separates Modal zur Auswahl von Versandmethoden
-  - Kompakte Vorschau der gewählten Versandoptionen im Hauptformular
-* NEU: "Direkt kaufen"-Option für KI-Anzeige
-  - Aktiviert Kleinanzeigen-Bezahlmethode ohne Preisverhandlungen
-* Bugfix: Versandoptionen werden jetzt korrekt übernommen (KI-Anzeigen & Vorlagen)
+* Новое: Выбор вариантов доставки для создания рекламы на основе ИИ
+  - Отдельный способ выбора методов доставки
+  - Компактный предварительный просмотр выбранных вариантов доставки в основной форме
+* Новое: опция «Купить напрямую» для дисплея AI
+  - Активирует метод оплаты без ценовых переговоров
+* Исправление: теперь правильно приняты варианты доставки (объявление и шаблоны ИИ)
 
 ## 5.6.10
-* NEU: eBay Auktions-Support bei der Übertragung von Kleinanzeigen zu eBay
-  - Wahl zwischen Festpreis, Auktion oder Auktion mit Sofort-Kaufen
-  - Separate Eingabefelder für Startpreis und optionalen Sofort-Kaufen-Preis
-  - Auswahl der Auktionsdauer (3, 5, 7, 10 Tage)
-  - Auktionseinstellungen werden in Vorlagen gespeichert
-* NEU: Vinted-Übertragungsmodus in den Einstellungen wählbar
-  - Nutzer können zwischen KI-basierter und einfacher Übertragung wählen
-  - KI-basierte Übertragung weiterhin nur für Nutzer mit Lizenz verfügbar
-  - Einstellung unter Dashboard → Einstellungen → Plattformen → Vinted
-* Verbesserung: Änderungen werden im Dashboard nun als PopUp angezeigt
+* Новое: eBay Аукционная поддержка для передачи объявлений на eBay
+  - Выбор между фиксированной ценой, аукционом или аукционом при немедленной покупке
+  - Отдельные поля ввода для начальной цены и опциональной цены мгновенной покупки
+  - Выбор продолжительности аукциона (3, 5, 7, 10 дней)
+  - Настройки аукциона хранятся в шаблонах
+* Новое: Винтированный режим передачи, выбираемый в настройках
+  - Пользователи могут выбирать между ИИ и простой передачей
+  - Передача на основе ИИ доступна только для пользователей с лицензией
+  - Настройки в панели инструментов → Настройки → Платформы → Винтированные
+* Улучшение: изменения теперь отображаются на панели инструментов в виде всплывающего окна
 
 ## 5.6.9
-* NEU: KI-gestützte Mehrfachbearbeitung (Beta) - Massenänderungen mit natürlicher Sprache
-  - Mehrere Anzeigen gleichzeitig mit KI-Unterstützung bearbeiten
-  - Änderungen in natürlicher Sprache beschreiben (z.B. "Erhöhe alle Preise um 10%")
-  - Bedingte Änderungen möglich (z.B. "Wenn Preis unter 20€, dann um 5€ erhöhen")
-  - Detaillierte Vorschau aller geplanten Änderungen vor der Anwendung
-  - Verfügbar ab der Privat- & Business-Lizenz
-* NEU: Direkte Inserierung bei KI-Anzeigenerstellung
-  - Anzeigen können jetzt direkt veröffentlicht werden ohne den Kleinanzeigen-Editor zu öffnen
-  - Automatischer Fallback zum Editor bei Fehlern
-  - Anzeigenvorschau ist nach erfolgreicher Inserierung direkt anklickbar
-  - Option in den erweiterten Einstellungen aktivierbar
-* NEU: HEIC/HEIF/AVIF Bildformat-Unterstützung für KI-Anzeigenerstellung
+* Новое: Множественное редактирование с помощью ИИ (бета) - массовые изменения с естественным языком
+  - Редактировать несколько объявлений одновременно с поддержкой ИИ
+  - Опишите изменения в естественном языке (например, «Увеличение всех цен на 10%»)
+  - Возможны условные изменения (например, «Если цена ниже 20 евро, то увеличьте на 5 евро»).
+  - Подробный предварительный просмотр всех запланированных изменений перед применением
+  - Доступно по лицензии Private & Business
+* Новое: Прямая реклама в создании дисплея AI
+  - Объявления теперь можно публиковать напрямую, не открывая редактора объявлений.
+  - Автоматическое резервное копирование редактора в случае ошибок
+  - Ad Preview можно кликнуть сразу после успешной рекламы
+  - Возможность активации в расширенных настройках
+* Новое: HEIC/HEIF/AVIF формат изображения поддержка создания дисплея AI
 
 ## 5.6.8
-* Verbesserung: Robustere Titel-Erkennung beim Speichern von Anzeigen
-* Verbesserung: Sichere Vorlagenspeicherung mit Bildern
+* Улучшение: распознавание заголовков Robuster при хранении объявлений
+* Улучшение: Безопасное хранилище шаблонов с изображениями
 
 ## 5.6.7
-* NEU: KI-Übertragung von Kleinanzeigen-Vorlagen zu Vinted (Beta)
-  - Direkter Transfer von Vorlagen mit einem Klick
-  - Verfügbar mit Lizenz (Basic/Free nutzen die einfache Übertragung)
-* NEU: Autoresponder-Status wird jetzt im Dashboard angezeigt
-  - Icons zeigen an, wenn der Autoresponder geantwortet hat
-  - Zusätzliche Anzeige, wenn der Interessent auf die Autoresponder-Nachricht reagiert hat
-* Verbesserung: Autoresponder-Prüfintervall ist jetzt konfigurierbar (2, 3, 5, 10 Minuten)
-* Verbesserung: Robusterer Autoresponder mit Retry-Mechanismus bei Verbindungsproblemen
-  - Automatische Wiederholungsversuche bei temporären Fehlern (5, 10, 30 Minuten)
-  - Verhindert unnötige Deaktivierung bei kurzen Verbindungsunterbrechungen
-* Verbesserung: Sicherung & Wiederherstellung überarbeitet
-* Verbesserung: Dark-Mode Optimierungen für den Import-Assistenten
+* Новое: Переход ИИ из классифицированных шаблонов в Vinted (Beta)
+  - Прямая передача шаблонов одним кликом
+  - Доступно с лицензией (Basic/Free use the easy transfer)
+* Новое: Статус автореспондента теперь появляется в панели инструментов
+  - Иконки указывают, когда автоответчик ответил
+  - Дополнительный дисплей, если заинтересованная сторона ответила на сообщение автоответчика
+* Улучшение: интервал тестирования автоответчика теперь настраивается (2, 3, 5, 10 минут)
+* Улучшение: автоответчик Robuster с механизмом повторного запроса для проблем с подключением
+  - Автоматические повторные попытки с временными ошибками (5, 10, 30 минут)
+  - Предотвращение ненужной деактивации во время коротких перерывов соединения.
+* Улучшение: Резервное копирование и восстановление пересмотрено
+* Улучшение: оптимизация темного режима для помощника по импорту

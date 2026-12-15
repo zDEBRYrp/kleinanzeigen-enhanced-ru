@@ -163,7 +163,7 @@ class Modal{static ensureStyles(){if(!document.getElementById("ke-legacy-modal-s
                     </div>
                 </div></div>
             </div>
-        `;let t=document.createElement("div");t.innerHTML=e,t.classList.add("ke-modal-root"),t.setAttribute("id",this.modal_id),document.body.appendChild(t),this.modal_ele=t}close(){this.modal_ele?.remove()}initEvents(){const e=this,o=document.querySelector(`#${e.modal_id} .mfp-close`);o&&o.addEventListener("click",o=>{e.close()},!1)}}class Confirm{constructor(o,e,t="Löschen",i){if((!e||isEmpty(e))&&(console.log("Fragestellung angeben!"),i))return i(!1);this.title=o,this.question=e,this.submit_title=t,this.call(o=>{if(i)return i(o)})}call(e){var o=`
+        `;let t=document.createElement("div");t.innerHTML=e,t.classList.add("ke-modal-root"),t.setAttribute("id",this.modal_id),document.body.appendChild(t),this.modal_ele=t}close(){this.modal_ele?.remove()}initEvents(){const e=this,o=document.querySelector(`#${e.modal_id} .mfp-close`);o&&o.addEventListener("click",o=>{e.close()},!1)}}class Confirm{constructor(o,e,t="Удалить",i){if((!e||isEmpty(e))&&(console.log("Уточните вопрос!"),i))return i(!1);this.title=o,this.question=e,this.submit_title=t,this.call(o=>{if(i)return i(o)})}call(e){var o=`
                 ${this.question}
                 <div class="modal-dialog--buttons">
                     <a id="ke-decision-cancel" class="magnific-close button-secondary">Отмена</a>
