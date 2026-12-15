@@ -1,0 +1,1 @@
+const alert=(a,e="success")=>{let s="fa fa-check";switch(e="error"===e?"danger":e){case"info":s="fa fa-info";break;case"warning":s="fa fa-exclamation";break;case"danger":s="fa fa-times"}$.notify({icon:s,message:a},{type:e,delay:3e3,timer:100,z_index:9999,allow_dismiss:!1})};

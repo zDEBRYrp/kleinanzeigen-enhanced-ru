@@ -1,0 +1,130 @@
+<div class="modal fade" id="adSettingsModal" tabindex="-1" role="dialog" aria-labelledby="adSettingsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Настройки</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveAdSettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group settings-container">
+                    <li id="auto-extend-ads-setting" class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="AutoExtendAds" type="checkbox" class="success" checked />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Автоматически проверять объявления на предмет продления</span>
+                        </div>
+                        <label for="AutoExtendAds" class="mt-2">
+                            Для частных учетных записей рубричных объявлений регулярно проверяется в фоновом режиме, доступны ли объявления как
+                            сообщаться как возобновляемые, а затем автоматически продлеваться. Это работает только
+                            пока браузер запущен и вы вошли в систему объявлений.
+                        </label>
+                    </li>
+                    <li id="numCardsPerRowAdsSetting" class="list-group-item d-flex flex-column ke-hidden">
+                        <div class="form-group px-0">
+                            <label class="text-warning" for="numCardsPerRowAds">Количество плиток в строке</label>
+                            <input value="5" type="range" class="custom-range" min="4" max="12" id="numCardsPerRowAds">
+                            <span id="numCardsPerRowAdsCounter" class="h3 text-warning">5</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="form-group px-0">
+                            <label for="adTableAlignContent">Выравнивание содержимого таблицы</label>
+                            <div class="select-wrapper">
+                                <select class="form-control" id="adTableAlignContent">
+                                    <option value="table-content-left">Левый</option>
+                                    <option value="table-content-center">Средний</option>
+                                    <option value="table-content-right">Правильно</option>
+                                </select>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column only-premium">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="PreserveAdSelectionOnSearch" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Сохранять выбор при поиске и фильтрации</span>
+                        </div>
+                        <label for="PreserveAdSelectionOnSearch" class="mt-2">
+                            Выбранные объявления остаются выделенными, если вы измените поисковый запрос, удалите его или отфильтруете.
+                            сбрасывается. Обратите внимание на счетчик выбора: к выбранным объявлениям также применяется несколько действий.
+                            которые в настоящее время не видны при текущем поиске.
+                        </label>
+                    </li>
+                    <li id="ad-zip-option" class="list-group-item d-flex flex-column ke-hidden">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="PLZFromFallbackAccount" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Почтовый индекс/описание/телефон дополнительно
+                                показать</span>
+                        </div>
+                        <label for="PLZFromFallbackAccount" class="mt-2">
+                            Почтовый индекс, описание и номер телефона необходимо читать отдельно для каждого объявления.
+                            стать.
+                            Активируйте эту настройку только в том случае, если вам действительно нужны эти дополнительные данные, потому что
+                            что
+                            Объем запросов на тематические объявления существенно увеличивается в зависимости от количества объявлений.
+                            Также активируйте соответствующие столбцы в управлении рекламой вверху справа.
+                            <br>
+                            <br>
+                            Это замедляет процесс загрузки рекламы. Чтобы не было слишком много запросов
+                            в то же время
+                            Для отправки тематических объявлений каждый запрос занимает 0,5 секунды. Итак, если у вас 100 объявлений,
+                            это занимает
+                            Запрос для всех дисплеев прибл. 50 секунд.
+                        </label>
+                    </li>
+                    <li class="list-group-item d-flex flex-column only-premium">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="AutoDeactivateAd" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Автоматически приостанавливать существующий дисплей,
+                                если рекламируется один и тот же товар</span>
+                        </div>
+                        <label for="AutoDeactivateAd" class="mt-2">
+                            Если товар рекламируется и уже является рекламой с
+                            Если такой же заголовок существует, этот дисплей будет отображаться автоматически.
+                            отключен.
+                        </label>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="form-group px-0">
+                            <label class="text-warning" for="PageSizeForAds">Количество объявлений, загружаемых одновременно
+                                стать</label>
+                            <input value="400" type="range" class="custom-range" min="25" max="2000" id="PageSizeForAds">
+                            <span id="PageSizeForAdsCounter" class="h3 text-warning">400</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <button id="restoreMissingImages" class="btn btn-secondary" data-dismiss="modal">
+                                <i class="bi bi-images"></i>
+                                Восстановить недостающие изображения
+                            </button>
+                        </div>
+                        <label for="restoreMissingImages" class="mt-2">
+                            Проверяет все рекламные объявления, доступны ли их фотографии на Kleinanzeigen.de, и размещает их.
+                            недостающие новые – из продукта связанного магазина (Shopify, WooCommerce, Shopware) или
+                            Предметы в инвентаре. Перед запуском запрашиваются источник и область действия.
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

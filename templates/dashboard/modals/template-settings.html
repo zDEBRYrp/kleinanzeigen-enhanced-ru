@@ -1,0 +1,112 @@
+<div class="modal fade" id="templateSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="templateSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Настройки</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveTemplateSettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group settings-container">
+                    <li id="numCardsPerRowTemplatesSetting" class="list-group-item d-flex flex-column ke-hidden">
+                        <div class="form-group px-0">
+                            <label class="text-warning" for="numCardsPerRowTemplates">Количество плиток в строке</label>
+                            <input value="5" type="range" class="custom-range" min="4" max="12"
+                                id="numCardsPerRowTemplates">
+                            <span id="numCardsPerRowTemplatesCounter" class="h3 text-warning">5</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="form-group px-0">
+                            <label for="templateTableAlignContent">Выравнивание содержимого таблицы</label>
+                            <div class="select-wrapper">
+                                <select class="form-control" id="templateTableAlignContent">
+                                    <option value="table-content-left">Левый</option>
+                                    <option value="table-content-center">Средний</option>
+                                    <option value="table-content-right">Правильно</option>
+                                </select>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column only-premium">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="PreserveTemplateSelectionOnSearch" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Сохранять выбор при поиске и фильтрации</span>
+                        </div>
+                        <label for="PreserveTemplateSelectionOnSearch" class="mt-2">
+                            Выбранные статьи остаются отмеченными, если вы измените поисковый запрос, удалите или отфильтруете их.
+                            сбрасывается. Обратите внимание на счетчик выбора: к выбранным товарам также применяются несколько рекламных акций.
+                            которые в настоящее время не видны при текущем поиске.
+                        </label>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="templatesActionColumnFirstPosition" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Показывать столбец действий вверху таблицы</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="filterAccountTemplates" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Показывать только статьи из активно вошедшего в систему аккаунта Kleinanzeigen.de</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <button id="downloadTemplates" class="btn btn-secondary" data-dismiss="modal">
+                                <i class="bi bi-cloud-download"></i>
+                                Загрузить статью об облаке
+                            </button>
+                        </div>
+                        <label for="downloadTemplates" class="mt-2">
+                            Загружает резервные копии элементов из онлайн-хранилища. <strong>Опасность:</strong> Локальные изменения перезаписываются.
+                            Примечание:
+                            Фотографии в <strong>снижение качества</strong>. Для исходного качества: <a href="https://kleinanzeigen-enhanced.de/anleitung/datensicherung-wiederherstellung" target="_blank">Локальное резервное копирование</a> использовать.
+                        </label>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <button id="convertImagesToLocal" class="btn btn-secondary" data-dismiss="modal">
+                                <i class="bi bi-image"></i>
+                                Загружайте изображения в оригинальном качестве
+                            </button>
+                        </div>
+                        <label for="convertImagesToLocal" class="mt-2">
+                            Загружает изображения ваших статей с Kleinanzeigen.de в исходном качестве и снова сохраняет их в статьях.
+                            Полезно для удаленных локальных изображений.
+                        </label>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <button id="reloadMissingPDFs" class="btn btn-secondary" data-dismiss="modal">
+                                <i class="bi bi-file-earmark-pdf"></i>
+                                Перезагрузите недостающие копии PDF.
+                            </button>
+                        </div>
+                        <label for="reloadMissingPDFs" class="mt-2">
+                            Извлекает вложения PDF, у которых нет локальной копии, из связанного представления.
+                            Без локальной копии вложение при рекламе отсутствует. Работает только до тех пор, пока реклама есть на Kleinanzeigen.de.
+                            все еще существует - иначе PDF будет переразмещен в статье (многие статьи требуют многократного редактирования).
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

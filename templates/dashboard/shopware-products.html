@@ -1,0 +1,117 @@
+<div class="mx-3 feature-show-integrations">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                Продукты для магазинов
+                <button class="btn btn-link p-0" id="reloadShopwareProducts" title="Перезагрузить товары">
+                    <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+                </button>
+                <button class="btn btn-link p-0 ml-2" id="openShopwareSettingsModalStatic" title="Настройки программного обеспечения">
+                    <i class="bi bi-sliders text-secondary" style="font-size:1.8em;"></i>
+                </button>
+                <a href="https://kleinanzeigen-enhanced.de/anleitung/shop-integrationen-mit-ki-uebertragung/" target="_blank" class="btn btn-link" title="Открыть инструкции">
+                    <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+                </a>
+                <span class="badge badge-warning ml-2">Бета</span>
+            </h2>
+        </div>
+        <div>
+            <button id="bulkSyncShopwareAds" class="btn btn-success full-rounded mt-2" title="Сопоставить все связанные продукты">
+                <i class="bi bi-arrow-repeat"></i> Сопоставить всех
+            </button>
+        </div>
+    </div>
+
+    <div class="my-5 mx-5">
+        <div class="input-group">
+            <input type="text" id="shopwareSearchInput" class="form-control" placeholder="Поиск товаров (название, номер позиции, описание, категория)">
+            <div class="input-group-append">
+                <select id="shopwareCategoryFilter" class="custom-select" style="border:1px solid #6c757d;border-radius:0;">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+            <div class="input-group-append filter-buttons">
+                <button id="shopwareLinkedFilter" class="btn btn-outline-secondary hover-warning-bg" type="button">
+                    Связано
+                </button>
+            </div>
+            <div class="input-group-append">
+                <span class="input-group-text">Цена:</span>
+            </div>
+            <input type="number" id="shopwarePriceFrom" class="form-control" placeholder="От" style="width: 80px;" min="0" step="0.01">
+            <input type="number" id="shopwarePriceTo" class="form-control" placeholder="Бис" style="width: 80px;" min="0" step="0.01">
+            <div class="input-group-append">
+                <button id="shopwarePriceFilterClear" class="btn btn-outline-secondary" title="Сбросить ценовой фильтр" style="display: none;">
+                    <i class="bi bi-x-circle"></i>
+                </button>
+                <button id="openShopwareSkuSearchModal" class="btn btn-outline-secondary hover-warning-bg" title="Поиск по списку номеров позиций">
+                    <i class="bi bi-list-ul"></i> Ст.-Нет. Список
+                </button>
+                <button id="shopwareResetFilter" class="btn btn-outline-secondary full-rounded-right" type="button">
+                    Сброс
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shopwareTableToolbar" class="columns columns-right btn-group float-left">
+        <button id="bulkTransferShopwareWithAI" class="special-ai-button full-rounded" disabled>
+            <i class="bi bi-stars"></i> Реклама с помощью ИИ (выбор)
+        </button>
+        <button id="bulkSaveShopwareTemplates" class="btn btn-outline-primary full-rounded ml-3" disabled>
+            <i class="bi bi-box-seam"></i> Сохранить в инвентарь (выбор)
+        </button>
+        <span id="shopware-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+    <table id="shopwareProductTable"></table>
+</div>
+
+<!-- Modal: Shopware Artikelnummern-Suche -->
+<div class="modal fade" id="shopwareSkuSearchModal" tabindex="-1" role="dialog" aria-labelledby="shopwareSkuSearchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="shopwareSkuSearchModalLabel">Поиск по номеру товара (программное обеспечение для магазинов)</h3>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="shopwareSkuTextarea">Номера статей (разделенные запятыми, строками или пробелами)</label>
+                    <textarea id="shopwareSkuTextarea" class="form-control" rows="8" placeholder="например SW10001, SW10002, SW10003"></textarea>
+                    <small class="form-text text-muted">Совет: скопируйте & Вставьте из таблицы или электронной почты. Разделитель: запятая, точка с запятой, пробел или новая строка.</small>
+                </div>
+                <div id="shopwareSkuParseInfo" class="text-muted"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link" data-dismiss="modal">Отмена</button>
+                <button type="button" id="shopwareSkuSearchClear" class="btn btn-outline-secondary">Удалить фильтр</button>
+                <button type="button" id="shopwareSkuSearchStart" class="btn btn-primary"><i class="bi bi-search"></i> Начать поиск</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- only-basic -->
+<div class="thumbnail text-center feature-show-integration-basic">
+    <img src="/images/dashboard/integrations_preview.png" class="img-fluid img-transparency thumbnail"
+        alt="Responsive image" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">Подключите системы магазина</div>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Импорт продукции</li>
+                    <li class="text-dark-blue">WooCommerce & Shopify</li>
+                    <li class="text-dark-blue">Просто опубликуйте как рекламу</li>
+                </ul>
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <div class="mt-4"></div>
+                <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-integrations-banner-button" target="_blank"
+                    class="btn btn-dark btn-lg mt-4">Узнайте сейчас</a>
+            </div>
+        </div>
+    </div>
+</div>

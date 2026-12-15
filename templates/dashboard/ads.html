@@ -1,0 +1,147 @@
+<div class="mx-3">
+  <div class="d-flex mx-5 mt-1 mb-2">
+    <div class="mr-auto d-flex align-items-center flex-wrap">
+      <h2 class="text-white mb-0">
+        <span id="ad-counter"></span>
+        Показывать
+        <button class="btn btn-link p-0" id="reloadAds">
+          <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+        </button>
+      </h2>
+      <span id="ad-quota-badge" class="ke-quota-badge ke-hidden">
+        <span id="ad-quota-badge-text"></span>
+        <button type="button" id="ad-quota-badge-hint" class="ke-hint-button"
+          aria-label="Заявление об ограничении рекламы">
+          <i class="bi bi-question-circle"></i>
+        </button>
+      </span>
+    </div>
+    <div>
+      <a href="https://www.kleinanzeigen.de/p-anzeige-aufgeben-schritt2.html" target="_blank"
+        class="btn btn-link text-secondary mt--3">
+        <i class="bi bi-plus-lg" style="font-size:3em;"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="mb-1 mx-5">
+    <div class="input-group">
+      <input type="search" id="search-ads" class="search form-control" placeholder="Поиск" />
+      <!-- Vordefinierte Suchfilter -->
+      <div id="ad-filter-buttons" class="input-group-append filter-buttons">
+        <button id="ad-state-filter-button-active" class="btn btn-outline-secondary hover-warning-bg" type="button">
+          Активный
+          <span class="sr-only">Активный</span>
+        </button>
+        <button id="ad-state-filter-button-paused" class="btn btn-outline-secondary hover-warning-bg" type="button">
+          Приостановлено
+          <span class="sr-only">Приостановлено</span>
+        </button>
+        <!-- Alle inserierten Anzeigen anzeigen -->
+        <button id="sort-saved-ads" class="btn btn-outline-secondary hover-warning-bg only-premium" type="button">
+          В инвентаре
+        </button>
+        <!-- Alle nicht inserierten Anzeigen anzeigen -->
+        <button id="sort-non-saved-ads" class="btn btn-outline-secondary hover-warning-bg only-premium" type="button">
+          Нет в инвентаре
+        </button>
+        <!-- Filter nach gebuchten Hervorhebungen (Käufe), ab Business 200 -->
+        <select id="ad-feature-filter" class="custom-select ad-feature-filter" aria-label="Фильтровать по выделению"
+          title="Фильтровать объявления по зарезервированным моментам">
+          <option value="">Акцент: все</option>
+        </select>
+        <button id="ad-reset-filter-button"
+          class="btn btn-outline-secondary hover-warning-bg full-rounded-right filter-reset" type="button">
+          Сброс
+        </button>
+      </div>
+    </div>
+    <span id="adSearchResults" class="ml-1 h3 text-warning"></span>
+  </div>
+
+  <div id="adTableToolbar" class="only-premium">
+    <button id="adSaveBulkTemplate" title="Сохранить выбранные объявления в инвентаре" class="btn btn-link btn-xxl mr-2"
+      disabled>
+      <i class="bi bi-box-seam"></i>
+    </button>
+    <button id="adBulkActivate" title="Включить выбранные объявления" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-power"></i>
+    </button>
+    <button id="adBulkDeactivate" title="Приостановить выбранные объявления" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-pause-fill"></i>
+    </button>
+    <button id="adBulkEdit" title="Изменить выбранные объявления" class="btn btn-link btn-xxl" disabled>
+      <i class="bi bi-pencil-square"></i>
+    </button>
+    <button id="adAIBulkEdit" title="Многократное редактирование на базе искусственного интеллекта" class="btn btn-link btn-xxl" disabled>
+      <img src="/images/dashboard/magic-square.svg" width="24" height="24" class="mb-1" alt="KI-Mehrfachbearbeitung">
+    </button>
+    <button id="adBulkDelete" title="Удалить выбранные объявления" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-trash2"></i>
+    </button>
+    <button id="adBulkCopyAndDelete" title="Повторно рекламировать выбранные объявления" class="btn btn-link btn-xxl mr-2 ke-hide" disabled>
+      <i class="bi bi-chevron-double-up"></i>
+    </button>
+    <button id="adClearSelection" title="Отменить выбор" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-x-circle"></i>
+    </button>
+    <span id="ad-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    <!-- <button id="adBulkOptimizeTitles" title="Titel der ausgewählten Anzeigen optimieren " class="btn btn-link btn-xxl mr-2"
+      disabled>
+      <i class="bi bi-magic"></i>
+    </button> -->
+  </div>
+
+  <table id="adTable"></table>
+</div>
+
+
+<!-- Custom View -->
+<template id="cardViewAd">
+  <div class="p-2" style="%CARDWIDTH%">
+    <div class="card h-100 card-hover %ADSTATECLASS% %CHECKEDCLASS%">
+      %ИЗОБРАЖЕНИЕ%
+      <div class="card-img-overlay d-flex align-items-start justify-content-between h-25">
+
+        <div class="%ISPREMIUM%">
+          <label>
+            <input data-index="%ROWID%" type="checkbox" class="customViewCheckboxAd" %CHECKED%>
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card-body pb-0" style="z-index:999">
+        <p class="h6 text-warning">
+          %МЕТА%
+        </p>
+        <span class="card-price font-weight-bolder h2">%ЦЕНА%&nbsp;</span>
+        <h5 class="card-title mt-5">
+          <a href="%URL%" target="_blank">%ЗАГОЛОВОК%</a>
+        </h5>
+      </div>
+      <p class="card-created card-text px-3">Создано %CREATED%</p>
+
+
+      <div class="card-footer d-flex flex-column align-items-center">
+        %ПЛАТФОРМАБУТТОНС%
+        <div class="d-flex flex-row" role="group" aria-label="Действия">
+          <button title="Сохранить" data-ad-id="%ADID%" type="button" class="btn btn-link saveAdAsTemplateCardView">
+            <i class="bi bi-box-seam text-secondary" style="font-size:1.5em"></i>
+          </button>
+          <div class="ad-state-button">
+            %ADSTATEBUTTON%
+          </div>
+          <!-- Schnellbearbeitung -->
+          <button data-ad-id="%ADID%" type="button" title="Быстрое редактирование" class="btn btn-link editAdCardView">
+            <i class="bi bi-pencil-square text-secondary" style="font-size:1.5em"></i>
+          </button>
+          <!-- Löschen -->
+          <button data-ad-id="%ADID%" title="Удалить" type="button" class="btn btn-link deleteAdCardView">
+            <i class="bi bi-trash2 text-secondary" style="font-size:1.5em;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

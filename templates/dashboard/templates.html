@@ -1,0 +1,142 @@
+<div class="mx-3">
+  <div class="d-flex mx-5 mt-1 mb-2">
+    <div class="mr-auto">
+      <h2 class="text-white">
+        <span id="template-counter"></span>
+        Предметы в инвентаре
+        <button class="btn btn-link p-0" id="reloadTemplates">
+          <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+        </button>
+      </h2>
+    </div>
+    <div>
+      <a href="https://www.kleinanzeigen.de/p-anzeige-aufgeben-schritt2.html" target="_blank"
+        class="btn btn-link text-secondary create-new-template-dashboard mt--3">
+        <i class="bi bi-plus-lg" style="font-size:3em;"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="mb-1 mx-5">
+    <div class="input-group">
+      <input type="search" id="search-templates" class="search form-control" placeholder="Поиск">
+
+      <!-- Ordner-Auswahl -->
+      <div class="input-group-append">
+        <select id="folder-select" class="custom-select" style="border:1px solid #6c757d;border-radius:0;">
+          <option value="" selected>Все папки</option>
+          <!-- Hier werden die Ordner dynamisch eingefügt -->
+        </select>
+      </div>
+
+      <!-- Vordefinierte Suchfilter -->
+      <div id="template-filter-buttons" class="input-group-append filter-buttons">
+        <button id="sort-published-templates" class="btn btn-outline-secondary hover-warning-bg" type="button">
+          В качестве рекламы в Интернете
+        </button>
+        <button id="sort-paused-templates" class="btn btn-outline-secondary hover-warning-bg" type="button">
+          Приостановлено как реклама
+        </button>
+        <button id="sort-non-published-templates" class="btn btn-outline-secondary hover-warning-bg" type="button">
+          Не как реклама в Интернете
+        </button>
+        <button id="template-reset-filter-button"
+          class="btn btn-outline-secondary hover-warning-bg full-rounded-right filter-reset" type="button">
+          Сброс
+        </button>
+      </div>
+
+    </div>
+    <span id="templateSearchResults" class="ml-1 h3 text-warning"></span>
+  </div>
+
+  <div id="templateTableToolbar" class="only-premium columns columns-right btn-group float-left">
+    <button id="publishTemplatesBulk" title="Рекламировать выбранные товары" class="btn btn-link" disabled>
+      <i class="bi bi-plus-lg" style="font-size:2em"></i>
+    </button>
+    <button id="templateBulkPublishLater" title="Запланировать выбранные элементы"
+      class="btn btn-link btn-xxl mr-2 ke-hidden" disabled>
+      <i class="bi bi-clock-history"></i>
+    </button>
+    <button id="templateAutoSchedule" title="Автоматически планировать выбранные элементы"
+      class="btn btn-link btn-xxl mr-2 ke-hide" disabled>
+      <i class="bi bi-calendar-range"></i>
+    </button>
+    <button id="templateBulkEdit" title="Изменить выбранные статьи" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-pencil-square"></i>
+    </button>
+    <button id="addTemplateFolder" title="Назначить выбранные элементы в папку" class="btn btn-link btn-xxl mr-2"
+      disabled>
+      <i class="bi bi-folder-plus"></i>
+    </button>
+    <button id="removeTemplateFolder" title="Удалить выбранные элементы из папки"
+      class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-folder-x"></i>
+    </button>
+    <button id="templateBulkDelete" title="Удалить выбранные элементы" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-trash2"></i>
+    </button>
+    <button id="templateClearSelection" title="Отменить выбор" class="btn btn-link btn-xxl mr-2" disabled>
+      <i class="bi bi-x-circle"></i>
+    </button>
+    <span id="template-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+  </div>
+  <table id="templateTable"></table>
+</div>
+
+<!-- Custom View -->
+<template id="cardViewTemplate">
+  <div class="p-2" style="%CARDWIDTH%">
+    <div class="card h-100 card-hover %CHECKEDCLASS%">
+      %ИЗОБРАЖЕНИЕ%
+      <div class="card-img-overlay d-flex align-items-start justify-content-between h-25">
+
+        <div class="%ISPREMIUM%">
+          <label>
+            <input data-index="%ROWID%" type="checkbox" class="customViewCheckboxTemplate" %CHECKED%>
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card-body pb-0" style="z-index:999">
+        <span class="card-price font-weight-bolder h2">%ЦЕНА%&nbsp;</span>
+        <h5 class="card-title mt-5">
+          %ЗАГОЛОВОК%
+        </h5>
+      </div>
+      <p class="card-created card-text px-3">Создано %CREATED%</p>
+
+      <div class="card-footer d-flex flex-column align-items-center">
+        %ПЛАТФОРМАБУТТОНС%
+        <div class="d-flex flex-row" role="group" aria-label="Действия">
+          <!-- Inserieren -->
+          <button data-template-id="%TEMPLATEID%" type="button" title="Рекламировать"
+            class="btn btn-link publishTemplateCardView %ISPREMIUM%">
+            <i class="bi bi-plus-lg text-secondary" style="font-size:2em"></i>
+          </button>
+          <!-- Später inserieren -->
+          <button data-template-id="%TEMPLATEID%" type="button" title="Реклама позже"
+            class="btn btn-link publishTemplateLaterCardView %ISCALENDAR%">
+            <i class="bi bi-clock-history text-secondary" style="font-size:1.5em"></i>
+          </button>
+          <!-- Schnellbearbeitung -->
+          <button data-template-id="%TEMPLATEID%" type="button" title="Быстрое редактирование"
+            class="btn btn-link editTemplateCardView">
+            <i class="bi bi-pencil-square text-secondary" style="font-size:1.5em"></i>
+          </button>
+          <!-- Bearbeiten -->
+          <button data-template-id="%TEMPLATEID%" title="Редактировать/рекламировать в объявлениях" type="button"
+            class="btn btn-link editTemplateEKCardView">
+            <i class="bi bi-box-arrow-up-right text-secondary" style="font-size:1.5em"></i>
+          </button>
+          <!-- Löschen -->
+          <button data-template-id="%TEMPLATEID%" title="Удалить" type="button"
+            class="btn btn-link deleteTemplateCardView">
+            <i class="bi bi-trash2 text-secondary hover-warning" style="font-size:1.5em"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,75 @@
+<div class="px-3 feature-show-calendar">
+  <div class="d-flex mx-5 mt-1 mb-2">
+    <div class="mr-auto">
+      <div class="only-premium alert alert-warning" role="alert">
+        ❗ Обратите внимание: Ваш компьютер & инструмент должен быть активен на момент показа запланированной рекламы!
+      </div>
+      <h2 class="text-white">
+        <span id="calendar-counter"></span>
+        <button id="reloadCalendar" class="btn btn-link p-0">
+          <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+        </button>
+      </h2>
+    </div>
+    <div>
+      <button id="create-planned-ad" class="btn btn-link text-secondary mt--3">
+        <i class="bi bi-plus-lg" style="font-size:3em;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- View Toggle -->
+  <div class="mx-5 mb-3">
+    <div class="btn-group" role="group" aria-label="Изменить вид">
+      <button type="button" class="btn btn-outline-warning active" id="calendarViewCalendar">
+        <i class="bi bi-calendar3"></i> Календарь
+      </button>
+      <button type="button" class="btn btn-outline-warning" id="calendarViewTable">
+        <i class="bi bi-table"></i> Таблица
+      </button>
+    </div>
+  </div>
+
+  <!-- Kalender-Ansicht -->
+  <div class="position-relative" id="calendarViewContainer">
+    <div id="time-delayed-ads-calendar"></div>
+  </div>
+
+  <!-- Tabellen-Ansicht -->
+  <div class="ke-hidden" id="scheduledAdsTableViewContainer">
+    <div id="scheduledAdsTableToolbar">
+      <button id="scheduledAdsBulkChangeTime" title="Изменить время для выбранных объявлений" class="btn btn-link btn-xxl mr-2" disabled>
+        <i class="bi bi-clock-history"></i>
+      </button>
+      <button id="scheduledAdsBulkDelete" title="Удалить выбранные объявления" class="btn btn-link btn-xxl mr-2" disabled>
+        <i class="bi bi-trash2"></i>
+      </button>
+      <span id="calendar-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+
+    <table id="scheduledAdsTable"></table>
+  </div>
+</div>
+
+<div class="thumbnail text-center feature-show-basic">
+  <img src="/images/dashboard/Vorschau_Geplante_Anzeigen.png" class="img-fluid img-transparency thumbnail"
+    alt="Responsive image" />
+  <div class="caption d-flex justify-content-center">
+    <div class="card bg-warning-gradient" style="width:550px">
+      <div class="card-body px-5 pt-5 pb-0">
+        <div class="h1 text-dark-blue font-weight-bold text-left">С сегодняшнего дня более эффективно.</div>
+        <ul class="pricing-content">
+          <li class="text-dark-blue">Индивидуальное автоматическое размещение рекламы</li>
+          <li class="text-dark-blue">Обзор календаря</li>
+          <li class="text-dark-blue">История со статусом прошлых запланированных объявлений</li>
+        </ul>
+
+      </div>
+      <div class="card-footer pt-0 px-5 text-right">
+        <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-kalender-banner-button" target="_blank"
+          class="btn btn-dark btn-lg mt-4">Сейчас
+          информировать</a>
+      </div>
+    </div>
+  </div>
+</div>

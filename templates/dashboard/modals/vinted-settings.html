@@ -1,0 +1,97 @@
+<style>
+#vintedSettingsModal .shipping-preview-button {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+}
+
+#vintedSettingsModal .shipping-preview-button:hover {
+    background-color: #e9ecef;
+    border-color: #ccc;
+}
+
+#vintedSettingsModal .shipping-preview-button .preview-icon {
+    color: #007bff;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+}
+
+#vintedSettingsModal .shipping-preview-button .preview-text {
+    flex: 1;
+    color: #495057;
+}
+
+#vintedSettingsModal .shipping-preview-button .preview-value {
+    font-weight: 600;
+    color: #1a2035;
+}
+
+#vintedSettingsModal .shipping-preview-button .preview-arrow {
+    color: #6c757d;
+    font-size: 1rem;
+}
+</style>
+
+<div class="modal fade" id="vintedSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="vintedSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Винтовые настройки</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveVintedSettingsModal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5>Переход в объявления</h5>
+                <ul class="list-group settings-container">
+                    <li class="list-group-item">
+                        <div class="form-group mb-0">
+                            <label for="vintedPriceType">Тип цены</label>
+                            <select id="vintedPriceType" class="form-control">
+                                <option value="FIXED">Фиксированная цена</option>
+                                <option value="NEGOTIABLE">ВБ (переговорная основа)</option>
+                                <option value="GIVE_AWAY">Отдать</option>
+                            </select>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="vintedShippingEnabled" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Установите параметры доставки для переводов Vinted</span>
+                        </div>
+                        <div class="form-group mt-2" id="vintedShippingOptionsContainer" style="display: none;">
+                            <button type="button" class="btn shipping-preview-button" id="vintedShippingPreviewButton">
+                                <i class="bi bi-cart3 preview-icon"></i>
+                                <div class="preview-text">
+                                    <div class="preview-label">Способы доставки</div>
+                                    <div class="preview-value" id="vintedShippingPreviewValue">Не исправлено</div>
+                                </div>
+                                <i class="bi bi-chevron-right preview-arrow"></i>
+                            </button>
+                            <small class="form-text text-muted mt-2">
+                                Винтовывается автоматически для всех &rarr; Объявления используются в трансляциях. Без выбора остается «Только самовывоз».
+                            </small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

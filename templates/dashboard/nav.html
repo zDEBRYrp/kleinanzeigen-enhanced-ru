@@ -1,0 +1,91 @@
+<!-- Navbar Header -->
+<nav class="navbar navbar-header navbar-expand-lg" data-background-color="dark">
+  <div class="container-fluid">
+    <ul class="navbar-nav topbar-nav mr-md-auto d-flex align-items-center ke-topnav-left">
+      <li id="ek-pro-badge" class="nav-item h4 mb-0 only-premium"></li>
+    </ul>
+    <ul class="navbar-nav topbar-nav ml-md-auto align-items-center ke-topnav-right">
+      <li class="nav-item">
+        <button id="create-new-ad-dashboard" class="special-ai-button" type="button"
+          title="Размещайте рекламу прямо в объявлениях с помощью AI">
+          <i class="bi bi-stars"></i> Реклама с помощью ИИ
+        </button>
+      </li>
+      <li class="nav-item" id="top-nav-clasify">
+        <a class="nav-link clasify-app-nav-link" href="https://zdebry.ru/app" target="_blank" rel="noopener noreferrer"
+          title="классифицировать приложение и захват инвентаря" aria-label="Открыть приложение clasify и провести инвентаризацию">
+          <i class="bi bi-phone"></i>
+          <span>Приложение</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" target="_blank" rel="noopener noreferrer" id="current-ebay-email" class="nav-link hover-warning">
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link hover-warning ke-nav-icon-button"
+          href="https://kleinanzeigen-enhanced.de/go/erweiterung-nav-anleitung" target="_blank" rel="noopener noreferrer"
+          title="Открыть инструкции" aria-label="Открыть инструкции">
+          <i class="bi bi-question-circle"></i>
+        </a>
+      </li>
+      <li class="nav-item">
+        <button id="openFeedbackModalNav" class="nav-link hover-warning ke-nav-icon-button" type="button"
+          title="Оставьте отзыв" aria-label="Оставьте отзыв">
+          <i class="bi bi-chat-heart"></i>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button id="mode-toggle-button" class="nav-link hover-warning ke-nav-icon-button" type="button"
+          title="Изменить отображение" aria-label="Переключить светлый/темный режим">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+      </li>
+      <!-- Nachrichten Button -->
+      <li class="nav-item dropdown hidden-caret only-premium d-none">
+        <a class="nav-link dropdown-toggle hover-warning ke-nav-icon-button" href="#" id="nav-messages" role="button"
+          data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Новости" aria-label="Новости">
+          <i class="bi bi-envelope-fill"></i>
+          <span id="message-unread-counter-badge" class="notification ke-hidden">0</span>
+        </a>
+      </li>
+      <!-- Benutzer Menü -->
+      <li class="nav-item dropdown hidden-caret d-none mr-0" id="user-nav">
+        <a class="nav-link dropdown-toggle hover-warning ke-nav-icon-button" data-toggle="dropdown" href="#" aria-expanded="false"
+          title="счет" aria-label="счет">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <div class="dropdown-item user-box">
+            <div class="avatar-lg"><img src="/images/Logo.svg" width="48" height="48" alt="image profile"
+                class="avatar-img rounded"></div>
+            <div class="u-text" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              <h4 class="ke-app-version text-warning"></h4>
+              <p id="ke-login-email" class="text-muted"></p>
+            </div>
+          </div>
+          <div class="mt-3"></div>
+          <span id="profile-button" class="dropdown-item">Профиль</span>
+          <a id="userarea" class="dropdown-item" href="https://kleinanzeigen-enhanced.de/nutzerwelt" target="_blank">Управление подпиской</a>
+          <div class="mt-3"></div>
+          <button id="logout-button" class="dropdown-item text-danger" type="button">
+            Выйти
+          </button>
+        </div>
+      </li>
+      <li class="nav-item d-none" id="login-nav">
+        <a class="nav-link hover-warning" href="#" role="button" data-toggle="modal" data-target="#loginModal">
+          Активировать лицензию
+        </a>
+      </li>
+      <li class="nav-item">
+        <a id="openGeneralSettingsModal" class="nav-link hover-warning ke-nav-icon-button" href="#" role="button" data-toggle="modal"
+          title="Настройки" aria-label="Настройки">
+          <i class="bi bi-gear-wide-connected"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<!-- End Navbar -->

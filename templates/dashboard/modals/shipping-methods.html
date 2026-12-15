@@ -1,0 +1,290 @@
+<style>
+/* Shipping Methods Modal Styles */
+#shippingMethodsModal .modal-header {
+    border-bottom: 1px solid #e9ecef;
+    padding: 1.5rem;
+}
+
+#shippingMethodsModal .modal-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #1a2035;
+}
+
+#shippingMethodsModal .close {
+    font-size: 1.5rem;
+    color: #6c757d;
+    opacity: 1;
+}
+
+#shippingMethodsModal .package-size-option {
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#shippingMethodsModal .package-size-option:hover {
+    background-color: #f8f9fa;
+}
+
+#shippingMethodsModal .package-size-option.selected {
+    border-color: #28a745;
+    background-color: #f0f9f4;
+}
+
+#shippingMethodsModal .package-size-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 1rem;
+    accent-color: #28a745;
+}
+
+#shippingMethodsModal .package-size-option .size-name {
+    font-weight: 600;
+    color: #1a2035;
+    margin-bottom: 0.25rem;
+}
+
+#shippingMethodsModal .package-size-option .size-examples {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+#shippingMethodsModal .other-options-header {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a2035;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+#shippingMethodsModal .individual-shipping-option {
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#shippingMethodsModal .individual-shipping-option:hover {
+    background-color: #f8f9fa;
+}
+
+#shippingMethodsModal .individual-shipping-option.selected {
+    border-color: #28a745;
+    background-color: #f0f9f4;
+}
+
+#shippingMethodsModal .individual-shipping-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 1rem;
+    accent-color: #28a745;
+}
+
+#shippingMethodsModal .shipping-cost-input {
+    margin-top: 1rem;
+    display: none;
+}
+
+#shippingMethodsModal .shipping-cost-input.show {
+    display: block;
+}
+
+#shippingMethodsModal .shipping-cost-input .input-group-text {
+    border-right: none;
+}
+
+/* Rundung kommt aus den Utility-Klassen am Element — eine eigene
+   border-radius-Regel hier würde am !important von .form-control scheitern */
+#shippingMethodsModal .shipping-cost-input input {
+    border-left: none;
+}
+
+#shippingMethodsModal .modal-footer {
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+}
+
+#shippingMethodsModal .btn-back {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    color: #6c757d;
+    padding: 0.5rem 2rem;
+    border-radius: 0.5rem;
+}
+
+#shippingMethodsModal .btn-back:hover {
+    background-color: #f8f9fa;
+}
+
+#shippingMethodsModal .btn-continue {
+    background-color: #28a745;
+    border: none;
+    color: #fff;
+    padding: 0.5rem 2rem;
+    border-radius: 0.5rem;
+}
+
+#shippingMethodsModal .btn-continue:hover {
+    background-color: #218838;
+}
+
+/* Provider Selection Step */
+#shippingMethodsModal .provider-option {
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+#shippingMethodsModal .provider-option:hover {
+    background-color: #f8f9fa;
+}
+
+#shippingMethodsModal .provider-option.selected {
+    border-color: #28a745;
+    background-color: #f0f9f4;
+}
+
+#shippingMethodsModal .provider-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 1rem;
+    accent-color: #28a745;
+}
+
+#shippingMethodsModal .provider-logo {
+    width: 50px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 1rem;
+}
+
+#shippingMethodsModal .provider-details {
+    flex: 1;
+}
+
+#shippingMethodsModal .provider-name {
+    font-weight: 600;
+    color: #1a2035;
+    display: flex;
+    align-items: baseline;
+}
+
+#shippingMethodsModal .provider-price {
+    color: #ffc107;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+#shippingMethodsModal .provider-info {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+</style>
+
+<div class="modal fade" id="shippingMethodsModal" tabindex="-1" role="dialog" aria-labelledby="shippingMethodsModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <!-- Step 1: Package Size Selection -->
+            <div id="shippingStep1" class="shipping-step">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="shippingMethodsModalLabel">Способы доставки</h5>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Package Size Options -->
+                    <div class="package-size-options">
+                        <label class="package-size-option d-flex align-items-start">
+                            <input type="radio" name="packageSize" value="SMALL">
+                            <div>
+                                <div class="size-name">Маленький</div>
+                                <div class="size-examples">например смартфон, футболка</div>
+                            </div>
+                        </label>
+                        
+                        <label class="package-size-option d-flex align-items-start">
+                            <input type="radio" name="packageSize" value="MEDIUM">
+                            <div>
+                                <div class="size-name">Средства</div>
+                                <div class="size-examples">например обувь, игровая консоль</div>
+                            </div>
+                        </label>
+                        
+                        <label class="package-size-option d-flex align-items-start">
+                            <input type="radio" name="packageSize" value="LARGE">
+                            <div>
+                                <div class="size-name">Большой</div>
+                                <div class="size-examples">например маленькая мебель</div>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <!-- Other Options -->
+                    <h6 class="other-options-header">Другие варианты</h6>
+
+                    <label class="individual-shipping-option d-flex align-items-start">
+                        <input type="checkbox" id="individualShippingCheckbox">
+                        <div class="flex-grow-1">
+                            <div class="size-name">Индивидуальная доставка</div>
+                            <div class="size-examples">Вы платите заранее и несете ответственность за страховку.</div>
+
+                            <div class="shipping-cost-input">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text full-rounded-left">€</span>
+                                    </div>
+                                    <input type="number" class="form-control not-rounded-left full-rounded-right"
+                                           id="individualShippingCost"
+                                           placeholder="Стоимость доставки (необязательно)" step="0.01" min="0" max="999.99">
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="individual-shipping-option d-flex align-items-start mt-2" id="pickupOnlyOption">
+                        <input type="checkbox" id="pickupOnlyCheckbox">
+                        <div class="flex-grow-1">
+                            <div class="size-name">Только коллекция</div>
+                            <div class="size-examples">Никакой доставки – покупатель забирает товар на месте.</div>
+                        </div>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-back" data-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-continue" id="continueToStep2">Далее</button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Provider Selection -->
+            <div id="shippingStep2" class="shipping-step" style="display: none;">
+                <div class="modal-header">
+                    <h5 class="modal-title">Выберите поставщика доставки</h5>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="providerOptionsContainer">
+                        <!-- Provider options will be dynamically inserted here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-back" id="backToStep1">Назад</button>
+                    <button type="button" class="btn btn-continue" id="saveShippingMethods">Готово</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

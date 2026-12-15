@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="de" style="zoom:0.9">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Kleinanzeigen-Enhanced Dashboard">
+  <meta name="author" content="Richard Kerber">
+
+  <title>Расширенная панель объявлений «Объявления»</title>
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="css/libs/bootstrap.css">
+  <!-- <link rel="stylesheet" href="css/libs/dragtable.css"> -->
+  <link rel="stylesheet" href="css/libs/bootstrap-table.min.css">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="css/libs/free-v4-font-face.min.css">
+  <link rel="stylesheet" href="css/libs/free-v4-shims.min.css">
+
+  <link rel="stylesheet" href="css/libs/bootstrap-icons.min.css">
+
+  <!-- Table Extensions -->
+  <link rel="stylesheet" href="css/libs/bootstrap-table-sticky-header.min.css">
+
+  <link rel="stylesheet" href="css/atlantis.css">
+
+  <link rel="stylesheet" href="css/notification.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/edit-ad-form.css">
+  <!-- Full Calendar -->
+  <link rel="stylesheet" href="css/libs/full-calendar.css">
+  <link rel="stylesheet" href="css/libs/full-calendar-custom.css">
+  <!-- Image Container -->
+  <link rel="stylesheet" href="css/libs/image-container.min.css">
+  <!-- Bootstrap Select -->
+  <link rel="stylesheet" href="css/libs/bootstrap-select.min.css">
+  <!-- Image Upload -->
+  <link rel="stylesheet" href="css/libs/custom-image-preview.css">
+
+  <link rel="stylesheet" href="css/libs/tagsinput.css">
+</head>
+
+<body data-background-color="dark">
+  <div id="loadingDashboard">
+    <div id="loadingDashboard-inner">
+      <img id="loading-logo" src="/images/kleinanzeigen-enhanced_logo_RGB (dark bg).png" width="600" height="auto"
+        style="display: block; margin: 0 auto;" alt="Kleinanzeigen-Enhanced Logo" />
+      <div id="loadingDashboard-status" class="ke-hide" role="status" aria-live="polite">
+        <div class="loading-progress">
+          <div id="loadingProgressBar" class="loading-progress-bar"></div>
+        </div>
+        <p id="loadingStatusText" class="loading-status-text">Расширенные объявления начинаются...</p>
+        <div id="loadingStatusSlowHint" class="loading-status-hint ke-hide">
+          <p>Соединение занимает больше времени, чем обычно.</p>
+          <button type="button" id="loadingReloadBtn" class="btn btn-sm btn-outline-light">Перезагрузить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="body-wrapper" class="wrapper ke-hide">
+    <div class="main-header">
+      <!-- Logo Header -->
+      <div class="logo-header" data-background-color="dark">
+        <a href="https://kleinanzeigen-enhanced.de/" target="_blank" class="logo">
+          <img id="header-logo" src="/images/Logo-Dark.png" width="40" height="auto" alt="navbar brand" class="navbar-brand" />
+        </a>
+        <!-- <span class="logo-header-text">Kleinanzeigen-Enhanced</span> -->
+        <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
+          data-target="collapse" aria-expanded="false" aria-label="Переключить навигацию">
+          <span class="navbar-toggler-icon">
+
+          </span>
+        </button>
+        <button class="topbar-toggler more">
+
+        </button>
+        <!-- Sidebar toggle temporarily disabled
+        <div class="nav-toggle">
+          <button id="toggle-sidebar-btn" class="btn btn-toggle toggle-sidebar">
+
+          </button>
+        </div>
+        -->
+      </div>
+      <!-- End Logo Header -->
+      <div id="nav"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar sidebar-style-2" data-background-color="dark">
+      <div class="sidebar-wrapper scrollbar scrollbar-inner">
+        <div class="sidebar-content">
+          <ul id="sidebar" class="nav nav-primary pt-2"></ul>
+        </div>
+      </div>
+    </div>
+    <!-- End Sidebar -->
+
+    <div class="main-panel">
+      <div class="tab-content" id="v-pills-tabContent">
+        <!-- Home -->
+        <div class="tab-pane fade" id="home" role="tabpanel" aria-labelledby="v-pills-home-tab"></div>
+        <!-- Anzeigen -->
+        <div class="tab-pane fade pt-4" id="anzeigen" role="tabpanel" aria-labelledby="v-pills-ads-tab"></div>
+        <!-- Inventar -->
+        <div class="tab-pane fade pt-4" id="inventar" role="tabpanel" aria-labelledby="v-pills-templates-tab"></div>
+        <!-- Kalender -->
+        <div class="tab-pane fade pt-4" id="kalender" role="tabpanel" aria-labelledby="v-pills-calendar-tab"></div>
+        <!-- Nachrichten -->
+        <div class="tab-pane fade" id="nachrichten" role="tabpanel" aria-labelledby="v-pills-messages-tab"></div>
+        <!-- Signaturen -->
+        <div class="tab-pane fade pt-4" id="signaturen" role="tabpanel" aria-labelledby="v-pills-signatures-tab"></div>
+        <!-- Merkliste -->
+        <div class="tab-pane fade pt-4" id="merkliste" role="tabpanel" aria-labelledby="v-pills-bookmarks-tab"></div>
+        <!-- Suchaufträge -->
+        <div class="tab-pane fade pt-4" id="suchauftraege" role="tabpanel" aria-labelledby="v-pills-saved-searches-tab">
+        </div>
+        <!-- Integrationen (Verbindungen) -->
+        <div class="tab-pane fade pt-4" id="integrationen" role="tabpanel">
+        </div>
+        <!-- Shopify -->
+        <div class="tab-pane fade pt-4" id="shopify" role="tabpanel">
+        </div>
+        <!-- WooCommerce -->
+        <div class="tab-pane fade pt-4" id="woocommerce" role="tabpanel">
+        </div>
+        <!-- Shopware -->
+        <div class="tab-pane fade pt-4" id="shopware" role="tabpanel">
+        </div>
+        <!-- eBay Ads -->
+        <div class="tab-pane fade pt-4" id="ebay-ads" role="tabpanel">
+        </div>
+        <!-- Vinted Ads -->
+        <div class="tab-pane fade pt-4" id="vinted-ads" role="tabpanel">
+        </div>
+        <!-- Willhaben Ads -->
+        <div class="tab-pane fade pt-4" id="willhaben-ads" role="tabpanel">
+        </div>
+        <!-- Import -->
+        <div class="tab-pane fade pt-4" id="import" role="tabpanel"></div>
+        <!-- Feed-Import -->
+        <div class="tab-pane fade pt-4" id="feed-import" role="tabpanel"></div>
+        <!-- Einstellungen -->
+        <div class="tab-pane fade pt-4" id="einstellungen" role="tabpanel" aria-labelledby="v-pills-settings-tab"></div>
+        <!-- Beispiele -->
+        <div class="tab-pane fade pt-4" id="beispiele" role="tabpanel" aria-labelledby="v-pills-examples-tab"></div>
+        <!-- Support & FAQ -->
+        <div class="tab-pane fade pt-4" id="support" role="tabpanel" aria-labelledby="v-pills-support-tab"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libs -->
+  <script src="js/libs/jquery.js"></script>
+  <script src="js/libs/jquery-ui.js"></script>
+  <script src="js/libs/popper.js"></script>
+  <script src="js/libs/lodash.js"></script>
+  <script src="js/libs/bootstrap.js"></script>
+  <script src="js/libs/notification.js"></script>
+  <!-- Table -->
+  <script src="js/libs/table/extension/jquery-table-export.js"></script>
+
+  <script src="js/libs/table/bootstrap-table.js"></script>
+  <script src="js/libs/table/bootstrap-table-de.js"></script>
+
+  <!-- Table Extensions -->
+  <script src="js/libs/table/extension/bootstrap-table-sticky-header.js"></script>
+  <script src="js/libs/table/extension/bootstrap-table-export.js"></script>
+  <script src="js/libs/table/extension/bootstrap-table-cookie.js"></script>
+  <script src="js/libs/table/extension/bootstrap-table-custom-view.js"></script>
+  <script src="js/libs/table/extension/bootstrap-table-toolbar.js"></script>
+
+  <script src="js/libs/moment.js"></script>
+  <!-- Chart -->
+  <script src="js/libs/chart.js"></script>
+  <script src="js/libs/chart.de.js"></script>
+
+  <!-- Emojis -->
+  <script src="js/libs/emoji-picker.min.js"></script>
+
+  <!-- Notify -->
+  <script src="js/libs/bootstrap-notify.min.js"></script>
+  <!-- <script src="js/libs/atlantis.js"></script> -->
+  <script src="js/libs/circles.min.js"></script>
+
+  <!-- Font Awesome -->
+  <script src="js/libs/font-awesome.js"></script>
+
+  <!-- Linkify -->
+  <script src="js/libs/linkify.js"></script>
+  <script src="js/libs/linkify-string.min.js"></script>
+  <script src="js/libs/linkify-jquery.js"></script>
+
+  <!-- JS PDF -->
+  <script src="js/libs/jspdf.min.js"></script>
+  <script src="js/libs/html2pdf.js"></script>
+
+  <!-- File & ZIP -->
+  <script src="js/libs/streamsaver.js"></script>
+  <script src="js/libs/jszip.js"></script>
+  <script src="js/libs/jszip.min.js"></script>
+
+  <!-- Full Calendar -->
+  <script src="js/libs/calendar/full-calendar.js"></script>
+  <script src="js/libs/calendar/full-calendar-de.js"></script>
+
+  <!-- CSV Parser -->
+  <script src="js/libs/papaparse.min.js"></script>
+
+  <!-- XML Parser -->
+  <script src="js/libs/xml-parser.js"></script>
+
+  <!-- Tagsinput -->
+  <script src="js/libs/tagsinput.js"></script>
+
+  <!-- Image Container -->
+  <script src="js/libs/image-container.min.js"></script>
+
+  <!-- Platform Integration -->
+  <script src="js/components/vinted-transfer-handler.js"></script>
+  <script src="js/components/platform-registry.js"></script>
+  <script src="js/components/platform-publish-manager.js"></script>
+  <script src="js/dashboard/components/platform-status.js"></script>
+  <script src="js/dashboard/components/product-platform-status.js"></script>
+
+  <!-- eBay API -->
+  <script src="js/libs/ebay-api.js"></script>
+  <script src="js/components/ebay-api-helper.js"></script>
+  <script src="js/components/ebay-api-handler.js"></script>
+
+  <!-- Platform Helper -->
+  <script src="js/components/ai-transfer-counter.js"></script>
+  <script src="js/components/quota-counter.js"></script>
+  <script src="js/components/ai-platform-helper.js"></script>
+
+  <!-- Shopify API -->
+  <script src="js/components/shopify-connection.js"></script>
+
+  <!-- Image Upload -->
+  <script src="js/libs/Sortable.min.js"></script>
+  <script src="js/libs/custom-image-preview.js"></script>
+
+  <!-- Excel -->
+  <script src="js/libs/xlsx.full.min.js"></script>
+
+  <!-- Bootstrap Select -->
+  <script src="js/libs/bootstrap-select.min.js"></script>
+
+  <!-- Components -->
+  <script src="js/components/globals.js"></script>
+  <script src="js/components/config.js"></script>
+  <script src="js/components/helper.js"></script>
+  <script src="js/components/website-access.js"></script>
+  <script src="js/dashboard/components/dashboard_helper.js"></script>
+  <script src="js/dashboard/components/ai-quota-hint.js"></script>
+
+  <script src="js/libs/localforage.min.js"></script>
+  <script src="js/components/forage.js"></script>
+  <script src="js/components/storage.js"></script>
+
+  <!-- Clasify Auth -->
+  <script src="js/components/clasify-auth.js"></script>
+  <script src="js/components/clasify-sync.js"></script>
+  <script src="js/components/clasify-migration.js"></script>
+
+  <!-- Analytics -->
+  <script src="js/components/analytics.js"></script>
+
+  <!-- OneDrive -->
+  <script src="js/libs/msal-browser.min.js"></script>
+  <script src="js/dashboard/components/onedrive.js"></script>
+  <script src="js/dashboard/components/onedrive_methods.js"></script>
+  <!-- Google -->
+  <script src="js/dashboard/components/google_methods.js"></script>
+
+  <script src="js/dashboard/components/alert.js"></script>
+  <script src="js/dashboard/components/conversation.js"></script>
+  <script src="js/components/alarm.js"></script>
+  <!-- <script src="js/components/authentication.js"></script> -->
+  <script src="js/components/user_statistics.js"></script>
+  <script src="js/components/ad-slots.js"></script>
+  <script src="js/components/category-constants.js"></script>
+  <script src="js/components/feed-import-config.js"></script>
+  <script src="js/components/cloud.js"></script>
+  <!-- <script src="js/components/modal.js"></script> -->
+
+  <script src="js/components/ka-transaction-fields.js"></script>
+  <script src="js/components/ka-phone-field.js"></script>
+  <script src="js/components/ad.js"></script>
+  <script src="js/components/scheduled_ad.js"></script>
+  <script src="js/components/template.js"></script>
+  <script src="js/components/shop-template-helper.js"></script>
+  <script src="js/components/shop-bulk-transfer-helper.js"></script>
+  <script src="js/components/marketplace-transfer-helper.js"></script>
+  <script src="js/components/signature.js"></script>
+  <script src="js/components/user.js"></script>
+  <script src="js/components/price_tracking.js"></script>
+  <script src="js/components/emoji.js"></script>
+
+  <!-- Log -->
+  <script src="js/components/log.js"></script>
+
+  <!-- Kleinanzeigen API -->
+  <script src="js/dashboard/components/mobile-api.js"></script>
+
+  <!-- Identity Permission -->
+  <script src="js/dashboard/components/identity-permission.js"></script>
+
+  <!-- Offscreen Permission -->
+  <script src="js/dashboard/components/offscreen-permission.js"></script>
+
+  <!-- Import / Export -->
+  <!-- <script src="js/components/import-export.js"></script> -->
+
+  <!-- Create with AI -->
+  <script src="js/dashboard/components/shipping-methods-modal.js"></script>
+  <script src="js/dashboard/components/shipping-options-picker.js"></script>
+  <script src="js/dashboard/components/create-ad-with-ai.js"></script>
+  <script src="js/dashboard/components/feedback-modal.js"></script>
+
+  <!-- Shopify and WooCommerce Section -->
+  <script src="js/dashboard/integrations/woocommerce-integration.js"></script>
+  <script src="js/dashboard/integrations/shopify-integration.js"></script>
+  <script src="js/dashboard/integrations/shopware-integration.js"></script>
+  <script src="js/dashboard/woocommerce-products-section.js"></script>
+  <script src="js/dashboard/shopify-products-section.js"></script>
+  <script src="js/dashboard/shopware-products-section.js"></script>
+
+  <!-- Aufbau Dashboard -->
+  <!-- Dashboard Components -->
+  <script src="js/dashboard/components/browser_notification.js"></script>
+  <script src="js/dashboard/components/progress.js"></script>
+  <!-- <script src="js/dashboard/components/inline-progress.js"></script> -->
+  <script src="js/dashboard/components/backup.js"></script>
+  <script src="js/dashboard/components/message_notes.js"></script>
+  <script src="js/dashboard/components/message-meta.js"></script>
+  <script src="js/dashboard/components/message-folder-manager.js"></script>
+  <script src="js/dashboard/components/confirm.js"></script>
+  <script src="js/dashboard/components/authentication.js"></script>
+  <!-- <script src="js/dashboard/components/autoresponder.js"></script> -->
+  <script src="js/dashboard/components/zip_selector.js"></script>
+  <!-- Fraud Checker -->
+  <script src="js/dashboard/components/fraud_analyzer.js"></script>
+  <!-- AI Bulk Edit -->
+  <script src="js/dashboard/components/ai_bulk_edit.js"></script>
+
+  <!-- Module?! -->
+  <script src="js/dashboard/components/table-selection-counter.js"></script>
+  <script src="js/dashboard/components/TableManagementSection.js"></script>
+  <script src="js/dashboard/components/template-folder-manager.js"></script>
+  <script src="js/dashboard/components/ad-copy-delete.js"></script>
+  <script src="js/dashboard/components/pdf-manager.js"></script>
+  <script src="js/dashboard/components/edit-ad-form-builder.js"></script>
+  <script src="js/dashboard/components/edit-ad-controller.js"></script>
+  <script src="js/dashboard/components/dashboard-platform-actions.js"></script>
+  <script src="js/dashboard/components/dashboard-bulk-edit-helpers.js"></script>
+  <script src="js/dashboard/components/dashboard-signature-dropdown.js"></script>
+  <script src="js/dashboard/components/ad-table-data.js"></script>
+  <script src="js/dashboard/components/ad-table-config.js"></script>
+  <script src="js/dashboard/components/ad-lifecycle-controller.js"></script>
+  <script src="js/dashboard/components/ad-bulk-edit-transaction-fields.js"></script>
+  <script src="js/dashboard/components/profile-transaction-field-defaults.js"></script>
+  <script src="js/dashboard/components/ad-bulk-edit-controller.js"></script>
+  <script src="js/dashboard/components/ad-template-transfer-controller.js"></script>
+  <script src="js/dashboard/components/ad-image-restore-shop-source.js"></script>
+  <script src="js/dashboard/components/ad-image-restore-dialog.js"></script>
+  <script src="js/dashboard/components/ad-image-restore-controller.js"></script>
+  <script src="js/dashboard/components/ad-edit-modal-controller.js"></script>
+  <script src="js/dashboard/components/ad-reporting-controller.js"></script>
+  <script src="js/dashboard/components/ad-events-controller.js"></script>
+  <script src="js/dashboard/components/template-folder-controller.js"></script>
+  <script src="js/dashboard/components/template-table-data.js"></script>
+  <script src="js/dashboard/components/template-table-config.js"></script>
+  <script src="js/dashboard/components/template-publish-controller.js"></script>
+  <script src="js/dashboard/components/template-edit-modal-controller.js"></script>
+  <script src="js/dashboard/components/template-schedule-controller.js"></script>
+  <script src="js/dashboard/components/template-bulk-edit-controller.js"></script>
+  <script src="js/dashboard/components/template-cloud-controller.js"></script>
+  <script src="js/dashboard/components/template-events-controller.js"></script>
+
+  <!-- Sections -->
+  <script src="js/dashboard/home_section.js"></script>
+  <script src="js/dashboard/message_section.js"></script>
+  <script src="js/dashboard/ad_section.js"></script>
+  <script src="js/dashboard/template_section.js"></script>
+  <script src="js/dashboard/calendar_section.js"></script>
+  <script src="js/dashboard/ebay-ads_section.js"></script>
+  <script src="js/dashboard/vinted-ads_section.js"></script>
+  <script src="js/dashboard/willhaben-ads_section.js"></script>
+  <script src="js/dashboard/signature_section.js"></script>
+  <script src="js/dashboard/bookmark_section.js"></script>
+  <script src="js/dashboard/saved-searches_section.js"></script>
+  <script src="js/dashboard/import_section.js"></script>
+  <script src="js/dashboard/components/import-assistant-parsers.js"></script>
+  <script src="js/background/feed-sync-engine.js"></script>
+  <script src="js/dashboard/components/feed-import-transfer-controller.js"></script>
+  <script src="js/dashboard/components/feed-import-full-sync-controller.js"></script>
+  <script src="js/dashboard/components/feed-import-indexing-controller.js"></script>
+  <script src="js/dashboard/feed-import_section.js"></script>
+  <script src="js/dashboard/integrations_section.js"></script>
+  <!-- <script src="js/dashboard/settings_section.js"></script> -->
+  <script src="js/dashboard/examples_section.js"></script>
+  <script src="js/dashboard/support_section.js"></script>
+
+  <!-- Init Tooltip -->
+  <script src="js/dashboard/components/tooltip.js"></script>
+
+  <!-- Changelog Viewer -->
+  <script src="js/dashboard/components/changelog-viewer.js"></script>
+
+  <!-- Hinweis для frisch angelegte Kleinanzeigen-Konten (Ticket 3024) -->
+  <script src="js/components/new-account-guard.js"></script>
+  <script src="js/dashboard/components/new-account-warning.js"></script>
+
+  <!-- Onboarding -->
+  <script src="js/dashboard/components/onboarding.js"></script>
+
+  <!-- Clasify Migration Wizard -->
+  <script src="js/dashboard/clasify-migration-wizard.js"></script>
+
+  <!-- TypeForm -->
+  <script src="js/libs/typeform.js"></script>
+
+  <!-- Ladebildschirm -->
+  <script src="js/dashboard/components/loading-screen.js"></script>
+
+  <!-- The Dashboard -->
+  <script src="js/dashboard/dashboard.js"></script>
+  <script src="js/field-translate.js"></script>
+  <script src="js/dashboard/v6-handover-banner.js"></script>
+</body>
+
+</html>

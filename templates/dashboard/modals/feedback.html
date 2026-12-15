@@ -1,0 +1,55 @@
+<div class="modal fade" id="feedbackModal" tabindex="-1" role="dialog" aria-labelledby="feedbackModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header align-items-start">
+        <div>
+          <h3 class="modal-title mb-1" id="feedbackModalLabel">
+            <i class="bi bi-chat-heart mr-2 text-warning"></i>
+            Отправить отзыв
+          </h3>
+          <p class="mb-0 text-muted small">
+            Поделитесь своими идеями, запросами или отчетами об ошибках напрямую с нами — мы свяжемся с вами, как только у нас возникнут вопросы.
+          </p>
+        </div>
+        <button type="button" class="btn btn-link text-muted p-0 ml-3" data-dismiss="modal" aria-label="Закрывать">
+          <i class="bi bi-x-lg" style="font-size: 1.4em;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="feedbackAlert" class="alert d-none mt-3" role="alert"></div>
+
+        <form id="feedbackForm" class="mt-3">
+          <div class="form-group">
+            <label for="feedbackMessage">Ваш отзыв</label>
+            <textarea id="feedbackMessage" class="form-control" rows="6" minlength="10"
+              placeholder="Опишите здесь свой отзыв, запрос на добавление функции или обнаруженную вами ошибку..."
+              required></textarea>
+            <small class="form-text text-muted" id="feedbackMessageHint"
+              data-default-text="Bitte beschreibe dein Feedback mit mindestens 10 Zeichen.">Пожалуйста, опишите свой
+              Отзыв длиной не менее 10 символов.</small>
+          </div>
+          <div class="form-group form-check mt-4 ml-4">
+            <input type="checkbox" class="form-check-input" id="feedbackIncludeDiagnostics">
+            <label class="form-check-label" for="feedbackIncludeDiagnostics">Отправить диагностический отчет</label>
+          </div>
+          <div class="form-group" id="feedbackContactEmailWrapper">
+            <label for="feedbackContactEmail">Электронная почта для вопросов</label>
+            <input type="email" class="form-control" id="feedbackContactEmail" autocomplete="email" required
+              placeholder="например Б. my@email.de">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <div>
+          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Закрыть</button>
+          <button type="button" id="feedbackSubmitBtn" class="btn btn-warning">
+            <span class="spinner-border spinner-border-sm d-none" id="feedbackSubmitSpinner" role="status"
+              aria-hidden="true"></span>
+            Отправить отзыв
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

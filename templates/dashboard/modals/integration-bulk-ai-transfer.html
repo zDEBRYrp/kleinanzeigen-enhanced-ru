@@ -1,0 +1,60 @@
+<!-- templates/dashboard/modals/integration-bulk-ai-transfer.html -->
+<!-- Bulk AI Transfer Progress Modal -->
+<div class="modal fade" id="bulkAITransferProgressModal" tabindex="-1" role="dialog"
+    aria-labelledby="bulkAITransferProgressModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h3 class="modal-title" id="bulkAITransferProgressModalLabel">Массовая подача объявлений</h3>
+                <button type="button" class="btn btn-link p-0 ml-2" id="cancelBulkAITransferButton" aria-label="Отмена"
+                    title="Отмена" style="display: none;">
+                    <i class="bi bi-x-lg text-white" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Preview Section — visible before sync starts -->
+                <div id="bulkAITransferPreview" class="mt-3" style="display: none;">
+                    <p class="text-muted small mb-2" id="bulkAITransferPreviewSubline"></p>
+                    <table class="mb-3" id="bulkAITransferPreviewTable"><tbody></tbody></table>
+                    <div id="bulkAITransferPreviewNotes"></div>
+                </div>
+
+                <!-- Progress Bar — visible during sync -->
+                <div class="mb-3 mt-5" id="bulkAITransferProgressBarContainer" style="display: none;">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="font-weight-bold">Прогресс</span>
+                        <span id="bulkAITransferProgressCount">0/0</span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div id="bulkAITransferProgressBar"
+                            class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"
+                            style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <!-- Products Table — visible during/after sync -->
+                <div class="table-responsive mt-3" id="bulkAITransferTableContainer" style="max-height: 400px; overflow-y: auto; display: none;">
+                    <table class="table table-sm table-hover" id="bulkAITransferStatusTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%">продукт</th>
+                                <th style="width: 12%">статус</th>
+                                <th style="width: 33%">информация</th>
+                                <th style="width: 25%">действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Wird dynamisch gefüllt -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal"
+                    id="closeBulkAITransferModalBtn">Отмена</button>
+                <button type="button" class="btn btn-success" id="startBulkAITransferBtn" style="display: none;">Начать синхронизацию</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="modal fade" id="adImageRestoreModal" tabindex="-1" role="dialog"
+    aria-labelledby="adImageRestoreModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adImageRestoreModalLabel">Восстановить недостающие изображения</h5>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg text-secondary ke-modal-close-icon"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="adImageRestoreIntro" class="mb-1"></p>
+                <p class="small text-secondary">Если в объявлении отсутствует хотя бы одно изображение, все его изображения будут отсутствовать.
+                    сброс. Дисплей, время выполнения и сообщения остаются прежними.</p>
+
+                <h6 class="mt-3 mb-2">Источник изображения</h6>
+                <div class="ke-image-restore-option">
+                    <label class="switch">
+                        <input id="adImageRestoreSourceShop" type="checkbox" class="success" />
+                        <span class="slider round"></span>
+                    </label>
+                    <div class="ke-image-restore-option-text">
+                        <span>Товар из связанного магазина</span>
+                        <small id="adImageRestoreShopInfo" class="text-secondary"></small>
+                    </div>
+                </div>
+                <div class="ke-image-restore-option">
+                    <label class="switch">
+                        <input id="adImageRestoreSourceInventory" type="checkbox" class="success" />
+                        <span class="slider round"></span>
+                    </label>
+                    <div class="ke-image-restore-option-text">
+                        <span>Предметы в инвентаре</span>
+                        <small id="adImageRestoreInventoryInfo" class="text-secondary"></small>
+                    </div>
+                </div>
+                <p class="small text-secondary mb-0">Если выбраны оба, приоритет имеет товар из магазина. Инвентарь
+                    применяется, если ни один продукт не связан.</p>
+
+                <h6 class="mt-3 mb-2">Область применения</h6>
+                <div class="ke-image-restore-option">
+                    <label class="switch">
+                        <input id="adImageRestoreCompareCount" type="checkbox" class="success" />
+                        <span class="slider round"></span>
+                    </label>
+                    <div class="ke-image-restore-option-text">
+                        <span>Также сравните количество изображений</span>
+                        <small class="text-secondary">Также сбрасывает объявления, у которых меньше изображений, чем у них.
+                            Источник – даже если его нет.</small>
+                    </div>
+                </div>
+
+                <p id="adImageRestoreWarning" class="small text-warning mt-3 mb-0" hidden></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+                <button type="button" id="adImageRestoreStart" class="btn btn-success">Проверить и восстановить</button>
+            </div>
+        </div>
+    </div>
+</div>

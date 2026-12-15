@@ -1,0 +1,323 @@
+{
+  "action": {
+    "default_icon": "/images/Logo128.png",
+    "default_title": "Kleinanzeigen-Enhanced"
+  },
+  "author": "Kleinanzeigen-Enhanced",
+  "background": {
+    "service_worker": "background-worker.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "js/sites/shipping-flag-injector.js"
+      ],
+      "matches": [
+        "*://*.kleinanzeigen.de/p-anzeige-aufgeben-schritt2.html*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "css": [
+        "css/notification.css",
+        "css/libs/datatable.min.css",
+        "css/libs/sweetalert2.min.css",
+        "css/style.css"
+      ],
+      "js": [
+        "js/components/globals.js",
+        "js/libs/jquery.js",
+        "js/libs/moment.js",
+        "js/libs/notification.js",
+        "js/libs/papaparse.min.js",
+        "js/libs/sweetalert2.min.js",
+        "js/libs/datatable.de.js",
+        "js/libs/datatable.min.js",
+        "js/components/lazy-libs.js",
+        "js/components/storage.js",
+        "js/components/quota-counter.js",
+        "js/components/helper.js",
+        "js/libs/linkify.js",
+        "js/libs/linkify-jquery.js",
+        "js/components/vinted-transfer-handler.js",
+        "js/components/platform-registry.js",
+        "js/components/platform-publish-manager.js",
+        "js/components/config.js",
+        "js/components/globals.js",
+        "js/components/alert.js",
+        "js/components/alarm.js",
+        "js/components/emoji.js",
+        "js/components/signature.js",
+        "js/components/modal.js",
+        "js/components/analytics.js",
+        "js/components/ka-transaction-fields.js",
+        "js/components/ka-phone-field.js",
+        "js/components/template.js",
+        "js/components/bookmark.js",
+        "js/components/user.js",
+        "js/components/ad.js",
+        "js/components/inventory-picker.js",
+        "js/components/site-panel.js",
+        "js/components/new-account-guard.js",
+        "js/components/settings-panel.js",
+        "js/components/listinfos.js",
+        "js/components/ad_note.js",
+        "js/components/price_tracking.js",
+        "js/components/user_statistics.js",
+        "js/components/pdf-export.js",
+        "js/components/outage-platforms.js",
+        "js/libs/kleinanzeigen-stoerungen-api.js",
+        "js/components/error-detector.js",
+        "js/sites/messages.js",
+        "js/sites/my-ads.js",
+        "js/sites/single-ad.js",
+        "js/sites/watchlist.js",
+        "js/sites/create-new-ad.js",
+        "js/sites/my-savedsearches.js",
+        "js/sites/store-front.js",
+        "js/app.js"
+      ],
+      "matches": [
+        "*://*.kleinanzeigen.de/*"
+      ]
+    },
+    {
+      "js": [
+        "js/components/lazy-libs.js",
+        "js/install-inventory.js"
+      ],
+      "matches": [
+        "*://*.kleinanzeigen-enhanced.de/installation-erweiterung*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "js": [
+        "js/libs/jquery.js",
+        "js/components/storage.js",
+        "js/facebook/toast.js",
+        "js/facebook/modal.js",
+        "js/facebook/create-item.js",
+        "js/facebook/facebook.js"
+      ],
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "js": [
+        "js/libs/jquery.js",
+        "js/components/storage.js",
+        "js/shpock/shpock.js"
+      ],
+      "matches": [
+        "*://*.shpock.com/de-de/sell*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "js/libs/jquery.js",
+        "js/components/storage.js",
+        "js/marktde/markt.js"
+      ],
+      "matches": [
+        "*://*.markt.de/benutzer/inserieren.htm*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "js": [
+        "js/libs/jquery.js",
+        "js/components/storage.js",
+        "js/quoka/quoka.js"
+      ],
+      "matches": [
+        "*://*.quoka.de/inserieren*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "css": [
+        "css/libs/sweetalert2.min.css",
+        "css/vinted-dashboard.css",
+        "css/vinted-messages.css",
+        "css/vinted-table.css",
+        "css/vinted.css"
+      ],
+      "exclude_matches": [
+        "*://*.vinted.de/api/*",
+        "*://*.vinted.de/session-refresh*"
+      ],
+      "js": [
+        "js/libs/jquery.js",
+        "js/libs/sweetalert2.min.js",
+        "js/components/storage.js",
+        "js/components/helper.js",
+        "js/vinted/core/vinted-analytics.js",
+        "js/vinted/core/vinted-icon-library.js",
+        "js/vinted/core/vinted-auth-middleware.js",
+        "js/vinted/core/vinted-helper.js",
+        "js/vinted/core/vinted-template-manager.js",
+        "js/vinted/core/vinted-modal-base.js",
+        "js/vinted/core/vinted-table.js",
+        "js/vinted/core/vinted-draft-manager.js",
+        "js/vinted/core/vinted-photo-upload-manager.js",
+        "js/vinted/components/vinted-publisher.js",
+        "js/vinted/components/vinted-menu-button.js",
+        "js/vinted/components/vinted-messages-api.js",
+        "js/vinted/components/vinted-messages-ui-utils.js",
+        "js/vinted/components/vinted-messages-cache.js",
+        "js/vinted/components/vinted-link-manager.js",
+        "js/vinted/dashboard/dashboard-overview.js",
+        "js/vinted/dashboard/dashboard-messages.js",
+        "js/vinted/dashboard/dashboard-templates.js",
+        "js/vinted/dashboard/dashboard-ads.js",
+        "js/vinted/dashboard/dashboard-settings.js",
+        "js/vinted/dashboard/vinted-dashboard.js",
+        "js/vinted/vinted.js",
+        "js/components/analytics.js",
+        "js/components/outage-platforms.js",
+        "js/libs/kleinanzeigen-stoerungen-api.js",
+        "js/components/error-detector.js"
+      ],
+      "matches": [
+        "*://*.vinted.de/*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "css": [
+        "css/willhaben.css"
+      ],
+      "js": [
+        "js/libs/jquery.js",
+        "js/components/storage.js",
+        "js/willhaben/willhaben-draft-api.js",
+        "js/willhaben/willhaben.js"
+      ],
+      "matches": [
+        "*://*.willhaben.at/iad/anzeigenaufgabe/marktplatz*",
+        "*://*.marktplatz.willhaben.at/anzeigenaufgabe*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "js": [
+        "js/willhaben/myads-reader.js"
+      ],
+      "matches": [
+        "*://*.willhaben.at/iad/myprofile/myadverts*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "js/libs/jquery.js",
+        "js/components/storage.js",
+        "js/flinkanzeigen/flinkanzeigen.js"
+      ],
+      "matches": [
+        "*://*.flinkanzeigen.de/*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "js": [
+        "js/components/storage.js",
+        "js/sites/shopify-auth-complete.js"
+      ],
+      "matches": [
+        "https://shopify.kleinanzeigen-enhanced.de/auth/callback*"
+      ]
+    },
+    {
+      "js": [
+        "js/components/storage.js",
+        "js/sites/ebay-auth-complete.js"
+      ],
+      "matches": [
+        "https://ebay.kleinanzeigen-enhanced.de/auth/complete*"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "description": "Сохранение объявлений, создание объявлений с ИИ, массовое редактирование, публикация на других платформах, мастер импорта и автоответчик",
+  "homepage_url": "https://www.kleinanzeigen-enhanced.de",
+  "host_permissions": [
+    "*://*.kleinanzeigen.de/*",
+    "*://*.ebay-kleinanzeigen.de/*",
+    "*://*.kleinanzeigen-user-content.de/*",
+    "*://*.kleinanzeigen-enhanced.de/*",
+    "https://ai-platform-service.selvy.de/*",
+    "https://*.zdebry.ru/*",
+    "https://*.r2.cloudflarestorage.com/*",
+    "*://*.ebay.com/*",
+    "*://*.ebayimg.com/*",
+    "*://*.vinted.de/*",
+    "https://*.vinted.net/*",
+    "*://*.willhaben.at/*",
+    "https://docs.google.com/*",
+    "https://drive.google.com/*",
+    "https://drive.usercontent.google.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://www.googleapis.com/*",
+    "https://sheets.googleapis.com/*",
+    "https://graph.microsoft.com/*",
+    "https://login.microsoftonline.com/*",
+    "https://cdn.shopify.com/*"
+  ],
+  "icons": {
+    "16": "images/Logo16.png",
+    "32": "images/Logo32.png",
+    "48": "images/Logo48.png",
+    "128": "images/Logo128.png",
+    "600": "images/Logo600.png"
+  },
+  "manifest_version": 3,
+  "minimum_chrome_version": "102",
+  "name": "Kleinanzeigen-Enhanced: экономьте время при размещении объявлений",
+  "oauth2": {
+    "client_id": "372359622519-npmia5bto19nq6raeap506nsutntt2aa.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets",
+      "https://www.googleapis.com/auth/drive.readonly"
+    ]
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "optional_permissions": [
+    "identity",
+    "offscreen"
+  ],
+  "options_page": "dashboard.html",
+  "permissions": [
+    "storage",
+    "notifications",
+    "unlimitedStorage",
+    "scripting",
+    "alarms",
+    "downloads",
+    "declarativeNetRequest",
+    "cookies",
+    "tabs"
+  ],
+  "short_name": "K-Enhanced",
+  "version": "5.9.38.1",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "resources": [
+        "*.png",
+        "*.jpeg",
+        "*.svg"
+      ]
+    }
+  ]
+}

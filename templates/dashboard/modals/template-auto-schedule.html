@@ -1,0 +1,72 @@
+<div class="modal fade" id="templateAutoScheduleModal" tabindex="-1" role="dialog"
+    aria-labelledby="templateAutoScheduleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="templateAutoScheduleModalLabel">Автоматический планировщик объявлений</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="templateAutoScheduleConfirm">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="templateAutoScheduleSelectionInfo" class="text-muted mb-4"></p>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="templateAutoScheduleStartDate">Дата начала</label>
+                        <input type="date" class="form-control" id="templateAutoScheduleStartDate">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="templateAutoScheduleEndDate">Дата окончания</label>
+                        <input type="date" class="form-control" id="templateAutoScheduleEndDate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="templateAutoScheduleStartTime">Время суток с</label>
+                        <input type="time" class="form-control" id="templateAutoScheduleStartTime" step="60">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="templateAutoScheduleEndTime">Время суток до</label>
+                        <input type="time" class="form-control" id="templateAutoScheduleEndTime" step="60">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="templateAutoScheduleJitterMinutes">Случайное отклонение (± минут)</label>
+                        <input type="number" class="form-control" id="templateAutoScheduleJitterMinutes" min="0"
+                            max="240" step="1" value="15">
+                        <small class="form-text text-muted">Необязательное смещение, чтобы немного увеличить время
+                            варьироваться.</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-12 col-md-8 col-lg-6 ml-4">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="templateAutoScheduleShuffle">
+                            <label class="form-check-label" for="templateAutoScheduleShuffle">
+                                Смешивайте предметы случайным образом
+                            </label>
+                        </div>
+                        <small class="form-text text-muted mb-0">Включите эту опцию, чтобы отобразить выбранные
+                            Распределите элементы в случайном порядке.</small>
+                    </div>
+                </div>
+
+                <div id="templateAutoSchedulePreview" class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle mr-2"></i>
+                    Загрузка предварительного просмотра...
+                </div>
+                <small class="text-muted">Период планирования зависит от вашего местного часового пояса.</small>
+            </div>
+        </div>
+    </div>
+</div>

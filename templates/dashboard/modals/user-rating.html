@@ -1,0 +1,172 @@
+<div class="modal fade" id="userRatingModal" tabindex="-1" role="dialog" aria-labelledby="userRatingModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="userRatingModalLabel">Оцените пользователей</h3>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <!-- Schritt 1: Smiley auswählen -->
+                <div id="step-1">
+                    <div class="d-flex justify-content-center pt-5">
+                        <!-- Bad -->
+                        <span id="userratingBad" class="userrating mr-3" data-rating="bad" data-rating-value="0.0">
+                            <svg width="3.5em" height="3.5em" viewBox="0 0 16 16" class="bi bi-emoji-frown text-dark"
+                                fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                                <path fill-rule="evenodd"
+                                    d="M4.285 12.433a.5.5 0 0 0 .683-.183A3.498 3.498 0 0 1 8 10.5c1.295 0 2.426.703 3.032 1.75a.5.5 0 0 0 .866-.5A4.498 4.498 0 0 0 8 9.5a4.5 4.5 0 0 0-3.898 2.25.5.5 0 0 0 .183.683z" />
+                                <path
+                                    d="M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5zm4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5z" />
+                            </svg>
+                        </span>
+
+                        <!-- OK -->
+                        <span id="userratingOK" class="userrating mr-3" data-rating="ok" data-rating-value="0.5">
+                            <svg width="3.5em" height="3.5em" viewBox="0 0 16 16" class="bi bi-emoji-neutral text-dark"
+                                fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                                <path fill-rule="evenodd"
+                                    d="M4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z" />
+                                <path
+                                    d="M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5zm4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5z" />
+                            </svg>
+                        </span>
+
+                        <!-- Super -->
+                        <span id="userratingSuper" class="userrating mr-3" data-rating="super" data-rating-value="1.0">
+                            <svg width="3.5em" height="3.5em" viewBox="0 0 16 16" class="bi bi-emoji-smile text-dark"
+                                fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                                <path fill-rule="evenodd"
+                                    d="M4.285 9.567a.5.5 0 0 1 .683.183A3.498 3.498 0 0 0 8 11.5a3.498 3.498 0 0 0 3.032-1.75.5.5 0 1 1 .866.5A4.498 4.498 0 0 1 8 12.5a4.498 4.498 0 0 1-3.898-2.25.5.5 0 0 1 .183-.683z" />
+                                <path
+                                    d="M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5zm4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5z" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-5">
+                        <!-- <button type="button" class="btn btn-secondary mr-1" data-dismiss="modal">Schließen</button> -->
+                        <button id="step-one-button" type="button" class="btn btn-warning" disabled>Далее</button>
+                    </div>
+
+                </div>
+
+                <!-- Schritt 2 - Bad: Select -->
+                <div class="step-2 ke-hide" data-rating="bad">
+                    <p>О чем речь?</p>
+                    <div class="d-flex flex-column ml-4">
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="NO_REASON" id="badCheck1">
+                            <label class="form-check-label" for="badCheck1">
+                                Я не хочу объяснять причину
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="NO_ANSWER" id="badCheck2">
+                            <label class="form-check-label" for="badCheck2">
+                                Пользователь не отвечает сразу
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="FRAUD" id="badCheck3">
+                            <label class="form-check-label" for="badCheck3">
+                                Подозрительное поведение
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="NO_SHOW" id="badCheck4">
+                            <label class="form-check-label" for="badCheck4">
+                                Пользователь не явился на встречу
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="ANNOYED" id="badCheck5">
+                            <label class="form-check-label" for="badCheck5">
+                                Я чувствую себя оскорбленным или угрожаемым
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="UNFRIENDLY" id="badCheck6">
+                            <label class="form-check-label" for="badCheck6">
+                                Пользователь отвечает грубо
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input bad-input" type="checkbox" name="HAGGLING" id="badCheck7">
+                            <label class="form-check-label" for="badCheck7">
+                                Неподходящая запрашиваемая цена
+                            </label>
+                        </div>
+                    </div>
+                    <br>
+                    <small>Ваш отзыв не будет опубликован. Возможен множественный выбор.</small>
+                    <div class="d-flex justify-content-end mt-5">
+                        <!-- <button type="button" class="btn btn-secondary mr-1" data-dismiss="modal">Schließen</button> -->
+                        <button id="step-two-bad-button" type="button" class="btn btn-warning">Обратная связь
+                            отправить</button>
+                    </div>
+                </div>
+
+                <!-- Schritt 2 - Super: Select -->
+                <div class="step-2 ke-hide" data-rating="super">
+                    <p>Что было особенно хорошо?</p>
+                    <div class="d-flex flex-column ml-4">
+                        <div class="form-check">
+                            <input class="form-check-input good-input" type="checkbox" name="GOOD_FAST_ANSWER"
+                                id="defaultCheck2">
+                            <label class="form-check-label" for="defaultCheck2">
+                                Пользователь отвечает быстро
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input good-input" type="checkbox" name="GOOD_TRUSTWORTHY"
+                                id="defaultCheck3">
+                            <label class="form-check-label" for="defaultCheck3">
+                                Пользователь заслуживает доверия
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input good-input" type="checkbox" name="GOOD_RELIABLE"
+                                id="defaultCheck4">
+                            <label class="form-check-label" for="defaultCheck4">
+                                Пользователь надежный
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input good-input" type="checkbox" name="GOOD_FRIENDLY"
+                                id="defaultCheck5">
+                            <label class="form-check-label" for="defaultCheck5">
+                                Пользователь дружелюбен
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input good-input" type="checkbox" name="GOOD_PRICE"
+                                id="defaultCheck6">
+                            <label class="form-check-label" for="defaultCheck6">
+                                Пользователь имеет разумные ценовые ожидания
+                            </label>
+                        </div>
+                    </div>
+                    <br>
+                    <small>Ваш отзыв не будет опубликован. Возможен множественный выбор.</small>
+                    <div class="d-flex justify-content-end mt-5">
+                        <!-- <button type="button" class="btn btn-secondary mr-1" data-dismiss="modal">Schließen</button> -->
+                        <button id="step-two-super-button" type="button" class="btn btn-warning">Обратная связь
+                            отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

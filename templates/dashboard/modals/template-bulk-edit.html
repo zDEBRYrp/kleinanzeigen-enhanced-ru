@@ -1,0 +1,362 @@
+<div class="modal fade" id="templateBulkEditModal" tabindex="-1" role="dialog"
+  aria-labelledby="templateBulkEditModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xxl modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="templateBulkEditModalLabel">
+          <span id="ad-selections" class="badge badge-secondary"></span>
+          Изменить выбранные статьи
+        </h3>
+        <div class="pull-right">
+          <button class="btn btn-link" id="ActionButtonSaveTemplateBulkEditModal">
+            <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+          </button>
+          <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+            <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body d-flex flex-column">
+        <form id="templateBulkEditForm">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col">
+                <h6>Изменить цену</h6>
+                <input id="setTemplatePrice" class="form-control" type="text" name="setTemplatePrice"
+                  placeholder="Примеры: 5 | 15 | 500 | -5 | -50 | -10% | -5% | 5%" aria-describedby="templatePriceHelp" />
+                <small id="templatePriceHelp" class="form-text text-muted">Один
+                  Число или процентное значение со знаком, добавленным или вычтенным из предыдущего.
+                  Цена! Если новая цена не соответствует целому числу, она будет
+                  округлено как обычно. Только целые числа без запятых и точек.
+                  уточните!</small>
+              </div>
+              <div class="col">
+                <h6>Изменить тип цены</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="templatePriceType">
+                    <option value=""></option>
+                    <option value="FIXED">Фиксированная цена</option>
+                    <option value="NEGOTIABLE">VB</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-4">
+              <div class="col">
+                <div class="form-group">
+                  <a class="btn btn-warning mb-2" data-toggle="collapse" href="#bulkTemplateEmojis" role="button"
+                    aria-expanded="false" aria-controls="bulkTemplateEmojis">
+                    Показать/скрыть смайлы
+                  </a>
+                  <!-- Emojis -->
+                  <div class="collapse" id="bulkTemplateEmojis"></div>
+                  <!-- Textvorlage -->
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-link" data-toggle="dropdown" aria-haspopup="true"
+                      aria-expanded="false">
+                      <i class="bi bi-file-text text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                    <div id="template-bulkedit-signature-select-box" class="dropdown-menu">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Добавьте текст в описание</h6>
+                <textarea class="form-control" name="addTemplateDescriptionBefore" id="addTemplateDescriptionBefore"
+                  cols="30" rows="3" placeholder="В начале"></textarea>
+              </div>
+              <div class="col">
+                <textarea class="form-control" name="addTemplateDescriptionAfter" id="addTemplateDescriptionAfter"
+                  cols="30" rows="3" placeholder="В конце концов"></textarea>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Поиск & Заменить в описании</h6>
+                <textarea class="form-control" name="searchKeywordTemplateDescription"
+                  id="searchKeywordTemplateDescription" cols="30" rows="2" placeholder="Поиск"></textarea>
+                <small>&nbsp;</small>
+              </div>
+              <div class="col">
+                <textarea class="form-control" name="replaceKeywordTemplateDescription"
+                  id="replaceKeywordTemplateDescription" cols="30" rows="2" placeholder="Заменить"></textarea>
+                <small class="form-text text-muted">Если поле «Заменить» оставлено пустым, поисковый запрос
+                  удален.</small>
+              </div>
+            </div>
+            <div class="row mt-2 ml-1">
+              <div class="col">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bulkTemplateDescriptionReplaceFirst">
+                  <label class="form-check-label" for="bulkTemplateDescriptionReplaceFirst">
+                    Заменить только первое вхождение в тексте
+                    <i class="bi bi-question-circle text-secondary ml-2"
+                      data-toggle="tooltip"
+                      data-placement="top"
+                      title="Включите эту опцию, если вы хотите заменить только первую ссылку в каждом описании."></i>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>
+                  Поиск &amp; Заменить в названии объявления
+                  <i class="bi bi-question-circle text-secondary ml-2"
+                    data-toggle="tooltip"
+                    data-placement="top"
+                    title="Выполняет поиск в столбце «Заголовок (Отображение)». Колонка «Название (Предмет)» является уникальным именем в инвентаре и остается неизменным."></i>
+                </h6>
+                <input type="text" class="form-control" name="searchKeywordTemplateTitle"
+                  id="searchKeywordTemplateTitle" placeholder="Поиск">
+                <small class="form-text text-muted">Ищите в столбце «Название (объявление)».</small>
+              </div>
+              <div class="col">
+                <input type="text" class="form-control" name="replaceKeywordTemplateTitle"
+                  id="replaceKeywordTemplateTitle" placeholder="Заменить">
+                <small class="form-text text-muted">Если поле «Заменить» оставлено пустым, поисковый запрос
+                  удален.</small>
+              </div>
+            </div>
+            <div class="row mt-2 ml-1">
+              <div class="col">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bulkTemplateTitleReplaceFirst">
+                  <label class="form-check-label" for="bulkTemplateTitleReplaceFirst">
+                    Заменить только первое вхождение в тексте
+                    <i class="bi bi-question-circle text-secondary ml-2"
+                      data-toggle="tooltip"
+                      data-placement="top"
+                      title="Если этот параметр активен, будет заменено только первое совпадение на каждой дорожке."></i>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-4">
+              <div class="col">
+                <h6>Новое описание</h6>
+                <textarea id="setTemplateDescription" class="form-control" name="setTemplateDescription"
+                  placeholder="Заменить старое описание" rows="5"></textarea>
+              </div>
+            </div>
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label for="bulk-templates-image-upload-container">Картинки</label><br />
+                <div id="bulk-templates-image-upload-container" class="input-field">
+                  <div class="image-upload-field cursor-pointer"></div>
+                  <small>Максимум может <span class="image-number">20</span> Изображения
+                    спастись.</small>
+                  <small class="form-text text-muted mt-2 ke-gallery-hint ke-hide">
+                    Отметьте подходящие изображения звездочкой, чтобы они случайным образом располагались в качестве первого изображения в галерее.
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <!-- PDFs -->
+            <div class="mt-4" id="template-pdf-upload-section">
+              <h6 class="text-warning">УПРАВЛЕНИЕ PDF (ТОЛЬКО ДЛЯ ПАКЕТА PRO PREMIUM ИЛИ ПАКЕТА PLUS ДЛЯ ПРОФЕССИОНАЛОВ В НЕДВИЖИМОСТИ)</h6>
+              
+              <div class="row align-items-end mt-3">
+                <div class="col">
+                  <h6>ДОБАВИТЬ PDF-файл</h6>
+                  <div class="d-flex align-items-center">
+                    <button type="button" id="template-bulk-edit-pdf-file-selector" class="btn btn-outline-secondary">Выберите файл</button>
+                    <span id="template-bulk-edit-pdf-file-name" class="ml-2">Файл не выбран</span>
+                  </div>
+                  <input id="template-bulk-edit-pdf-upload" class="form-control-file d-none" type="file" name="upload"
+                    accept="application/pdf,application/vnd.ms-excel" multiple />
+                  <small class="form-text text-muted">Добавляет один или несколько PDF-файлов ко всем выбранным статьям.</small>
+                </div>
+              </div>
+              
+              <div class="row align-items-end mt-4">
+                <div class="col">
+                  <h6>ПОИСК И УДАЛЕНИЕ PDF-ФАЙЛОВ ПО ИМЯ ФАЙЛА</h6>
+                  <input type="text" class="form-control" id="template-bulk-edit-pdf-search-delete" 
+                    placeholder="например «План этажа» или «Exposé» (верхние/строчные буквы игнорируются)">
+                  <small class="form-text text-muted">Удаляет все PDF-файлы, имя файла которых содержит поисковый запрос.</small>
+                  
+                  <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="template-bulk-edit-pdf-delete-all">
+                    <label class="form-check-label text-warning font-weight-bold" for="template-bulk-edit-pdf-delete-all">
+                      УДАЛИТЬ ВСЕ PDF-ФАЙЛЫ ИЗ ВЫБРАННЫХ СТАТЬЕЙ
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PLZ -->
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label class="formgroup-label" for="bulk-template-pstad-zip">Почтовый индекс</label>
+                <div class="formgroup-input">
+                  <div class="form-inline input-group">
+                    <input id="bulk-template-pstad-zip" class="form-control not-rounded-right" placeholder="Почтовый индекс"
+                      type="text" maxlength="5">
+                    <input id="bulk-template-pstad-city" class="form-control not-rounded-left full-rounded-right"
+                      type="text" readonly="readonly" placeholder="Расположение">
+                    <input id="bulk-template-pstad-loctnid" type="hidden" name="locationId" value="">
+                    <div class="select-wrapper ke-hide">
+                      <select id="bulk-template-pstad-citychsr"
+                        class="form-control ke-hide not-rounded-left full-rounded-right"></select>
+                    </div>
+                  </div>
+                </div>
+                <input id="bulk-template-pstad-latitude" name="latitude" type="hidden" value="">
+                <input id="bulk-template-pstad-longitude" name="longitude" type="hidden" value="">
+              </div>
+            </div>
+            <!-- Strasse -->
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label class="formgroup-label-optional" for="bulk-template-pstad-street">Улица/Номер.</label>
+                <div class="formgroup-input">
+                  <input id="bulk-template-pstad-street" name="streetName" class="form-control" type="text" value=""
+                    maxlength="75" placeholder="Улица/Номер.">
+                </div>
+              </div>
+            </div>
+            <!-- Kontaktname / Telefon -->
+            <div class="row align-items-start mt-4">
+              <div class="col-6">
+                <label for="setTemplateContactName">Контактное имя</label>
+                <input id="setTemplateContactName" class="form-control" type="text" name="setTemplateContactName"
+                  placeholder="Введите имя контакта здесь">
+              </div>
+              <div class="col-6">
+                <label for="setTemplatePhoneNumber">Номер телефона</label>
+                <input id="setTemplatePhoneNumber" class="form-control" type="text" name="setTemplatePhoneNumber"
+                  placeholder="Введите номер телефона здесь" />
+                <div class="form-check ml-4 mt-2 p-0">
+                  <input class="form-check-input" type="checkbox" value="" id="setTemplatePhoneNumberEmpty" />
+                  <label class="form-check-label" for="setTemplatePhoneNumberEmpty">
+                    Удалить номер телефона
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label for="setTemplateImprint">Юридическая информация</label>
+                <textarea class="form-control" name="setTemplateImprint" id="setTemplateImprint" cols="30" rows="3"
+                  placeholder="Введите юридическую информацию здесь"></textarea>
+                <small id="setTemplateImprint" class="form-text text-muted">
+                  Изменено только для коммерческих товаров
+                </small>
+              </div>
+            </div>
+            
+            <!-- Versand, Versandkosten & Zustand -->
+            <div class="row mt-4">
+              <div class="col-md-4">
+                <h6>Доставка</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="setTemplateShipping">
+                    <option value="">-- Не меняйся --</option>
+                    <option value="ja">Ja</option>
+                    <option value="nein">Только коллекция</option>
+                  </select>
+                </div>
+                <small class="form-text text-muted">
+                  Изменено только для товаров, у которых есть поле доставки.
+                </small>
+              </div>
+              <div class="col-md-4">
+                <h6>Стоимость доставки</h6>
+                <input id="setTemplateShippingCost" class="form-control" type="text" placeholder="например 4,99"
+                  inputmode="decimal">
+                <small class="form-text text-muted">
+                  Цена в евро. Перезаписывает существующие настройки доставки и устанавливает «Индивидуальную доставку». Доставка активируется автоматически.
+                </small>
+              </div>
+              <div class="col-md-4">
+                <h6>Состояние</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="setTemplateCondition">
+                    <option value="">-- Не меняйся --</option>
+                    <option value="new">Новый</option>
+                    <option value="like_new">Очень хорошо</option>
+                    <option value="ok">Хорошо</option>
+                    <option value="alright">Хорошо</option>
+                  </select>
+                </div>
+                <small class="form-text text-muted">
+                  Изменено только для элементов, имеющих поле условия.
+                </small>
+              </div>
+            </div>
+
+            <!-- Direkt kaufen -->
+            <div class="row mt-4" id="templateBuyNowBulkSection">
+              <div class="col-md-4">
+                <h6>«Купить напрямую»</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="setTemplateBuyNow">
+                    <option value="">-- Не меняйся --</option>
+                    <option value="true">Активировать</option>
+                    <option value="false">Запрещать</option>
+                  </select>
+                </div>
+                <small class="form-text text-muted">
+                  Требуется активная доставка и применяется только к товарам, категория которых поддерживает прямую покупку.
+                </small>
+              </div>
+            </div>
+
+            <!-- Partner Ad Link для Business-Kunden -->
+            <div class="row align-items-end mt-4 ke-hide" id="templatePartnerAdLinkSection">
+              <div class="col">
+                <label for="setTemplatePartnerAdLink">Партнерская ссылка (только для категорий вакансий)</label>
+                <input id="setTemplatePartnerAdLink" class="form-control" type="url" name="setTemplatePartnerAdLink" 
+                  placeholder="https://beispiel.de/stellenanzeige">
+                <small class="form-text text-muted">
+                  Внешняя ссылка на объявление о вакансии (только для пакетов Basic, Power или Premium Business в категориях вакансий)
+                </small>
+              </div>
+            </div>
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label for="setTemplateNotes">Примечания</label>
+                <textarea class="form-control" name="setTemplateNotes" id="setTemplateNotes" cols="30" rows="3"
+                  placeholder="Введите примечания к выбранным статьям здесь"></textarea>
+                <div class="form-check ml-4 mt-2 p-0">
+                  <input class="form-check-input" type="checkbox" value="" id="setTemplateNotesEmpty" />
+                  <label class="form-check-label" for="setTemplateNotesEmpty">
+                    Удалить заметки
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <div class="row align-items-end mt-4">
+                  <div class="col">
+                    <h6 class="text-warning">Заменить существующую рекламную информацию</h6>
+                    <input id="searchReplaceIndividualKeyTemplate" class="form-control" type="text" name=""
+                      placeholder="Существующая стоимость">
+                  </div>
+                  <div class="col">
+                    <input id="searchReplaceIndividualValueTemplate" class="form-control" type="text" name=""
+                      placeholder="Целевое значение">
+                  </div>
+                </div>
+                <small for="" class="form-text text-muted">
+                  Специальная функция. Пожалуйста, прочитайте инструкции.
+                </small>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div id="progress-container" class="my-2"></div>
+      </div>
+    </div>
+  </div>
+</div>

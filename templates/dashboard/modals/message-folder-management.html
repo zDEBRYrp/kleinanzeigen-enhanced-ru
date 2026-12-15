@@ -1,0 +1,25 @@
+<div class="modal fade" id="messageFolderManagementModal" tabindex="-1" role="dialog"
+    aria-labelledby="messageFolderManagementModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="messageFolderManagementModalLabel">Управление папками</h5>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <input type="text" id="newMessageFolderName" class="form-control not-rounded-right"
+                        placeholder="Новая папка">
+                    <div class="input-group-append">
+                        <button id="createMessageFolderButton"
+                            class="btn btn-success not-rounded-left full-rounded-right">Создать папку</button>
+                    </div>
+                </div>
+
+                <table id="messageFolderTable"></table>
+            </div>
+        </div>
+    </div>
+</div>

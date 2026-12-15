@@ -1,0 +1,606 @@
+<style>
+#adBulkEditModal .shipping-preview-button {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  text-align: left;
+}
+
+#adBulkEditModal .shipping-preview-button:hover {
+  background-color: #e9ecef;
+  border-color: #ccc;
+}
+
+#adBulkEditModal .shipping-preview-button .preview-icon {
+  color: #007bff;
+  font-size: 1.25rem;
+  margin-right: 0.75rem;
+}
+
+#adBulkEditModal .shipping-preview-button .preview-text {
+  flex: 1;
+  color: #495057;
+}
+
+#adBulkEditModal .shipping-preview-button .preview-value {
+  font-weight: 600;
+  color: #1a2035;
+}
+
+#adBulkEditModal .shipping-preview-button .preview-arrow {
+  color: #6c757d;
+  font-size: 1rem;
+}
+</style>
+
+<div class="modal fade" id="adBulkEditModal" tabindex="-1" role="dialog" aria-labelledby="adBulkEditModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xxl modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div id="progress-container"></div>
+      <div class="modal-header">
+        <h3 class="modal-title text-white pull-left" id="adBulkEditModalLabel"></h3>
+        <div class="pull-right">
+          <a href="https://kleinanzeigen-enhanced.de/anleitung/anzeigen/#3-toc-title" target="_blank"
+            class="btn btn-link" id="openAdBulkEditDocumentary" title="Открыть инструкции">
+            <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+          </a>
+          <button class="btn btn-link" id="ActionButtonSaveAdBulkEditModal">
+            <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+          </button>
+          <button class="btn btn-link ke-hide" disabled id="ActionButtonSaveAdBulkEditModalLoading">
+            <span class="spinner-grow spinner-grow" role="status" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-link" id="closeAdBulkEditModal" data-dismiss="modal" aria-label="Закрывать">
+            <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body d-flex flex-column align-items-end">
+        <div id="adBulkEditFormContainer" class="w-100">
+          <form id="adBulkEditForm">
+            <div class="container-fluid">
+            <div class="row">
+              <div class="col">
+                <h6>Изменить цену</h6>
+                <input id="setPrice" class="form-control" type="text" name="setPrice"
+                  placeholder="Примеры: 5 | 15 | 500 | -5 | -50 | -10% | -5% | 5%" aria-describedby="priceHelp" />
+                <small id="priceHelp" class="form-text text-muted">Один
+                  Число или процентное значение со знаком, добавленным или вычтенным из предыдущего.
+                  Цена! Если новая цена не соответствует целому числу, она будет
+                  округлено как обычно. Только целые числа без запятых и точек.
+                  уточните!</small>
+              </div>
+              <div class="col">
+                <h6>Изменить тип цены</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="priceType">
+                    <option value=""></option>
+                    <option value="FIXED">Фиксированная цена</option>
+                    <option value="NEGOTIABLE">VB</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-4">
+              <div class="col">
+                <div class="form-group">
+                  <a class="btn btn-warning mb-2" data-toggle="collapse" href="#collapseEmojis" role="button"
+                    aria-expanded="false" aria-controls="collapseEmojis">
+                    Показать/скрыть смайлы
+                  </a>
+                  <!-- Emojis -->
+                  <div class="collapse" id="collapseEmojis"></div>
+                  <!-- Textvorlage -->
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-link" data-toggle="dropdown" aria-haspopup="true"
+                      aria-expanded="false">
+                      <i class="bi bi-file-text text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                    <div id="ad-bulkedit-signature-select-box" class="dropdown-menu">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Добавьте текст в описание</h6>
+                <textarea class="form-control" name="addDescriptionBefore" id="addDescriptionBefore" cols="30" rows="3"
+                  placeholder="В начале"></textarea>
+              </div>
+              <div class="col">
+                <textarea class="form-control" name="addDescriptionAfter" id="addDescriptionAfter" cols="30" rows="3"
+                  placeholder="В конце концов"></textarea>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Поиск & Заменить в описании</h6>
+                <textarea class="form-control" name="searchKeywordDescription" id="searchKeywordDescription" cols="30"
+                  rows="2" placeholder="Поиск"></textarea>
+                <small>&nbsp;</small>
+              </div>
+              <div class="col">
+                <textarea class="form-control" name="replaceKeywordDescription" id="replaceKeywordDescription" cols="30"
+                  rows="2" placeholder="Заменить"></textarea>
+                <small class="form-text text-muted">Если поле «Заменить» оставлено пустым, поисковый запрос
+                  удален.</small>
+              </div>
+            </div>
+            <div class="row mt-2 ml-1">
+              <div class="col">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bulkDescriptionReplaceFirst">
+                  <label class="form-check-label" for="bulkDescriptionReplaceFirst">
+                    Заменить только первое вхождение в тексте
+                    <i class="bi bi-question-circle text-secondary ml-2"
+                      data-toggle="tooltip"
+                      data-placement="top"
+                      title="Включите эту опцию, если вы хотите заменить только первую ссылку в каждом описании."></i>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Добавить текст в заголовок</h6>
+                <input class="form-control" name="addTitleBefore" id="addTitleBefore" placeholder="В начале">
+              </div>
+              <div class="col">
+                <input class="form-control" name="addTitleAfter" id="addTitleAfter" placeholder="В конце концов">
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Поиск & Заменить в названии</h6>
+                <input type="text" class="form-control" name="searchKeywordTitle" id="searchKeywordTitle"
+                  placeholder="Поиск">
+                <small>&nbsp;</small>
+              </div>
+              <div class="col">
+                <input type="text" class="form-control" name="replaceKeywordTitle" id="replaceKeywordTitle"
+                  placeholder="Заменить">
+                <small class="form-text text-muted">Если поле «Заменить» оставлено пустым, поисковый запрос
+                  удален.</small>
+              </div>
+            </div>
+            <div class="row mt-2 ml-1">
+              <div class="col">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bulkTitleReplaceFirst">
+                  <label class="form-check-label" for="bulkTitleReplaceFirst">
+                    Заменить только первое вхождение в тексте
+                    <i class="bi bi-question-circle text-secondary ml-2"
+                      data-toggle="tooltip"
+                      data-placement="top"
+                      title="Если этот параметр активен, будет заменено только первое совпадение на каждой дорожке."></i>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Новое описание</h6>
+                <textarea class="form-control" name="overwriteDescription" id="overwriteDescription" cols="30" rows="4"
+                  placeholder="Текущее описание будет заменено."></textarea>
+              </div>
+            </div>
+
+
+            <!-- Bilder -->
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Изменить изображения</h6>
+                <div id="ad-bulk-edit-image-upload-container" class="input-field">
+
+                  <div class="image-upload-field cursor-pointer"></div>
+                  <small>Если другой вариант не выбран, будут использоваться существующие.
+                    Изображения заменены</small>
+                  <small class="form-text text-muted mt-2 ke-gallery-hint ke-hide">
+                    Отметьте подходящие изображения звездочкой, чтобы они случайным образом использовались в качестве первого изображения в галерее.
+                  </small>
+
+                </div>
+                <!-- <small>Einer Anzeige werden nur so viele Bilder zugeordnet bis das
+              Maximum von 20 Bildern erreicht ist.</small> -->
+                <!-- <small class="form-text text-muted">Wenn keine weitere Option ausgewählt ist, dann werden existierende
+                Bilder ersetzt</small> -->
+                <!-- <div class="form-check ml-4 p-0">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value=""
+                id="setFirstImageGalery"
+              />
+              <label class="form-check-label" for="setFirstImageGalery">
+                Das erste Bild als Galeriebild setzen
+              </label>
+            </div> -->
+                <div class="form-check ml-4 mt-2 p-0">
+                  <input class="form-check-input" type="checkbox" value="" id="addToExistingImages" />
+                  <label class="form-check-label" for="addToExistingImages">
+                    Добавьте изображения к тем, которые у вас уже есть
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- PDFs -->
+            <div class="mt-4" id="pdf-upload-section">
+              <h6 class="text-warning">УПРАВЛЕНИЕ PDF (ТОЛЬКО ДЛЯ ПАКЕТА PRO PREMIUM ИЛИ ПАКЕТА PLUS ДЛЯ ПРОФЕССИОНАЛОВ В НЕДВИЖИМОСТИ)</h6>
+              
+              <div class="row align-items-end mt-3">
+                <div class="col">
+                  <h6>ДОБАВИТЬ PDF-файл</h6>
+                  <div class="d-flex align-items-center">
+                    <button type="button" id="ad-bulk-edit-pdf-file-selector" class="btn btn-outline-secondary">Выберите файл</button>
+                    <span id="ad-bulk-edit-pdf-file-name" class="ml-2">Файл не выбран</span>
+                  </div>
+                  <input id="ad-bulk-edit-pdf-upload" class="form-control-file d-none" type="file" name="upload"
+                    accept="application/pdf,application/vnd.ms-excel" multiple />
+                  <small class="form-text text-muted">Добавляет один или несколько PDF-файлов на все выбранные дисплеи.</small>
+                </div>
+              </div>
+              
+              <div class="row align-items-end mt-4">
+                <div class="col">
+                  <h6>ПОИСК И УДАЛЕНИЕ PDF-ФАЙЛОВ ПО ИМЯ ФАЙЛА</h6>
+                  <input type="text" class="form-control" id="ad-bulk-edit-pdf-search-delete" 
+                    placeholder="например «План этажа» или «Exposé» (верхние/строчные буквы игнорируются)">
+                  <small class="form-text text-muted">Удаляет все PDF-файлы, имя файла которых содержит поисковый запрос.</small>
+                  
+                  <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="ad-bulk-edit-pdf-delete-all">
+                    <label class="form-check-label text-warning font-weight-bold" for="ad-bulk-edit-pdf-delete-all">
+                      УДАЛИТЕ ВСЕ PDF-ФАЙЛЫ ИЗ ВЫБРАННЫХ ПРОСМОТРИТЕЛЕЙ
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PLZ -->
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label class="formgroup-label" for="bulk-ad-pstad-zip">Почтовый индекс</label>
+                <div class="formgroup-input">
+                  <div class="form-inline input-group">
+                    <input id="bulk-ad-pstad-zip" class="form-control not-rounded-right" placeholder="Почтовый индекс" type="text"
+                      maxlength="5">
+                    <input id="bulk-ad-pstad-city" class="form-control not-rounded-left full-rounded-right" type="text"
+                      readonly="readonly" placeholder="Расположение">
+                    <input id="bulk-ad-pstad-loctnid" type="hidden" name="locationId" value="">
+                    <div class="select-wrapper ke-hide">
+                      <select id="bulk-ad-pstad-citychsr"
+                        class="form-control ke-hide not-rounded-left full-rounded-right"></select>
+                    </div>
+                  </div>
+                </div>
+                <input id="bulk-ad-pstad-latitude" name="latitude" type="hidden" value="">
+                <input id="bulk-ad-pstad-longitude" name="longitude" type="hidden" value="">
+              </div>
+            </div>
+            <!-- Strasse -->
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <label class="formgroup-label-optional" for="bulk-ad-pstad-street">Улица/Номер.</label>
+                <div class="formgroup-input">
+                  <input id="bulk-ad-pstad-street" name="streetName" class="form-control" type="text" value=""
+                    maxlength="75" placeholder="Улица/Номер.">
+                </div>
+              </div>
+            </div>
+
+            <!-- Kontaktname -->
+            <div class="row align-items-end mt-4">
+              <div class="col">
+
+                <h6 for="setContactName">Контактное имя</h6>
+                <input id="setContactName" class="form-control" type="text" name="setContactName"
+                  placeholder="Введите имя контакта здесь">
+
+              </div>
+              <div class="col">
+
+                <h6>Номер телефона</h6>
+                <input id="setPhoneNumber" class="form-control" type="text" name="setPhoneNumber" placeholder="+49...">
+
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6>Юридическая информация</h6>
+                <textarea class="form-control" name="setImprint" id="setImprint" cols="30" rows="3"
+                  placeholder="Выходные данные"></textarea>
+                <small for="setImprint" class="form-text text-muted">
+                  Изменено только для коммерческой рекламы.
+                </small>
+              </div>
+            </div>
+
+            <!-- Produktsicherheit und Gewährleistung (nur gewerbliche Kleinanzeigen-Konten) -->
+            <div class="mt-4 ke-hide" id="adBulkTransactionFieldsSection">
+              <h6 class="mb-1">
+                <a class="text-reset" data-toggle="collapse" href="#adBulkTransactionFieldsBody" role="button"
+                  aria-expanded="false" aria-controls="adBulkTransactionFieldsBody">
+                  Безопасность продукции и гарантия <i class="bi bi-chevron-down ml-1"></i>
+                </a>
+              </h6>
+              <small class="form-text text-muted mt-0">
+                Изменено только для коммерческих объявлений, категория которых содержит эту информацию для тематических объявлений.
+              </small>
+              <div class="alert alert-warning mt-2 mb-0 ke-hide" id="adBulkTransactionFieldsLocked">
+                Для коммерческой рекламы требуется бизнес-лицензия.
+                <a href="https://kleinanzeigen-enhanced.de/produkt/business" target="_blank" rel="noopener"
+                  id="adBulkTransactionFieldsLockedLink">Забронируйте бизнес-лицензию</a>
+              </div>
+
+              <div class="collapse" id="adBulkTransactionFieldsBody">
+                <div class="row mt-3">
+                  <div class="col-md-6">
+                    <label class="mb-1" for="bulkGpsrWarranty">Юридическая гарантия</label>
+                    <div class="select-wrapper">
+                      <select class="form-control" id="bulkGpsrWarranty">
+                        <option value="" selected>-- Не меняйся --</option>
+                        <option value="TWENTY_FOUR_MONTHS">24 веселья</option>
+                        <option value="TWELVE_MONTHS">12 веселья</option>
+                      </select>
+                    </div>
+                    <small class="form-text text-muted">
+                      12 месяцев только для бывших в употреблении товаров с явным соглашением - если товар находится в «новом» состоянии, объявление будет пропущено.
+                    </small>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="mb-1" for="bulkGpsrConditionNotesMode">Примечания к состоянию</label>
+                    <div class="select-wrapper">
+                      <select class="form-control" id="bulkGpsrConditionNotesMode">
+                        <option value="keep" selected>-- Не меняйся --</option>
+                        <option value="replace">Заменить</option>
+                        <option value="append">Дополнить</option>
+                        <option value="remove">Удалить</option>
+                      </select>
+                    </div>
+                    <textarea class="form-control mt-2" id="bulkGpsrConditionNotes" rows="3" disabled
+                      placeholder="Одна заметка в строке, например. Б. Царапины на раме"></textarea>
+                    <small class="form-text text-muted">
+                      Одно примечание в строке, максимум 120 символов. Удалить без ввода удаляет все подсказки.
+                    </small>
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-6">
+                    <label class="mb-1" for="bulkGpsrManufacturerMode">Производитель продукта</label>
+                    <div class="select-wrapper">
+                      <select class="form-control" id="bulkGpsrManufacturerMode">
+                        <option value="keep" selected>-- Не меняйся --</option>
+                        <option value="set">Выберите производителя</option>
+                        <option value="remove">Удалить</option>
+                      </select>
+                    </div>
+                    <div class="d-flex align-items-center mt-2">
+                      <div class="select-wrapper flex-grow-1">
+                        <select class="form-control" id="bulkGpsrManufacturerSelect" disabled>
+                          <option value="">-- Выберите производителя --</option>
+                        </select>
+                      </div>
+                      <button type="button" class="btn btn-link ml-1" id="bulkGpsrManufacturerReload"
+                        title="Перезагрузить производителя">
+                        <i class="bi bi-arrow-clockwise"></i>
+                      </button>
+                    </div>
+                    <small class="form-text" id="bulkGpsrManufacturerStatus"></small>
+                    <button type="button" class="btn btn-link btn-sm p-0 mt-1" id="bulkGpsrNewManufacturerToggle">
+                      <i class="bi bi-plus-lg"></i> Новый производитель
+                    </button>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="mb-1" for="bulkGpsrWarningsMode">Предупреждения и информация по безопасности</label>
+                    <div class="select-wrapper">
+                      <select class="form-control" id="bulkGpsrWarningsMode">
+                        <option value="keep" selected>-- Не меняйся --</option>
+                        <option value="replace">Заменить</option>
+                        <option value="append">Дополнить</option>
+                        <option value="remove">Удалить</option>
+                      </select>
+                    </div>
+                    <textarea class="form-control mt-2" id="bulkGpsrWarnings" rows="3" disabled
+                      placeholder="Одна заметка в строке"></textarea>
+                    <small class="form-text text-muted">
+                      По одной ноте в строке. Удалить без ввода удаляет все подсказки.
+                    </small>
+                  </div>
+                </div>
+
+                <!-- Neuer Hersteller (wird im Kleinanzeigen-Konto gespeichert) -->
+                <div class="border rounded p-3 mt-3 ke-hide" id="bulkGpsrNewManufacturerForm">
+                  <h6 class="mb-3">Новый производитель</h6>
+                  <div class="row">
+                    <div class="col-md-6 form-group">
+                      <label for="bulkGpsrNewCompanyName">имя</label>
+                      <input type="text" class="form-control" id="bulkGpsrNewCompanyName" maxlength="200">
+                    </div>
+                    <div class="col-md-6 form-group">
+                      <label for="bulkGpsrNewEmail">электронная почта</label>
+                      <input type="email" class="form-control" id="bulkGpsrNewEmail" maxlength="200">
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-12 form-group">
+                      <label for="bulkGpsrNewPostalAddress">Почтовый адрес</label>
+                      <textarea class="form-control" id="bulkGpsrNewPostalAddress" rows="2"></textarea>
+                    </div>
+                  </div>
+                  <div class="row ml-1 mb-2">
+                    <div class="col">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="bulkGpsrNewInsideEu" checked>
+                        <label class="form-check-label" for="bulkGpsrNewInsideEu">Базируется в ЕС</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ke-hide" id="bulkGpsrEuContactFields">
+                    <p class="small text-muted mb-2">Ответственное лицо в ЕС</p>
+                    <div class="row">
+                      <div class="col-md-6 form-group">
+                        <label for="bulkGpsrNewEuContactName">имя</label>
+                        <input type="text" class="form-control" id="bulkGpsrNewEuContactName" maxlength="200">
+                      </div>
+                      <div class="col-md-6 form-group">
+                        <label for="bulkGpsrNewEuContactEmail">электронная почта</label>
+                        <input type="email" class="form-control" id="bulkGpsrNewEuContactEmail" maxlength="200">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-12 form-group">
+                        <label for="bulkGpsrNewEuContactPostalAddress">Адрес</label>
+                        <textarea class="form-control" id="bulkGpsrNewEuContactPostalAddress" rows="2"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-outline-primary btn-sm" id="bulkGpsrCreateManufacturer">
+                    Создать производителя
+                  </button>
+                  <small class="form-text" id="bulkGpsrNewManufacturerStatus"></small>
+                </div>
+
+                <div class="row mt-3 ml-1 ke-hide" id="bulkGpsrConfirmRow">
+                  <div class="col">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="bulkGpsrConfirm">
+                      <label class="form-check-label ke-check-label-sentence" for="bulkGpsrConfirm">
+                        Я подтверждаю, что вся информация о безопасности продукта верна и полна, и я
+                        Знайте требования GPSR.
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Versand & Zustand -->
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <h6>Доставка</h6>
+                <button type="button" class="btn shipping-preview-button" id="bulkAdShippingButton">
+                  <i class="bi bi-cart3 preview-icon"></i>
+                  <div class="preview-text">
+                    <div class="preview-label">Способы доставки</div>
+                    <div class="preview-value" id="bulkAdShippingPreview">Не меняй</div>
+                  </div>
+                  <i class="bi bi-chevron-right preview-arrow"></i>
+                </button>
+                <div class="mt-2">
+                  <button type="button" class="btn btn-link btn-sm p-0" id="bulkAdShippingResetButton">Не меняй</button>
+                </div>
+                <small class="form-text text-muted">
+                  Устанавливает доставку, специальную цену доставки или самовывоз только для всех выбранных объявлений.
+                </small>
+              </div>
+              <div class="col-md-6">
+                <h6>Состояние</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="setCondition">
+                    <option value="">-- Не меняйся --</option>
+                    <option value="new">Новый</option>
+                    <option value="like_new">Очень хорошо</option>
+                    <option value="ok">Хорошо</option>
+                    <option value="alright">Хорошо</option>
+                  </select>
+                </div>
+                <small class="form-text text-muted">
+                  Изменено только для объявлений, имеющих поле статуса.
+                </small>
+              </div>
+            </div>
+
+            <!-- Direkt kaufen -->
+            <div class="row mt-4" id="adBuyNowBulkSection">
+              <div class="col-md-6">
+                <h6>«Купить напрямую»</h6>
+                <div class="select-wrapper">
+                  <select class="form-control" id="setAdBuyNow">
+                    <option value="">-- Не меняйся --</option>
+                    <option value="true">Активировать</option>
+                    <option value="false">Запрещать</option>
+                  </select>
+                </div>
+                <small class="form-text text-muted">
+                  Требуется активная доставка и применяется только к объявлениям, поддерживающим категорию «Прямая покупка».
+                </small>
+              </div>
+            </div>
+
+            <!-- Partner Ad Link для Business-Kunden -->
+            <div class="row align-items-end mt-4 ke-hide" id="partnerAdLinkSection">
+              <div class="col">
+                <h6>Партнерская ссылка (только для категорий вакансий)</h6>
+                <input id="setPartnerAdLink" class="form-control" type="url" name="setPartnerAdLink" 
+                  placeholder="https://beispiel.de/stellenanzeige">
+                <small class="form-text text-muted">
+                  Внешняя ссылка на объявление о вакансии (только для пакетов Basic, Power или Premium Business в категориях вакансий)
+                </small>
+              </div>
+            </div>
+
+            <div class="row align-items-end mt-4">
+              <div class="col">
+                <h6 class="text-warning">Заменить существующую рекламную информацию</h6>
+                <input id="searchReplaceIndividualKeyAd" class="form-control" type="text" name=""
+                  placeholder="Существующая стоимость">
+              </div>
+              <div class="col">
+                <input id="searchReplaceIndividualValueAd" class="form-control" type="text" name=""
+                  placeholder="Целевое значение">
+              </div>
+            </div>
+            <small for="" class="form-text text-muted">
+              Специальная функция. Пожалуйста, прочитайте инструкции.
+            </small>
+            </div>
+          </form>
+        </div>
+        <div id="adBulkEditProgressView" class="w-100 ke-hide mt-4">
+          <div class="mb-3" id="adBulkEditProgressBarContainer">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="font-weight-bold">Прогресс</span>
+              <span id="adBulkEditProgressCount">0/0</span>
+            </div>
+            <div class="progress" style="height: 10px;">
+              <div id="adBulkEditProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+                role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <p class="text-muted small mb-2" id="adBulkEditProgressCurrent">Инициализация...</p>
+          <div class="table-responsive ad-bulk-progress-table-wrap">
+            <table class="table table-sm table-hover mb-0" id="adBulkEditProgressTable">
+              <thead>
+                <tr>
+                  <th style="width: 38%">Реклама</th>
+                  <th style="width: 16%">статус</th>
+                  <th style="width: 28%">информация</th>
+                  <th style="width: 18%">действие</th>
+                </tr>
+              </thead>
+              <tbody id="adBulkEditProgressTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

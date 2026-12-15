@@ -1,0 +1,124 @@
+<div class="modal fade" id="editTemplateModal" tabindex="-1" role="dialog" aria-labelledby="editTemplateModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="editTemplateModalLabel">Редактировать статью</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveEditTemplate">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button class="btn btn-link ke-hide" disabled id="saveEditTemplateLoading">
+                        <span class="spinner-grow spinner-grow" role="status" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body d-flex flex-column">
+                <form id="editTemplateModalForm">
+                    <input type="hidden" id="edit-template-title-id">
+                    <div class="form-group mb-3">
+                        <label for="templateTitleIDInput">Название (статья)</label>
+                        <input name="title" type="text" class="form-control" id="templateTitleIDInput" required>
+                    </div>
+
+                    <!-- Folder Select -->
+                    <div class="form-group">
+                        <label for="templateFolderSelect">папка</label>
+                        <select id="templateFolderSelect" class="form-control">
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="templateTitleInput">Название (реклама)</label>
+                        <input name="title" type="text" class="form-control" id="templateTitleInput" maxlength="65"
+                            required>
+                        <small class="form-text">
+                            <span id="templateTitleCounter">0</span>/<span id="templateTitleMaxLength">65</span> персонажи
+                            <span id="templateTitleWarning" class="text-danger ke-hide"> - При рекламе заголовок будет сокращен!</span>
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="templateDescriptionInput">Описание</label>
+                        <textarea name="description" class="form-control" id="templateDescriptionInput" rows="5"
+                            required></textarea>
+                    </div>
+                    <div id="templatePriceInputArea" class="form-group">
+                        <label for="templatePriceInput">Цена</label>
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                <div class="input-group">
+                                    <input id="templatePriceInput" type="text"
+                                        class="form-control not-rounded-right" aria-label="Только целые числа" required>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text full-rounded-right">.00€</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <select id="templatePriceType" class="form-control">
+                                    <option value="">Выберите тип цены</option>
+                                    <option value="FIXED">Фиксированная цена</option>
+                                    <option value="NEGOTIABLE">VB</option>
+                                    <option value="GIVE_AWAY">Отдать</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Direkt kaufen -->
+                    <div id="templateBuyNowArea" class="form-group d-flex align-items-center">
+                        <label class="switch mr-2">
+                            <input id="templateBuyNowToggle" type="checkbox" class="success" />
+                            <span class="slider round"></span>
+                        </label>
+                        <div class="d-flex flex-column">
+                            <span class="d-flex align-items-center">Активируйте «Купить напрямую».</span>
+                            <small class="form-text text-muted">
+                                Активирует способ оплаты рубричных объявлений. Требуется активная доставка.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="image-upload-container">Картинки</label><br>
+                        <div id="templates-image-upload-container" class="input-field">
+                            <div class="image-upload-field cursor-pointer"></div>
+                            <small>Максимум может <span class="image-number">20</span> Изображения сохранены
+                                стать.</small>
+                        </div>
+                    </div>
+                    <!-- PLZ -->
+                    <div class="form-group">
+                        <label class="formgroup-label" for="template-pstad-zip">Почтовый индекс</label>
+                        <div class="formgroup-input">
+                            <div class="form-inline input-group">
+                                <input id="template-pstad-zip" class="form-control not-rounded-right" placeholder="Почтовый индекс"
+                                    type="text" maxlength="5">
+                                <input id="template-pstad-city" class="form-control not-rounded-left full-rounded-right"
+                                    type="text" readonly="readonly" placeholder="Расположение">
+                                <input id="template-pstad-loctnid" type="hidden" name="locationId" value="">
+                                <div class="select-wrapper ke-hide">
+                                    <select id="template-pstad-citychsr"
+                                        class="form-control ke-hide not-rounded-left full-rounded-right"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <input id="template-pstad-latitude" name="latitude" type="hidden" value="">
+                        <input id="template-pstad-longitude" name="longitude" type="hidden" value="">
+                    </div>
+                    <!-- Strasse -->
+                    <div class="form-group">
+                        <label class="formgroup-label-optional" for="template-pstad-street">улица & Нет.</label>
+                        <div class="formgroup-input">
+                            <input id="template-pstad-street" name="streetName" class="form-control" type="text"
+                                value="" maxlength="75">
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

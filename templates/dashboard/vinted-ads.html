@@ -1,0 +1,65 @@
+<div class="px-3 only-premium">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                <span id="vinted-ads-counter"></span>
+                Винтовые объявления
+                <span class="badge badge-warning ml-2">Бета</span>
+                <button class="btn btn-link p-0" id="reloadVintedListings">
+                    <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+                </button>
+            </h2>
+        </div>
+    </div>
+
+    <div class="alert alert-info mb-3" role="alert">
+        <p class="mb-1">
+            Перенесите свою продукцию Vinted <strong>с ИИ</strong> прямо в объявления или загрузите их в редактор.
+            Передача AI <strong>ограничено ежемесячно</strong> (<span class="ai-transfer-quota">соответствует вашему количеству предметов</span>), редактор можно использовать бесконечно.
+        </p>
+        <p class="mb-0">
+            <strong>Примечание:</strong> Ты должен быть со мной <a href="https://www.vinted.de" target="_blank" class="alert-link">vinted.de</a> необходимо войти в систему. При передаче AI <strong>новое объявление</strong> создано.
+            <a href="#" class="alert-link" data-toggle="modal" data-target="#feedbackModal" style="text-decoration: underline;">Оставьте отзыв</a>
+        </p>
+    </div>
+
+    <!-- Toolbar для Vinted Anzeigen -->
+    <div id="vintedTableToolbar" class="ml-2 mb-2">
+        <div class="d-flex align-items-center flex-wrap">
+            <button id="bulkTransferVintedWithAI" class="special-ai-button" disabled>
+                <i class="bi bi-stars"></i> Реклама с помощью ИИ (выбор)
+            </button>
+            <button id="bulkSaveVintedTemplates" class="btn btn-outline-primary ml-3" disabled>
+                <i class="bi bi-box-seam"></i> Сохранить в инвентарь (выбор)
+            </button>
+            <span id="vinted-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+        </div>
+    </div>
+
+    <div>
+        <table id="vintedListingTable"></table>
+    </div>
+</div>
+
+<div class="thumbnail text-center only-basic">
+    <img src="/images/dashboard/Vorschau_Vinted-Listings.png" class="img-fluid img-transparency thumbnail"
+        alt="Responsive image" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">С сегодняшнего дня более эффективно.</div>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Легкий переход от Vinted объявлений к объявлениям</li>
+                    <li class="text-dark-blue">Очистить список всех ваших объявлений Vinted</li>
+                    <li class="text-dark-blue">Всего от 4,99 евро в месяц — с годовой подпиской всего за 2,50 евро в месяц.</li>
+                </ul>
+
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-vinted-listing-banner-button" target="_blank"
+                    class="btn btn-dark btn-lg mt-4">Сейчас
+                    информировать</a>
+            </div>
+        </div>
+    </div>
+</div>

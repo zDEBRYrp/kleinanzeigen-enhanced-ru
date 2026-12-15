@@ -1,0 +1,284 @@
+<div class="modal fade" id="clasifyMigrationModal" tabindex="-1" role="dialog" aria-labelledby="clasifyMigrationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
+        <div class="modal-content clasify-migration-modal">
+            <button type="button" class="clasify-close-btn" data-dismiss="modal" aria-label="Закрывать" id="clasifyMigrationCloseBtn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="modal-body p-0">
+                <div class="clasify-migration-shell">
+                    <!-- Header mit Step-Indikator -->
+                    <header class="clasify-migration-header">
+                        <div class="clasify-migration-brand">
+                            <span class="clasify-promo-logo-chip">
+                                <img src="images/clasify.png" alt="clasify" class="clasify-promo-logo">
+                            </span>
+                            <div class="clasify-promo-brand-copy">
+                                <span class="clasify-product-name" id="clasifyMigrationModalLabel">Миграция для классификации бизнеса</span>
+                                <span class="clasify-promo-kicker" id="clasifyMigrationStepLabel">Шаг 1 из 3 — Требования</span>
+                            </div>
+                        </div>
+                        <div class="clasify-migration-stepper" aria-hidden="true">
+                            <div class="clasify-migration-step is-active" data-step-indicator="1"><span>1</span><span>Проверить</span></div>
+                            <div class="clasify-migration-step" data-step-indicator="2"><span>2</span><span>Обзор</span></div>
+                            <div class="clasify-migration-step" data-step-indicator="3"><span>3</span><span>Миграция</span></div>
+                        </div>
+                    </header>
+
+                    <!-- ============ STEP 1 — Pre-Flight ============ -->
+                    <section class="clasify-migration-step-pane is-active" data-step-pane="1">
+                        <p class="clasify-migration-intro">
+                            Прежде чем начать, давайте быстренько проверим, все ли готово. Вы можете повторить экзамен в любое время.
+                        </p>
+
+                        <ul class="clasify-migration-checklist" id="clasifyMigrationChecklist">
+                            <li class="clasify-check" data-check="auth">
+                                <span class="clasify-check-icon"><i class="bi bi-arrow-clockwise"></i></span>
+                                <div class="clasify-check-body">
+                                    <strong class="clasify-check-title">Подключено для классификации аккаунта</strong>
+                                    <p class="clasify-check-detail">Будет проверено...</p>
+                                    <button type="button" class="btn btn-sm btn-outline-primary clasify-check-action d-none" data-action="login">
+                                        <i class="bi bi-box-arrow-in-right mr-1"></i> Войти с помощью claseify
+                                    </button>
+                                </div>
+                            </li>
+                            <li class="clasify-check" data-check="subscription">
+                                <span class="clasify-check-icon"><i class="bi bi-arrow-clockwise"></i></span>
+                                <div class="clasify-check-body">
+                                    <strong class="clasify-check-title">Найдена активная подписка</strong>
+                                    <p class="clasify-check-detail">Будет проверено...</p>
+                                    <a class="btn btn-sm btn-outline-primary clasify-check-action d-none" target="_blank" rel="noopener noreferrer" href="https://business.zdebry.ru/billing" data-action="open-billing">
+                                        <i class="bi bi-credit-card mr-1"></i> Выбрать план <i class="bi bi-arrow-up-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="clasify-check" data-check="shopify">
+                                <span class="clasify-check-icon"><i class="bi bi-arrow-clockwise"></i></span>
+                                <div class="clasify-check-body">
+                                    <strong class="clasify-check-title">Ссылка на Shopify в разделе «Классификация»</strong>
+                                    <p class="clasify-check-detail">Будет проверено...</p>
+                                    <a class="btn btn-sm btn-outline-primary clasify-check-action d-none" target="_blank" rel="noopener noreferrer" href="https://business.zdebry.ru/integrationen/shopify" data-action="connect-shopify">
+                                        <i class="bi bi-shop mr-1"></i> Ссылка на Shopify в разделе «Классификация» <i class="bi bi-arrow-up-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="clasify-check" data-check="data">
+                                <span class="clasify-check-icon"><i class="bi bi-arrow-clockwise"></i></span>
+                                <div class="clasify-check-body">
+                                    <strong class="clasify-check-title">Локальные данные найдены</strong>
+                                    <p class="clasify-check-detail">Будет проверено...</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="clasify-migration-actions">
+                            <button type="button" class="btn btn-outline-secondary" id="clasifyMigrationRecheckBtn">
+                                <i class="bi bi-arrow-clockwise mr-1"></i> Проверьте еще раз
+                            </button>
+                            <button type="button" class="btn btn-clasify-sync" id="clasifyMigrationToStep2Btn" disabled>
+                                Далее <i class="bi bi-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- ============ STEP 2 — Übersicht ============ -->
+                    <section class="clasify-migration-step-pane" data-step-pane="2">
+                        <p class="clasify-migration-intro">
+                            Выберите, какие данные будут перенесены в вашу учетную запись claseify. Уже существующие записи пропускаются.
+                        </p>
+
+                        <div class="clasify-migration-summary">
+                            <article class="clasify-summary-card is-selected" id="clasifySummaryTemplates" data-migration-option="inventory" role="checkbox" tabindex="0" aria-checked="true">
+                                <div class="clasify-summary-icon"><i class="bi bi-collection"></i></div>
+                                <div class="clasify-summary-body">
+                                    <strong class="clasify-summary-title">Инвентарь &amp; Ярлыки</strong>
+                                    <p class="clasify-summary-text" id="clasifySummaryTemplatesText">— инвентарь, — ярлыки объявлений</p>
+                                    <small class="clasify-summary-hint">Вкл. фотографии. Объявления связаны только с новыми сообщениями, а не с ними.</small>
+                                    <div class="clasify-title-match-section mt-2" id="clasifyTitleMatchSection">
+                                        <label class="clasify-title-match-toggle">
+                                            <label class="switch">
+                                                <input type="checkbox" id="clasifyTitleMatchCheckbox" class="default" checked>
+                                                <span class="slider round"></span>
+                                            </label>
+                                            <span>Также сравните по названию</span>
+                                        </label>
+                                        <div class="clasify-title-match-stats" id="clasifyTitleMatchStats">
+                                            <small id="clasifyTitleMatchLoading" class="d-none text-muted"><i class="bi bi-arrow-clockwise clasify-spin"></i> Ссылки рассчитываются…</small>
+                                            <small id="clasifyTitleMatchResult" class="d-none"></small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="clasify-summary-select" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+                            </article>
+                            <article class="clasify-summary-card is-selected" id="clasifySummaryShopify" data-migration-option="shopify" role="checkbox" tabindex="0" aria-checked="true">
+                                <div class="clasify-summary-icon"><i class="bi bi-shop"></i></div>
+                                <div class="clasify-summary-body">
+                                    <strong class="clasify-summary-title">Настройки Shopify</strong>
+                                    <p class="clasify-summary-text" id="clasifySummaryShopifyText">— Поля</p>
+                                    <small class="clasify-summary-hint">Цена, доставка, поведение синхронизации, фильтры.</small>
+                                    <small class="clasify-summary-hint d-block mt-1" id="clasifySummaryShopifyConnection"></small>
+                                </div>
+                                <span class="clasify-summary-select" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+                            </article>
+                            <article class="clasify-summary-card is-selected" id="clasifySummaryMessages" data-migration-option="messages" role="checkbox" tabindex="0" aria-checked="true">
+                                <div class="clasify-summary-icon"><i class="bi bi-chat-dots"></i></div>
+                                <div class="clasify-summary-body">
+                                    <strong class="clasify-summary-title">Новости &amp; Автоответчик</strong>
+                                    <p class="clasify-summary-text" id="clasifySummaryMessagesText">Приветствие, автовставка, автоответчик</p>
+                                    <small class="clasify-summary-hint">Текст автоответчика передается для каждой учетной записи объявлений.</small>
+                                </div>
+                                <span class="clasify-summary-select" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+                            </article>
+                            <article class="clasify-summary-card is-selected" id="clasifySummaryTextTemplates" data-migration-option="textTemplates" role="checkbox" tabindex="0" aria-checked="true">
+                                <div class="clasify-summary-icon"><i class="bi bi-file-earmark-text"></i></div>
+                                <div class="clasify-summary-body">
+                                    <strong class="clasify-summary-title">Текстовые шаблоны</strong>
+                                    <p class="clasify-summary-text" id="clasifySummaryTextTemplatesText">— Текстовые шаблоны</p>
+                                    <small class="clasify-summary-hint">Текстовые модули для сообщений и описаний объявлений.</small>
+                                </div>
+                                <span class="clasify-summary-select" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+                            </article>
+                        </div>
+
+                        <div class="alert alert-warning clasify-migration-warnings d-none" id="clasifyMigrationWarnings">
+                            <strong><i class="bi bi-exclamation-triangle mr-1"></i> Мы не можем перенести следующие поля:</strong>
+                            <ul id="clasifyMigrationWarningsList" class="mb-0 mt-2"></ul>
+                            <small class="d-block mt-2 text-muted">Эти функции пока недоступны в clasify или решаются по-другому.</small>
+                        </div>
+
+                        <div class="clasify-migration-meta">
+                            <span><i class="bi bi-stopwatch mr-1"></i> Расчетное время: ~3 минуты</span>
+                            <span><i class="bi bi-exclamation-circle mr-1"></i> Пожалуйста, держите вкладку браузера открытой</span>
+                        </div>
+
+                        <div class="clasify-migration-actions">
+                            <button type="button" class="btn btn-outline-secondary" data-step-back="1">
+                                <i class="bi bi-arrow-left mr-1"></i> Назад
+                            </button>
+                            <button type="button" class="btn btn-clasify-sync" id="clasifyMigrationStartBtn">
+                                <i class="bi bi-cloud-upload mr-2"></i> Начать миграцию
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- ============ STEP 3 — Migration läuft / Done ============ -->
+                    <section class="clasify-migration-step-pane" data-step-pane="3">
+                        <div class="clasify-migration-running" id="clasifyMigrationRunningView">
+                            <div class="clasify-migration-banner">
+                                <i class="bi bi-info-circle mr-2"></i>
+                                <span>Пожалуйста, не закрывайте эту вкладку. Передача идет...</span>
+                                <span class="clasify-migration-elapsed" id="clasifyMigrationElapsed">00:00</span>
+                            </div>
+
+                            <div class="clasify-migration-progress-overall">
+                                <div class="clasify-migration-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="clasifyMigrationOverallBar">
+                                    <div class="clasify-migration-progress-fill" id="clasifyMigrationOverallFill"></div>
+                                </div>
+                                <span class="clasify-migration-progress-pct" id="clasifyMigrationOverallPct">0%</span>
+                            </div>
+
+                            <ul class="clasify-migration-phases" id="clasifyMigrationPhases">
+                                <li class="clasify-phase" data-phase="ads">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Загрузить рекламу</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                    </div>
+                                </li>
+                                <li class="clasify-phase" data-phase="templates">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Инвентарь &amp; Ярлыки</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                        <div class="clasify-phase-progress d-none">
+                                            <div class="clasify-phase-progress-bar"><div class="clasify-phase-progress-fill"></div></div>
+                                            <small class="clasify-phase-current"></small>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="clasify-phase" data-phase="shopify">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Настройки Shopify</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                    </div>
+                                </li>
+                                <li class="clasify-phase" data-phase="shopifyAutoSync">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Shopify Автоматическая синхронизация</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                    </div>
+                                </li>
+                                <li class="clasify-phase" data-phase="user">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Настройки сообщений</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                    </div>
+                                </li>
+                                <li class="clasify-phase" data-phase="autoresponder">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Автоответчик</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                    </div>
+                                </li>
+                                <li class="clasify-phase" data-phase="textTemplates">
+                                    <span class="clasify-phase-icon"><i class="bi bi-hourglass-split"></i></span>
+                                    <div class="clasify-phase-body">
+                                        <strong class="clasify-phase-title">Текстовые шаблоны</strong>
+                                        <p class="clasify-phase-detail">ждет</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="clasify-migration-done d-none" id="clasifyMigrationDoneView">
+                            <div class="clasify-migration-done-hero">
+                                <div class="clasify-migration-done-icon"><i class="bi bi-check-circle-fill"></i></div>
+                                <h3 class="clasify-migration-done-title">Перенос завершен</h3>
+                                <p class="clasify-migration-done-subtitle" id="clasifyMigrationDoneSubtitle">Ваши данные успешно перенесены</p>
+                            </div>
+
+                            <ul class="clasify-migration-results" id="clasifyMigrationResultsList"></ul>
+
+                            <div class="clasify-migration-next">
+                                <strong>Следующие шаги</strong>
+                                <ol class="clasify-migration-next-list">
+                                    <li>Нажмите «Открыть в clasify», чтобы просмотреть свой инвентарь.</li>
+                                    <li>Вы можете оставить старое расширение или деактивировать его.</li>
+                                    <li>Спрашивая: <a href="mailto:support@zdebry.ru">support@zdebry.ru</a></li>
+                                </ol>
+                            </div>
+
+                            <div class="clasify-migration-actions">
+                                <button type="button" class="btn btn-outline-secondary" id="clasifyMigrationDownloadReportBtn">
+                                    <i class="bi bi-download mr-1"></i> Скачать отчет
+                                </button>
+                                <a class="btn btn-clasify-sync" target="_blank" rel="noopener noreferrer" href="https://business.zdebry.ru/inventar">
+                                    Открыть в рассылке <i class="bi bi-arrow-up-right ml-1"></i>
+                                </a>
+                                <button type="button" class="btn btn-link" data-dismiss="modal">Закрыть</button>
+                            </div>
+                        </div>
+
+                        <div class="clasify-migration-error d-none" id="clasifyMigrationErrorView">
+                            <div class="alert alert-warning">
+                                <strong><i class="bi bi-exclamation-triangle mr-1"></i> Миграция прервана</strong>
+                                <p class="mb-1 mt-2" id="clasifyMigrationErrorText"></p>
+                                <small class="text-muted">Данные, которые уже были переданы, сохраняются в clasify и пропускаются при перезапуске.</small>
+                            </div>
+                            <div class="clasify-migration-actions">
+                                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Отмена</button>
+                                <button type="button" class="btn btn-clasify-sync" id="clasifyMigrationRetryBtn">
+                                    <i class="bi bi-arrow-clockwise mr-1"></i> Попробуйте еще раз
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

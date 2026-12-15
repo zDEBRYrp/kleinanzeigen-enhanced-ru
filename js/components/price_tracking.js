@@ -1,0 +1,7 @@
+const PriceTracking={set(r,i){if(!r||!i)return console.log("Keine ID oder Preis angegeben!"),!1;Storage.get("price_tracking").then(e=>{const t=e||{};t[r]||(t[r]={price:i,timestamp:(new Date).getTime()},this._store(t))})},setObj(n){n&&Storage.get("price_tracking").then(e=>{const t=e||{};let r=0;for(var i in n){var a=i,i=n[i];t[a]||(t[a]={price:i,timestamp:(new Date).getTime()},r++)}0<r?this._store(t):console.log("Keine neuen Elemente.")})},get(e){var t=_STORAGE.price_tracking;return t&&t[e]?t[e]:null},_store(e){e=Helper.removeOlderThanXDaysFromObject(e);Storage.set("price_tracking",e).then(()=>{console.log("Preise erfolgreich hinzugefügt!")})},getBadgeHTML(e,t){var r=this.get(e),e=r.price,r=r.timestamp,t=parseFloat(100-t/e*100).toFixed(2);return isNaN(t)?"":`
+            <label class="badge badge-pricetracking">${e}€</label>
+            <div class="ke-tooltip">
+                <i class="icon icon-info-blue is-clickable" data-type="bumpup"></i>
+                <label class="ke-tooltiptext">${r?"Preis vom: "+Helper.formatDate(r):""}, ${t?"Unterschied: "+t+"%":""}</label>
+            </div>
+        `},remove(t){t&&Storage.get("price_tracking").then(e=>{e?.[t]&&(delete e[t],Storage.set("price_tracking",e))})},async removeMany(e){if(e?.length){const t=await Storage.get("price_tracking");if(t){const r=e.filter(e=>e in t);r.length&&(r.forEach(e=>delete t[e]),await Storage.set("price_tracking",t))}}}};

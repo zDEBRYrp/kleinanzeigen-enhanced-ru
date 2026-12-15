@@ -1,0 +1,1 @@
+chrome.runtime.onMessage.addListener((e,t,o)=>{"/marketplace/create/item"===e.action?facebookAutofillItem.init():facebookAutofillItem.removeButtons()});

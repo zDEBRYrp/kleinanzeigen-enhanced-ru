@@ -1,0 +1,75 @@
+<div class="modal fade" id="calendarSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="calendarSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Настройки</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveCalendarSettings" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group settings-container">
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="showProcessedEventsInCalendar" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Показать прошлые объявления</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="showAllCalendarEvents" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Просмотреть все запланированные объявления за день</span>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex d-row only-premium">
+                        <button id="btnClearScheduledAds" type="button" class="btn btn-danger">
+                            Удалить все запланированные объявления
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex d-row only-premium">
+                        <button id="btnClearQueuedAds" type="button" class="btn btn-danger">
+                            <span class="badge badge-secondary" id="queuedAdsCounterBadge"></span>
+                            Удалить все запланированные объявления в очереди
+                        </button>
+                    </li>
+                    <li class="list-group-item only-premium">
+                        <div class="d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <button id="btnExportScheduledAds" type="button" class="btn btn-outline-secondary mr-3">
+                                    <i class="fa fa-download"></i> Экспорт запланированных объявлений
+                                </button>
+                                <button id="btnImportScheduledAds" type="button" class="btn btn-outline-secondary">
+                                    <i class="fa fa-upload"></i> Импортировать запланированные объявления
+                                </button>
+                                <input id="importScheduledAdsFile" type="file" accept=".json" class="d-none" />
+                            </div>
+                            <small class="text-muted">
+                                <i class="fa fa-info-circle"></i>
+                                <strong>Примечание:</strong> Запланированные объявления также автоматически активируются во время полного резервного копирования.
+                                экспортируются и импортируются в «Настройки → Резервное копирование».
+                                Эта функция позволяет только отдельный экспорт/импорт записей календаря.
+                            </small>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex d-row only-premium">
+                        <button id="btnExportMonitoringLog" type="button" class="btn btn-outline-info">
+                            <i class="bi bi-download mr-1"></i> Экспорт журнала мониторинга (для поддержки)
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

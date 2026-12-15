@@ -1,0 +1,267 @@
+<div id="home-value-root" class="ke-value-home">
+    <div class="ke-value-hero">
+        <div id="license-expiry" class="alert alert-danger ke-hidden mb-4" role="alert"></div>
+        <div class="ke-value-hero__top">
+            <div>
+                <span class="ke-value-eyebrow">Обзор вашей добавленной стоимости</span>
+                <h1 class="ke-value-title">Добро пожаловать обратно.</h1>
+                <p class="ke-value-subtitle mb-0">
+                    Что Classifieds-Enhanced сделал и подготовил для вас.
+                </p>
+            </div>
+            <div class="ke-value-hero__actions">
+                <button id="home-value-activate-license" type="button" class="btn btn-warning d-none">
+                    <i class="bi bi-box-arrow-in-right mr-1"></i> Активировать лицензию
+                </button>
+                <button id="home-value-start-onboarding" type="button" class="btn ke-value-hero__btn">
+                    <i class="bi bi-mortarboard mr-1"></i> Начало работы
+                </button>
+            </div>
+        </div>
+
+        <div class="ke-value-summary">
+            <div class="ke-value-summary__stat">
+                <div class="ke-value-summary__number" id="home-value-total-actions">0</div>
+                <div class="ke-value-summary__label" id="home-value-total-label">завершенные процессы</div>
+            </div>
+            <div class="ke-value-summary__divider" aria-hidden="true"></div>
+            <div class="ke-value-summary__stat">
+                <div class="ke-value-summary__number" id="home-value-time-saved">0 Мин.</div>
+                <div class="ke-value-summary__label" id="home-value-time-label">расчетная экономия времени</div>
+            </div>
+            <label class="ke-value-period ke-value-summary__period" for="home-value-period">
+                <i class="bi bi-calendar3"></i>
+                <span class="sr-only">период</span>
+                <select id="home-value-period">
+                    <option value="current_month">В этом месяце</option>
+                    <option value="last_month">В прошлом месяце</option>
+                    <option value="all_time">Весь период</option>
+                </select>
+                <i class="bi bi-chevron-down"></i>
+            </label>
+        </div>
+
+        <p id="home-value-summary-note" class="ke-value-summary-note d-none"></p>
+        <!-- Am Ende der Kopffläche: erscheint der Hinweis nach der Prüfung, springt oben nichts. -->
+        <section id="v6-beta-hint" class="ke-v6-beta-hint ke-hidden" aria-labelledby="v6-beta-hint-title">
+            <div class="ke-v6-beta-hint__text">
+                <span class="ke-value-eyebrow">Бета</span>
+                <h2 id="v6-beta-hint-title" class="ke-v6-beta-hint__title">Тестовая версия 6 как бета-версия</h2>
+                <p class="ke-v6-beta-hint__body">
+                    Имея лицензию, вы можете опробовать новую версию 6 в Chrome. Она бежит рядом
+                    эту версию, и ваша лицензия там уже действительна, во время бета-тестирования с облачным резервным копированием,
+                    Проверка рынка и поиск ордеров без дополнительной оплаты.
+                </p>
+            </div>
+            <div class="ke-v6-beta-hint__actions">
+                <a id="v6-beta-hint-open" class="btn btn-warning" target="_blank" rel="noopener">Подробнее о бета-версии</a>
+                <button id="v6-beta-hint-dismiss" type="button" class="btn ke-value-hero__btn">Скрывать</button>
+            </div>
+        </section>
+    </div>
+
+    <main class="ke-value-content">
+        <div id="home-value-error" class="alert alert-warning d-none" role="alert">
+            В данный момент не удалось загрузить личные ценности. Перезагрузите дашборд — ваши данные хранятся локально и не потеряются.
+        </div>
+
+        <div class="ke-value-layout">
+            <div class="ke-value-layout__main">
+                <div class="ke-value-section-head">
+                    <h2 class="h4 mb-0">Ваши результаты</h2>
+                    <small id="home-value-tracked-since" class="text-muted">Запись готовится...</small>
+                </div>
+
+                <section id="home-value-empty" class="ke-value-empty d-none">
+                    <p id="home-value-empty-text" class="mb-3">
+                        Ваши результаты появятся здесь, как только функция «Расширенные объявления» начнет работать для вас.
+                    </p>
+                    <div class="ke-value-empty__actions">
+                        <button id="home-value-empty-cta" type="button" class="btn btn-warning" data-cta="onboarding">
+                            <i class="bi bi-mortarboard mr-1"></i> Начать
+                        </button>
+                    </div>
+                </section>
+
+                <div id="home-value-metric-grid" class="ke-value-grid">
+                    <article class="ke-value-card ke-value-card--accent d-none" data-metric="extended">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-arrow-repeat"></i></span>
+                            <h3>Объявления продлены</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-extensions">0</div>
+                        <p id="home-value-extension-detail">Автоматически и вручную расширяемые объявления.</p>
+                    </article>
+
+                    <article class="ke-value-card d-none" data-metric="published">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-megaphone"></i></span>
+                            <h3>Объявления отправлены</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-publications">0</div>
+                        <p id="home-value-publication-detail">Подготовлены и утверждены объявления.</p>
+                    </article>
+
+                    <article class="ke-value-card d-none" data-metric="synced">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-arrow-left-right"></i></span>
+                            <h3>Синхронизировать изменения</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-sync">0</div>
+                        <p>Успешные обновления, паузы, реактивации и удаления.</p>
+                    </article>
+
+                    <article class="ke-value-card ke-value-card--quiet d-none" data-metric="inventory">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-archive"></i></span>
+                            <h3>Используемый инвентарь</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-inventory-actions">0</div>
+                        <p id="home-value-inventory-detail">Статьи сохраняются, открываются и редактируются.</p>
+                    </article>
+
+                    <article class="ke-value-card d-none" data-metric="messages">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-chat-dots"></i></span>
+                            <h3>Сообщения отправлены</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-messages">0</div>
+                        <p id="home-value-message-detail">Сообщения отправляются через панель управления и автоответчик.</p>
+                    </article>
+
+                    <article class="ke-value-card d-none" data-metric="search-results">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-search"></i></span>
+                            <h3>Новые результаты поиска</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-search-results">0</div>
+                        <p>Новые объявления, которые автоматически находят ваши активные поисковые запросы.</p>
+                    </article>
+
+                    <article class="ke-value-card d-none" data-metric="ai">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-stars"></i></span>
+                            <h3>Работает на базе ИИ</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-ai">0</div>
+                        <p>Процессы, в которых вам помог ИИ.</p>
+                    </article>
+
+                    <article class="ke-value-card d-none" data-metric="updated">
+                        <div class="ke-value-card__head">
+                            <span class="ke-value-card__icon"><i class="bi bi-pencil-square"></i></span>
+                            <h3>Объявления управляемы</h3>
+                        </div>
+                        <div class="ke-value-card__value" id="home-value-updates">0</div>
+                        <p id="home-value-update-detail">Редактирование и изменение статуса ваших объявлений.</p>
+                    </article>
+                </div>
+
+                <div id="home-value-metric-grid-more" class="ke-value-grid ke-value-grid--more d-none"></div>
+
+                <button id="home-value-metrics-toggle" type="button" class="btn btn-link ke-value-grid-toggle d-none">
+                    <i class="bi bi-chevron-down mr-1"></i> Посмотреть все мероприятия
+                </button>
+
+                <div id="home-value-columns" class="ke-value-columns">
+                    <section class="ke-value-panel">
+                        <div class="ke-value-panel__header">
+                            <div>
+                                <span class="ke-value-eyebrow text-warning">Classifieds as headquarters</span>
+                                <h2 class="h4 mb-0">Ваши самые важные пути</h2>
+                                <small class="text-muted">в выбранный период</small>
+                            </div>
+                            <i class="bi bi-diagram-3 ke-value-panel__header-icon"></i>
+                        </div>
+                        <div id="home-value-routes" class="ke-value-list">
+                            <p class="text-muted mb-0">За выбранный период трансферов еще нет.</p>
+                        </div>
+                    </section>
+
+                    <section class="ke-value-panel">
+                        <div class="ke-value-panel__header">
+                            <div>
+                                <span class="ke-value-eyebrow text-warning">Понятно</span>
+                                <h2 class="h4 mb-0">Недавняя деятельность</h2>
+                                <small class="text-muted">независимо от выбранного периода</small>
+                            </div>
+                            <i class="bi bi-activity ke-value-panel__header-icon"></i>
+                        </div>
+                        <div id="home-value-recent" class="ke-value-list">
+                            <p class="text-muted mb-0">Новые события теперь будут автоматически появляться здесь.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <aside class="ke-value-layout__side">
+                <div class="ke-value-layout__side-inner">
+                <div class="ke-value-section-head">
+                    <h2 class="h4 mb-0">Ресурсы с первого взгляда</h2>
+                    <small class="text-muted">Ваш аккаунт</small>
+                </div>
+
+                <section id="home-value-account" class="ke-value-panel ke-value-account">
+                    <div class="ke-value-account__grid">
+                        <div class="ke-value-account__item">
+                            <span class="ke-value-account__label">Инвентарь</span>
+                            <div class="ke-value-account__value">
+                                <strong id="home-value-account-inventory">0</strong>
+                                <span id="home-value-account-inventory-max">занято 0 мест</span>
+                            </div>
+                            <div class="ke-value-meter"><span id="home-value-account-inventory-meter"></span></div>
+                            <button id="home-value-account-upgrade" type="button" class="btn btn-warning btn-sm mt-3 d-none">
+                                Сделать обновление
+                            </button>
+                        </div>
+                        <div id="home-value-account-ai-item" class="ke-value-account__item d-none">
+                            <span class="ke-value-account__label">кредиты ИИ</span>
+                            <div class="ke-value-account__value">
+                                <strong id="home-value-account-ai">0</strong>
+                                <span id="home-value-account-ai-max">используется 0 в этом месяце</span>
+                            </div>
+                            <div class="ke-value-meter"><span id="home-value-account-ai-meter"></span></div>
+                        </div>
+                        <div id="home-value-account-quota-item" class="ke-value-account__item d-none">
+                            <span class="ke-value-account__label">
+                                Новые объявления в объявлениях
+                                <button type="button" id="home-value-account-quota-hint" class="ke-hint-button"
+                                    aria-label="Заявление об ограничении рекламы">
+                                    <i class="bi bi-question-circle"></i>
+                                </button>
+                            </span>
+                            <div class="ke-value-account__value">
+                                <strong id="home-value-account-quota">0</strong>
+                                <span id="home-value-account-quota-max">из 0 за последние 30 дней</span>
+                            </div>
+                            <div class="ke-value-meter"><span id="home-value-account-quota-meter"></span></div>
+                            <p id="home-value-account-quota-note" class="ke-value-account__note d-none"></p>
+                        </div>
+                        <div id="home-value-account-followers-item" class="ke-value-account__item d-none">
+                            <span class="ke-value-account__label">Followers on classified ads</span>
+                            <div class="ke-value-account__value">
+                                <strong id="home-value-account-followers">0</strong>
+                                <span id="home-value-account-followers-trend"></span>
+                            </div>
+                        </div>
+                        <div id="home-value-account-inquiries-item" class="ke-value-account__item d-none">
+                            <span class="ke-value-account__label">Новые запросы</span>
+                            <div class="ke-value-account__value">
+                                <strong id="home-value-account-inquiries">0</strong>
+                                <span>полученные разговоры · за последние 30 дней</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+            </aside>
+        </div>
+
+        <div class="ke-value-footnote">
+            <i class="bi bi-info-circle mr-2"></i>
+            Все значения записываются локально в расширении. Сэкономленное время является консервативной оценкой.
+            Если активирована настройка «Аналитика», переносятся только уменьшенные категории и количества рекламных акций.
+            <span class="ml-auto">Версия: <span id="tool-version-for-button"></span></span>
+        </div>
+    </main>
+</div>

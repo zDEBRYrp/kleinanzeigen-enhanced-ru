@@ -1,0 +1,28 @@
+<!-- Modal -->
+<div class="modal fade" id="savedSearchHistoryModal" tabindex="-1" role="dialog" aria-labelledby="savedSearchHistoryModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="savedSearchHistoryModalLabel">
+                    История уведомлений
+                </h3>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-link" id="clearHistoryBtn" title="Очистить историю">
+                        <i class="bi bi-trash2 text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Последние 30 уведомлений о заявках</p>
+
+                <div id="savedSearchHistoryContent">
+                    <!-- History wird hier eingefügt -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

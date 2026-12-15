@@ -1,0 +1,1 @@
+const CategoryConstants={JOB_CATEGORY_IDS:["109","117","247","123","125","107","105","110","114","111","118"],isJobCategory(t){return this.JOB_CATEGORY_IDS.includes(String(t))}};"undefined"!=typeof self&&(self.CategoryConstants=CategoryConstants);

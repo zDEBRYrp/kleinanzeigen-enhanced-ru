@@ -1,0 +1,146 @@
+console.log("Dashboard Ads Komponente - Mit Lösch-Funktionalität geladen");class DashboardAdsComponent{constructor(e,t,i=null){this.helper=e,this.templateManager=t,this.linkManager=i,this.ads=[],this.table=null,this.userId=null,this.paginationInfo=null,this.isPremium=!1,this.selectedAdIds=[],this.cacheKey="vinted_ads_cache",this.cacheTimeout=36e5,this.adsPerPage=96,this.bulkEditInProgress=!1,this.bulkEditCancelled=!1,this.loadPremiumStatus()}async loadPremiumStatus(){try{var e=await Storage.get("user.role");this.isPremium=!(!e||!e.premium),console.log("Vinted Ads - Premium Status:",this.isPremium)}catch(e){console.warn("Fehler beim Laden des Premium-Status:",e),this.isPremium=!1}}async loadData(e=!1){if(this._premiumLoaded||(await this.loadPremiumStatus(),this._premiumLoaded=!0),!this.userId){if(this.userId=this.helper.getCurrentVintedUserId(),!this.userId)return console.error("Konnte User-ID für Anzeigen nicht laden. Breche ab."),this.showError("Deine User-ID konnte nicht ermittelt werden. Anzeigen können nicht geladen werden."),this.ads=[],void(this.table&&this.table.updateData([]));console.log("User ID für Ads-Komponente:",this.userId)}this.linkManager&&!this.linkManager.initialized&&await this.linkManager.init();try{if(!e){var t=await this.getCachedAds();if(t)return console.log("Anzeigen aus Cache geladen"),this.processCachedData(t),void(this.table&&this.table.updateData(this.ads))}const{items:n=[],pagination:s=null}=await this.fetchAllAds();this.ads=n.map(e=>({...e,computed_status:this.computeAdStatus(e)})),this.paginationInfo=s,await this.cacheAds({ads:this.ads,pagination:this.paginationInfo,userId:this.userId,timestamp:Date.now()}),this.table&&this.table.updateData(this.ads);var i=this.paginationInfo?.loaded_pages?`in ${this.paginationInfo.loaded_pages} Seiten`:"";console.log((this.ads.length+" Vinted-Anzeigen geladen "+i).trim())}catch(e){console.error("Fehler beim Laden der Anzeigen:",e),this.ads=[],this.paginationInfo=null,this.table&&this.table.updateData([])}}async fetchAllAds(){var e=this.adsPerPage;let t=1;const i=[],n={per_page:e,loaded_pages:0,loaded_entries:0,total_pages:null,total_entries:null};for(;;){var s,a=`https://www.vinted.de/api/v2/wardrobe/${this.userId}/items?page=${t}&per_page=${e}&order=relevance`,r=await this.helper.apiRequest(a,{method:"GET",headers:{"x-money-object":"true"}});if(!r||!Array.isArray(r.items)||0===r.items.length)break;i.push(...r.items),n.loaded_pages=t,n.loaded_entries=i.length,r.pagination&&({total_pages:s,total_entries:a,per_page:l,time:d}=r.pagination,"number"==typeof s&&(n.total_pages=s),"number"==typeof a&&(n.total_entries=a),"number"==typeof l&&(n.per_page=l),void 0!==d&&(n.time=d));var l="number"==typeof n.total_pages,d="number"==typeof n.total_entries,l=l&&t>=n.total_pages,d=d&&i.length>=n.total_entries,r=r.items.length===n.per_page;if(l||d||!r)break;if(t++,50<t){console.warn("Pagination abgebrochen nach 50 Seiten, um Endlosschleifen zu vermeiden.");break}}return{items:i,pagination:n}}generateHTML(){return`
+            <div class="vinted-dashboard-ads">
+                <!-- Header -->
+                <div class="vd-component-header">
+                    <div class="vd-component-header-left">
+                        <div class="vd-ads-stats">
+                            <span id="ads-count">${this.ads.length}</span> Anzeigen gefunden
+                        </div>
+                    </div>
+                    <div class="vd-component-header-right">
+                        <button class="vd-btn vd-btn-primary" data-action="refresh-ads">
+                            Aktualisieren
+                        </button>
+                        <button class="vd-btn vd-btn-secondary" data-action="create-ad">
+                            Neue Anzeige
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bulk-Edit Toolbar (nur für Premium) -->
+                ${this.isPremium?`
+                <div class="vd-bulk-toolbar" id="vinted-bulk-toolbar" style="display: none;">
+                    <div class="vd-bulk-toolbar-left">
+                        <span class="vd-bulk-toolbar-count">
+                            <strong id="vinted-bulk-selected-count">0</strong> Anzeigen ausgewählt
+                        </span>
+                    </div>
+                    <div class="vd-bulk-toolbar-right">
+                        <button class="vd-btn vd-btn-primary vd-btn-sm" id="vinted-bulk-edit-price-btn" disabled>
+                            ${VintedIcons.sized("pencil-square")} Preis bearbeiten
+                        </button>
+                        <button class="vd-btn vd-btn-secondary vd-btn-sm" id="vinted-bulk-deselect-btn">
+                            Auswahl aufheben
+                        </button>
+                    </div>
+                </div>
+                `:""}
+
+                <!-- Ads Table Container -->
+                <div id="ads-table-container"></div>
+            </div>
+
+            <!-- Bulk-Edit Preis Modal -->
+            ${this.isPremium?this.generateBulkEditModal():""}
+        `}generateBulkEditModal(){return`
+            <div class="vd-modal-overlay" id="vinted-bulk-edit-overlay" style="display: none;">
+                <div class="vd-modal" id="vinted-bulk-edit-modal">
+                    <div class="vd-modal-header">
+                        <h3>Изменить цену</h3>
+                        <button class="vd-modal-close" id="vinted-bulk-edit-close">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="vd-modal-body">
+                        <p class="vd-modal-info">Изменить цену на <strong id="vinted-bulk-edit-count">0</strong> выбранные объявления.</p>
+
+                        <div class="vd-form-group">
+                            <label for="vinted-bulk-price-input">Новая цена</label>
+                            <input type="text" id="vinted-bulk-price-input" class="vd-form-input"
+                                   placeholder="например -5, +10%, 25.00" autocomplete="off">
+                            <div class="vd-form-help">
+                                <strong>Поддерживаемые форматы:</strong>
+                                <ul>
+                                    <li><code>25</code> — Установить цену 25,00 евро.</li>
+                                    <li><code>-5</code> — вычесть 5,00 евро из текущей цены</li>
+                                    <li><code>+5</code> — Добавьте 5,00 евро к текущей цене.</li>
+                                    <li><code>-10%</code> — Снизить цену на 10%</li>
+                                    <li><code>+10%</code> — Увеличить цену на 10%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vd-modal-footer">
+                        <button class="vd-btn vd-btn-secondary" id="vinted-bulk-edit-cancel">Отмена</button>
+                        <button class="vd-btn vd-btn-primary" id="vinted-bulk-edit-save">Обновить цены</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fortschritts-Overlay -->
+            <div class="vd-modal-overlay" id="vinted-bulk-progress-overlay" style="display: none;">
+                <div class="vd-modal vd-modal-sm">
+                    <div class="vd-modal-header">
+                        <h3>Цены обновляются...</h3>
+                    </div>
+                    <div class="vd-modal-body">
+                        <div class="vd-progress-bar-container">
+                            <div class="vd-progress-bar" id="vinted-bulk-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="vd-progress-text" id="vinted-bulk-progress-text">0 / 0 объявлений обновлено</p>
+                        <div class="vd-progress-details" id="vinted-bulk-progress-details"></div>
+                    </div>
+                    <div class="vd-modal-footer">
+                        <button class="vd-btn vd-btn-danger vd-btn-sm" id="vinted-bulk-progress-cancel">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        `}initEventListeners(e){this._headerClickHandler&&e.removeEventListener("click",this._headerClickHandler,!0),this._headerClickHandler=async e=>{const t=e.target.closest(".vd-component-header-right [data-action]");t&&(e=t.getAttribute("data-action"),await this.handleAction(e))},e.addEventListener("click",this._headerClickHandler,!0),this.initTable(),this.initBulkEditListeners()}initTable(){const e={tableId:"ads-table",containerId:"ads-table-container",type:"ads",data:this.ads,columns:[{key:"image",title:"Фото",type:"image",sortable:!1,searchable:!1,render:(e,t)=>this.renderAdImage(t)},{key:"title",title:"Название",sortable:!0,searchable:!0,render:(e,t)=>this.renderAdTitle(t)},{key:"computed_status",title:"Статус",sortable:!0,searchable:!1,filterable:!0,render:(e,t)=>this.renderStatus(t)},{key:"price.amount",title:"Цена",type:"currency",sortable:!0,searchable:!1,render:(e,t)=>this.renderPrice(t)},{key:"brand",title:"Бренд",sortable:!0,searchable:!0,filterable:!0},{key:"size",title:"Размер",sortable:!0,searchable:!0,filterable:!0},{key:"view_count",title:"Просмотры",sortable:!0,searchable:!1,render:e=>(e||0).toLocaleString()},{key:"favourite_count",title:"Избранное",sortable:!0,searchable:!1,render:e=>(e||0).toLocaleString()}],features:{search:!0,filter:!0,sort:!0,pagination:!0,actions:!0,selection:this.isPremium},pagination:{enabled:!0,perPage:20,showInfo:!0},callbacks:{onRowClick:e=>this.handleRowClick(e),onAction:(e,t,i)=>this.handleAdAction(e,t,i),onSelectionChange:e=>this.onSelectionChange(e),getRowClass:e=>this.getAdRowClass(e)},actions:[{key:"save-template",icon:VintedIcons.sized("box-seam"),title:"Добавить в инвентарь",label:"Инвентаризация"},{key:"view",icon:VintedIcons.sized("eye"),title:"Открыть объявление",label:"Открыть"},{key:"edit",icon:VintedIcons.sized("pencil-square"),title:"Редактировать объявление",label:"Редактировать",disabled:e=>!e.can_edit},{key:"delete",icon:VintedIcons.sized("trash2"),title:"Удалить объявление",label:"Удалить",disabled:e=>!this.canDeleteAd(e),className:"vke-action-delete"}],linkManager:this.linkManager,helper:this.helper};this.linkManager&&e.columns.splice(-2,0,{key:"linkStatus",title:"Статус",sortable:!1,searchable:!1,filterable:!1,className:"vke-link-cell",render:(e,t)=>this.renderSimpleLinkStatus(t)}),this.table=new VintedTable(e)}canDeleteAd(e){return"draft"===e.computed_status||e.is_draft,!0}renderAdImage(e){e=e.photos&&0<e.photos.length?e.photos.find(e=>e.is_main)||e.photos[0]:null;return e?`<img src="${e.thumbnails?.[1]?.url||e.url}" alt="Anzeigenbild" class="vke-thumbnail" loading="lazy">`:'<div class="vke-no-image-icon">📷</div>'}renderAdTitle(e){var t=e.title||"Ohne Titel";return`
+        <a href="${this.getAdUrl(e)}" target="_blank" style="text-decoration: none; color: inherit;" 
+           title="${this.escapeHtml(t)}">
+            ${this.escapeHtml(t)}
+        </a>
+    `}renderStatus(e){var t=this.getStatusInfo(e.computed_status);return`<span class="vke-status-badge vke-status-${e.computed_status}">${t.label}</span>`}renderPrice(e){return e.price?e.price.amount+" €":"Kostenlos"}renderSimpleLinkStatus(e){return this.linkManager?this.linkManager.getLinkInfoForAd(e.id).hasTemplate?`
+                <span class="vke-simple-status vke-status-linked" title="Это объявление сохранено как позиция в инвентаре.">
+                    📄 Im Inventar gespeichert
+                </span>
+            `:`
+                <span class="vke-simple-status vke-status-not-linked" title="Это объявление еще не сохранено в инвентаре.">
+                    📦 Nur als Anzeige
+                </span>
+            `:'<span class="vke-simple-status">Неизвестно</span>'}getAdRowClass(e){const t=["data-status-"+e.computed_status];return this.linkManager&&(e=this.linkManager.getLinkInfoForAd(e.id),t.push("data-link-status-"+e.status)),t.join(" ")}async handleAdAction(t,e,i){if(console.log("handleAdAction aufgerufen:",{action:t,ad:e?.id||"undefined",hasButton:!!i}),!e||!e.id)return console.error("Ad-Objekt oder Ad-ID fehlt:",e),void this.showError("Anzeigen-Daten nicht verfügbar");try{switch(t){case"edit":this.editAd(e);break;case"save-template":await this.saveAsTemplate(e,i);break;case"view":var n=this.getAdUrl(e);console.log("Öffne Anzeige:",n),window.open(n,"_blank");break;case"delete":await this.deleteAd(e,i)}}catch(e){console.error(`Fehler bei Ad-Aktion ${t}:`,e),this.showError(`Fehler bei ${t}: `+e.message)}}async deleteAd(i,n){try{var s="draft"===i.computed_status||i.is_draft,a=s?"Entwurf":"Anzeige";if(!(await Swal.fire({title:a+" löschen?",html:`
+                    <div style="text-align: left; margin-bottom: 20px;">
+                        <strong>Название:</strong> ${this.escapeHtml(i.title)}<br>
+                        <strong>Статус:</strong> ${this.getStatusInfo(i.computed_status).label}<br>
+                        <strong>Цена:</strong> ${this.renderPrice(i)}
+                    </div>
+                    <div style="background: #fee; padding: 15px; border-radius: 8px; border-left: 4px solid #dc3545;">
+                        <strong>⚠️Внимание:</strong> Diese Aktion kann nicht rückgängig gemacht werden!
+                    </div>
+                `,icon:"warning",showCancelButton:!0,confirmButtonText:`Ja, ${a} löschen`,cancelButtonText:"Отмена",confirmButtonColor:"#dc3545",cancelButtonColor:"#6b7280",reverseButtons:!0})).isConfirmed)return void console.log("Löschung abgebrochen");this.showButtonLoading(n,VintedIcons.sized("trash2"));let e,t;t=s?(e="https://www.vinted.de/api/v2/item_upload/drafts/"+i.id,"DELETE"):(e=`https://www.vinted.de/api/v2/items/${i.id}/delete`,"POST"),console.log(`Lösche ${a}:`,{id:i.id,url:e,method:t});var r=await this.helper.apiRequest(e,{method:t,headers:{accept:"application/json, text/plain, */*","x-anon-id":this.generateAnonId()}});if(console.log(`✅ ${a} erfolgreich gelöscht:`,r),VintedAnalytics.track(s?"draft_deleted":"ad_deleted","vinted-ads","delete"),s||this.recordValueMetric({type:"listing_lifecycle",stage:"completed",source:"vinted",target:"vinted",mode:"manual",publicationState:"deleted",quantity:1}),this.linkManager)try{var l=await this.linkManager.removeLinksForAd(i.id);0<l&&console.log(`✅ ${l} Links für Anzeige ${i.id} entfernt`)}catch(e){console.warn("Link-Bereinigung fehlgeschlagen:",e)}await this.refreshTable(),window.VintedEnhanced?.updateTemplateCount&&await window.VintedEnhanced.updateTemplateCount(),this.showSuccess(a+` "${i.title}" wurde erfolgreich gelöscht`)}catch(e){console.error("Fehler beim Löschen der Anzeige:",e),"function"==typeof trackCoreFailure&&trackCoreFailure({type:"listing_lifecycle",reason:e||"unknown",source:"vinted",target:"vinted"});let t="Fehler beim Löschen";e.message.includes("401")||e.message.includes("403")?t="Keine Berechtigung zum Löschen":e.message.includes("404")?t="Anzeige nicht gefunden":e.message.includes("500")&&(t="Server-Fehler bei Vinted"),this.showError(t)}finally{this.hideButtonLoading(n,VintedIcons.sized("trash2"))}}getAdUrl(e){return"draft"===e.computed_status||e.is_draft?`https://www.vinted.de/items/${e.id}/edit`:e.url||"https://www.vinted.de/items/"+e.id}async handleAction(t){try{switch(t){case"refresh-ads":await this.refreshAds();break;case"create-ad":window.open("https://www.vinted.de/items/new","_blank")}}catch(e){console.error(`Fehler bei Aktion ${t}:`,e),this.showError(`Fehler bei ${t}: `+e.message)}}handleRowClick(e){console.log("Anzeige angeklickt:",e.title)}editAd(e){e=`https://www.vinted.de/items/${e.id}/edit`;window.open(e,"_blank")}recordValueMetric(e){try{chrome.runtime.sendMessage({action:"recordValueMetric",event:e}).catch(e=>console.warn("[Vinted Dashboard] Messereignis wurde verworfen:",e))}catch(e){console.warn("[Vinted Dashboard] Messereignis wurde verworfen:",e)}}async saveAsTemplate(t,i){console.log("saveAsTemplate aufgerufen:",{adId:t?.id,adTitle:t?.title});try{if(!t||!t.id)throw new Error("Anzeigen-Objekt oder ID fehlt");this.showButtonLoading(i);let e=null;try{var n="https://www.vinted.de/api/v2/item_upload/items/"+t.id,s=await this.helper.apiRequest(n);e=s?.item||null,console.log("Detaildaten geladen:",!!e)}catch(e){console.warn("Detaildaten konnten nicht geladen werden:",e)}var a=this.templateManager.createTemplateFromAd(t,e),r=await this.templateManager.saveTemplate(a,{askBeforeOverwrite:!0,checkSimilarity:!0});if(r){if(console.log("Template erfolgreich erstellt:",r.id),VintedAnalytics.track("ad_saved_as_template","vinted-ads","save"),this.linkManager)try{await this.linkManager.createAdToTemplateLink(t.id,r.id,t,r),console.log(`✅ Link erstellt zwischen Ad ${t.id} und Template `+r.id)}catch(e){console.warn("Link konnte nicht erstellt werden:",e)}const d=window.VintedEnhanced?.getDashboard()?.components?.templates;d&&(await d.loadData(),d.updateStats()),this.showSuccess(`Anzeige "${t.title}" erfolgreich im Inventar gespeichert!`),this.recordValueMetric({type:"inventory_action",stage:"saved",source:"vinted",target:"inventory",mode:"vinted_dashboard",quantity:1}),await this.refreshTable(),window.VintedEnhanced?.updateTemplateCount&&await window.VintedEnhanced.updateTemplateCount()}}catch(e){var l;console.error("Fehler beim Speichern als Artikel:",e),e.message.includes("abgebrochen")||(this.showError("Fehler beim Speichern im Inventar"),"function"==typeof trackCoreFailure&&(l=/Speichern der Templates|Storage-Schreibvorgang/i.test(e.message||""),trackCoreFailure({type:"inventory_action",reason:l?"storage_write":e,source:"vinted",target:"inventory"})))}finally{this.hideButtonLoading(i,VintedIcons.sized("box-seam"))}}async getCachedAds(){try{var e=await Storage.get(this.cacheKey);return e&&e.timestamp&&e.userId?Date.now()-e.timestamp>this.cacheTimeout||e.userId!==this.userId?(await Storage.remove(this.cacheKey),null):e:null}catch(e){return console.error("Fehler beim Laden des Cache:",e),null}}async cacheAds(e){try{await Storage.set(this.cacheKey,e)}catch(e){console.error("Fehler beim Speichern im Cache:",e)}}processCachedData(e){this.paginationInfo=e.pagination||null,this.ads=e.ads.map(e=>({...e,computed_status:this.computeAdStatus(e)}))}computeAdStatus(e){return e.is_draft?"draft":e.is_closed?"closed":e.is_reserved?"reserved":e.is_hidden||e.is_hidden_with_item_restrictions?"hidden":"active"}getStatusInfo(e){return{active:{label:"Активный",class:"success"},draft:{label:"Черновик",class:"draft"},hidden:{label:"Скрытый",class:"hidden"},closed:{label:"Закрыто",class:"closed"},reserved:{label:"Зарезервировано",class:"reserved"}}[e]||{label:"Неизвестно",class:"unknown"}}async refreshAds(){await this.loadData(!0),this.updateStats(),this.showSuccess("Anzeigen erfolgreich aktualisiert")}async refreshTable(){this.table&&(await this.loadData(!0),this.table.refresh())}updateStats(){const e=document.getElementById("ads-count");e&&(e.textContent=this.ads.length)}generateAnonId(){return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(e){var t=16*Math.random()|0;const i="x"==e?t:3&t|8;return i.toString(16)})}escapeHtml(e){if(!e)return"";const t=document.createElement("div");return t.textContent=e,t.innerHTML}formatDate(e){return e?new Date(e).toLocaleDateString("de-DE",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"Unbekannt"}showButtonLoading(e,t){e&&t&&(e.disabled=!0,e.innerHTML=t,e.style.opacity="0.7")}hideButtonLoading(e,t){e&&t&&(e.disabled=!1,e.innerHTML=t,e.style.opacity="1")}showSuccess(e){this.helper.showToast(e,"success")}showError(e){this.helper.showToast(e,"error")}initBulkEditListeners(){if(this.isPremium){const e=document.getElementById("vinted-bulk-edit-price-btn");e&&e.addEventListener("click",()=>this.openBulkEditModal());const t=document.getElementById("vinted-bulk-deselect-btn");t&&t.addEventListener("click",()=>this.deselectAll());const i=document.getElementById("vinted-bulk-edit-close");i&&i.addEventListener("click",()=>this.closeBulkEditModal());const n=document.getElementById("vinted-bulk-edit-cancel");n&&n.addEventListener("click",()=>this.closeBulkEditModal());const s=document.getElementById("vinted-bulk-edit-save");s&&s.addEventListener("click",()=>this.executeBulkPriceEdit());const a=document.getElementById("vinted-bulk-edit-overlay");a&&a.addEventListener("click",e=>{e.target===a&&this.closeBulkEditModal()});const r=document.getElementById("vinted-bulk-progress-cancel");r&&r.addEventListener("click",()=>{this.bulkEditCancelled=!0});const l=document.getElementById("vinted-bulk-price-input");l&&l.addEventListener("keydown",e=>{"Enter"===e.key&&(e.preventDefault(),this.executeBulkPriceEdit())})}}onSelectionChange(e){e=(this.selectedAdIds=e).length;const t=document.getElementById("vinted-bulk-toolbar"),i=document.getElementById("vinted-bulk-selected-count"),n=document.getElementById("vinted-bulk-edit-price-btn");t&&(t.style.display=0<e?"flex":"none"),i&&(i.textContent=e),n&&(n.disabled=0===e)}deselectAll(){this.table&&this.table.selectAll(!1),this.selectedAdIds=[],this.onSelectionChange([])}openBulkEditModal(){const e=document.getElementById("vinted-bulk-edit-overlay"),t=document.getElementById("vinted-bulk-edit-count"),i=document.getElementById("vinted-bulk-price-input");e&&(e.style.display="flex"),t&&(t.textContent=this.selectedAdIds.length),i&&(i.value="",setTimeout(()=>i.focus(),100))}closeBulkEditModal(){const e=document.getElementById("vinted-bulk-edit-overlay");e&&(e.style.display="none")}parsePrice(e,t){if(!e||""===e.trim())return null;const i=e.trim();e=parseFloat(t)||0;if(i.endsWith("%")){t=i.slice(0,-1),t=parseFloat(t);return isNaN(t)?null:i.startsWith("-")?Math.round(100*(e-e*Math.abs(t)/100))/100:Math.round(100*(e+e*Math.abs(t)/100))/100}if(i.startsWith("-")||i.startsWith("+")){var n=parseFloat(i);return isNaN(n)?null:Math.round(100*(e+n))/100}n=parseFloat(i);return isNaN(n)?null:Math.round(100*n)/100}buildColorIds(e){if(Array.isArray(e.color_ids)&&0<e.color_ids.length)return e.color_ids;const t=[];return e.color1_id&&t.push(e.color1_id),e.color2_id&&t.push(e.color2_id),0===t.length&&Array.isArray(e.colors)?e.colors.map(e=>e.id).filter(Boolean):t}async executeBulkPriceEdit(){const e=document.getElementById("vinted-bulk-price-input"),s=e?e.value.trim():"";if(s)if(null!==this.parsePrice(s,100)){const c=this.selectedAdIds.map(t=>this.ads.find(e=>String(e.id)===String(t))).filter(e=>e&&"active"===e.computed_status);if(0!==c.length){var t=c.slice(0,5).map(e=>{const t=parseFloat(e.price?.amount)||0,i=this.parsePrice(s,t);return`<tr>
+                <td style="padding: 4px 8px;">${this.escapeHtml(e.title?.substring(0,40))}${40<e.title?.length?"...":""}</td>
+                <td style="padding: 4px 8px; text-align: right;">${t.toFixed(2)} €</td>
+                <td style="padding: 4px 8px; text-align: right; font-weight: 600; color: ${i<t?"#ef4444":i>t?"#10b981":"inherit"};">${i.toFixed(2)} €</td>
+            </tr>`}).join(""),a=5<c.length?`<p style="margin-top: 8px; color: #64748b;">... und ${c.length-5} weitere Anzeigen</p>`:"";if((await Swal.fire({title:"Обновить цены?",html:`
+                <div style="text-align: left;">
+                    <p>Изменение цены <strong>${this.escapeHtml(s)}</strong> auf <strong>${c.length}</strong> Применить рекламу:</p>
+                    <table style="width: 100%; font-size: 13px; margin-top: 12px; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <th style="padding: 4px 8px; text-align: left;">Название</th>
+                                <th style="padding: 4px 8px; text-align: right;">В настоящее время</th>
+                                <th style="padding: 4px 8px; text-align: right;">Neu</th>
+                            </tr>
+                        </thead>
+                        <tbody>${t}</tbody>
+                    </table>
+                    ${a}
+                </div>
+            `,icon:"question",showCancelButton:!0,confirmButtonText:"Да, обновить цены",cancelButtonText:"Отмена",confirmButtonColor:"#ffc107",cancelButtonColor:"#6b7280",reverseButtons:!0})).isConfirmed){this.closeBulkEditModal(),this.showBulkProgress(c.length),this.bulkEditInProgress=!0,this.bulkEditCancelled=!1;let t=0,i=0,n=0;const u=[];for(let e=0;e<c.length;e++){if(this.bulkEditCancelled){console.log("Bulk-Edit wurde abgebrochen");break}const h=c[e];var r=parseFloat(h.price?.amount)||0,l=this.parsePrice(s,r);if(l<.5)u.push({ad:h,error:"Цена ниже 0,50 €."}),n++,this.updateBulkProgress(e+1,c.length,t,n);else if(l!==r){try{var d=await this.helper.apiRequest("https://www.vinted.de/api/v2/item_upload/items/"+h.id,{method:"GET",headers:{"x-money-object":"true"}});const g=d?.item||d,p={item:{id:g.id,currency:g.price?.currency_code||g.currency||"EUR",temp_uuid:g.temp_uuid||this.generateAnonId(),title:g.title,description:g.description||"",brand_id:g.brand_dto?.id||g.brand_id||null,brand:g.brand_dto?.title||g.brand||"",size_id:g.size_id||null,catalog_id:g.catalog_id||null,isbn:g.isbn||null,is_unisex:g.is_unisex||!1,status_id:g.status_id||g.status,video_game_rating_id:g.video_game_rating_id||null,price:l,package_size_id:g.package_size_id||null,shipment_prices:g.shipment_prices||{domestic:null,international:null},color_ids:this.buildColorIds(g),assigned_photos:g.photos?g.photos.map(e=>({id:e.id,orientation:e.orientation||0})):[],measurement_length:g.measurement_length||null,measurement_width:g.measurement_width||null,item_attributes:g.item_attributes||[],manufacturer:g.manufacturer||null,manufacturer_labelling:g.manufacturer_labelling||null,model:g.model||null},feedback_id:null,push_up:!1,parcel:null,upload_session_id:g.temp_uuid||this.generateAnonId()};await new Promise((t,i)=>{chrome.runtime.sendMessage({action:"updateVintedItem",itemId:h.id,updateData:p},e=>{chrome.runtime.lastError?i(new Error(chrome.runtime.lastError.message)):e&&e.success?t(e.data):i(new Error(e?.error||"Unbekannter Fehler"))})}),t++,i++,console.log(`Preis für "${h.title}" aktualisiert: ${r} → `+l);var o=this.ads.findIndex(e=>String(e.id)===String(h.id));-1!==o&&this.ads[o].price&&(this.ads[o].price.amount=String(l))}catch(e){console.error(`Fehler bei "${h.title}":`,e),u.push({ad:h,error:e.message}),n++}this.updateBulkProgress(e+1,c.length,t,n),e<c.length-1&&!this.bulkEditCancelled&&await this.helper.delay(1500)}else t++,this.updateBulkProgress(e+1,c.length,t,n)}this.bulkEditInProgress=!1,this.hideBulkProgress(),0<i&&(VintedAnalytics.track("bulk_price_edit","vinted-ads","bulk_edit",i),this.recordValueMetric({type:"listing_update",stage:"completed",source:"vinted",target:"vinted",mode:"bulk",publicationState:"updated",quantity:i})),0<n&&"function"==typeof trackCoreFailure&&trackCoreFailure({type:"listing_update",reason:"unknown",source:"vinted",target:"vinted",quantity:n}),this.bulkEditCancelled?this.showSuccess(`Abgebrochen. ${t} von ${c.length} Anzeigen wurden aktualisiert.`):0<n?(a=u.slice(0,3).map(e=>`- ${e.ad.title?.substring(0,30)}: `+e.error).join("\n"),Swal.fire({icon:"warning",title:"Частично успешно",html:`<p><strong>${t}</strong> von ${c.length} Anzeigen aktualisiert.</p>
+                       <p style="color: #ef4444;">${n} Fehler aufgetreten.</p>
+                       <pre style="font-size: 12px; text-align: left; margin-top: 8px;">${this.escapeHtml(a)}</pre>`,confirmButtonColor:"#ffc107"})):this.showSuccess(`Alle ${t} Preise erfolgreich aktualisiert!`),this.table&&this.table.updateData(this.ads),await Storage.remove(this.cacheKey),this.deselectAll()}}else this.showError("Keine aktiven Anzeigen in der Auswahl. Nur aktive Anzeigen können bearbeitet werden.")}else this.showError("Ungültiges Preis-Format. Verwende z.B. -5, +10%, oder 25.00");else this.showError("Bitte gib einen Preis-Wert ein.")}showBulkProgress(e){const t=document.getElementById("vinted-bulk-progress-overlay");t&&(t.style.display="flex"),this.updateBulkProgress(0,e,0,0)}updateBulkProgress(e,t,i,n){const s=document.getElementById("vinted-bulk-progress-bar"),a=document.getElementById("vinted-bulk-progress-text"),r=document.getElementById("vinted-bulk-progress-details");var l=0<t?Math.round(e/t*100):0;s&&(s.style.width=l+"%"),a&&(a.textContent=e+` / ${t} Anzeigen verarbeitet`),r&&(r.innerHTML=`
+                <span style="color: var(--vd-success);">${i} erfolgreich</span>
+                ${0<n?`<span style="color: var(--vd-error); margin-left: 12px;">${n} fehlgeschlagen</span>`:""}
+            `)}hideBulkProgress(){const e=document.getElementById("vinted-bulk-progress-overlay");e&&(e.style.display="none")}destroy(){this._headerClickHandler=null,this.table&&(this.table.destroy(),this.table=null)}}

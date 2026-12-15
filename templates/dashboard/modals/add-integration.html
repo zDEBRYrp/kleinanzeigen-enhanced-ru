@@ -1,0 +1,88 @@
+<div class="modal fade" id="addIntegrationSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="addIntegrationSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Ссылка на продукт</h3>
+                <div>
+                    <button class="btn btn-link" id="saveProductConnection">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="loadingIndicator" class="text-center d-none">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Загрузка...</span>
+                    </div>
+                </div>
+                <form id="productForm">
+                    <!-- Neuer Switch для Import-Typ -->
+                    <div class="mb-4">
+                        <ul class="list-group settings-container">
+                            <li class="list-group-item">
+                                <label class="switch ">
+                                    <input id="importAsTemplate" type="checkbox" class="success" />
+                                    <span class="slider round"></span>
+                                </label>
+                                <span class="d-flex align-items-center ml-2">Импортируйте продукты в инвентарь как предметы.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>1. Интерфейс</h5>
+                        <div class="form-group">
+                            <select class="form-control" id="interface" required>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>2. Продукт</h5>
+                        <div class="form-group d-none" id="productNameGroup">
+                            <select class="form-control" id="productName" data-live-search="true" required>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>3. Основные предметы</h5>
+                        <div class="form-group d-none" id="importTemplateGroup">
+                            <select class="form-control" id="importTemplate" data-live-search="true" required>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>4. Поля для синхронизации</h5>
+                        <div class="form-group d-none" id="fieldsGroup">
+                            <select class="form-control" id="fields" multiple required>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stock Action wird nur angezeigt, wenn nicht als Artikel importiert wird -->
+                    <div class="mb-4" id="stockActionContainer">
+                        <h5>5. Действие на уровне запаса 0.</h5>
+                        <div class="form-group d-none" id="stockOptionGroup">
+                            <select class="form-control" id="stockAction" required>
+                                <option value="" disabled selected>Что делать, если сток = 0?</option>
+                                <option value="ignore">Игнорировать инвентарь (всегда синхронизировать)</option>
+                                <option value="pauseAd">Приостановить рекламу</option>
+                                <option value="deleteAd">Удалить объявление (если есть)</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

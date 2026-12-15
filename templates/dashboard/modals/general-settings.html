@@ -1,0 +1,1344 @@
+<style>
+    #generalSettingsModal .nav-tabs .nav-link {
+        color: #6c757d;
+        border-color: #dee2e6 #dee2e6 #fff;
+    }
+
+    #generalSettingsModal .nav-tabs .nav-link:hover {
+        color: #495057;
+    }
+
+    #generalSettingsModal .nav-tabs .nav-link.active {
+        color: #495057;
+        background-color: #ffc107;
+        border-color: #dee2e6 #dee2e6 #ffc107;
+    }
+
+    /* clasify Card */
+    #generalSettingsModal {
+        --clasify-pink: #ff2e7c;
+        --clasify-brown: #2e021d;
+        --clasify-cold-grey: #464f5e;
+        --clasify-beige: #f2e3da;
+        --clasify-magnolia: #f8eefa;
+    }
+
+    #generalSettingsModal .clasify-card {
+        border: 1px solid rgba(46, 2, 29, 0.08);
+        border-radius: 28px;
+        overflow: hidden;
+        background: linear-gradient(145deg, rgba(248, 238, 250, 0.98), rgba(242, 227, 218, 0.92));
+        box-shadow: 0 24px 48px rgba(46, 2, 29, 0.16);
+    }
+
+    #generalSettingsModal .clasify-card-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+    }
+
+    #generalSettingsModal .clasify-card-hero {
+        padding: 24px 32px 26px;
+        background:
+            radial-gradient(circle at top right, rgba(255, 46, 124, 0.2), transparent 35%),
+            linear-gradient(145deg, #420a2b 0%, var(--clasify-brown) 70%);
+        color: #fff;
+    }
+
+    #generalSettingsModal .clasify-card-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    #generalSettingsModal .clasify-logo-block {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 16px;
+    }
+
+    #generalSettingsModal .clasify-logo-chip {
+        width: 62px;
+        height: 62px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        flex-shrink: 0;
+    }
+
+    #generalSettingsModal .clasify-logo {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    #generalSettingsModal .clasify-card-title {
+        margin-bottom: 6px;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+    }
+
+    #generalSettingsModal .clasify-card-copy {
+        max-width: 340px;
+        margin-bottom: 0;
+        line-height: 1.5;
+        color: rgba(248, 238, 250, 0.86);
+    }
+
+    #generalSettingsModal .clasify-card-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    #generalSettingsModal .clasify-card-content {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 18px;
+        padding: 24px 32px 32px;
+    }
+
+    #generalSettingsModal .clasify-state {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: 100%;
+    }
+
+    #generalSettingsModal .clasify-card-panel {
+        padding: 20px 22px;
+        border-radius: 22px;
+        border: 1px solid rgba(46, 2, 29, 0.08);
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: 0 12px 24px rgba(46, 2, 29, 0.06);
+    }
+
+    #generalSettingsModal .clasify-card-panel--connected {
+        background: rgba(255, 255, 255, 0.88);
+    }
+
+    #generalSettingsModal .clasify-card-panel--action {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 238, 250, 0.8));
+    }
+
+    #generalSettingsModal .clasify-card-panel-title {
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--clasify-brown);
+    }
+
+    #generalSettingsModal .clasify-card-panel-text {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: var(--clasify-cold-grey);
+    }
+
+    #generalSettingsModal .clasify-card-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    #generalSettingsModal .clasify-card-highlight {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 46, 124, 0.1);
+        color: var(--clasify-brown);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    #generalSettingsModal .clasify-card-highlight--quiet {
+        background: rgba(46, 2, 29, 0.07);
+    }
+
+    #generalSettingsModal .clasify-sync-status {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: var(--clasify-brown);
+        margin-bottom: 12px;
+    }
+
+    #generalSettingsModal .clasify-sync-status--success {
+        background: rgba(40, 167, 69, 0.1);
+    }
+
+    #generalSettingsModal .clasify-sync-status--warning {
+        background: rgba(255, 193, 7, 0.15);
+    }
+
+    #generalSettingsModal .clasify-sync-status i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    #generalSettingsModal .clasify-status-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+    }
+
+    #generalSettingsModal .clasify-status-copy {
+        min-width: 0;
+    }
+
+    #generalSettingsModal .clasify-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(40, 167, 69, 0.12);
+        color: #1c8c4a;
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    #generalSettingsModal .clasify-status-email {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 14px;
+    }
+
+    #generalSettingsModal .clasify-status-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(70, 79, 94, 0.78);
+    }
+
+    #generalSettingsModal #clasifyUserEmail {
+        display: block;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--clasify-brown);
+        word-break: break-word;
+    }
+
+    #generalSettingsModal .btn-clasify,
+    #generalSettingsModal .btn-clasify-sync,
+    #generalSettingsModal .btn-clasify-secondary {
+        border-radius: 999px;
+        padding: 0.9rem 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    #generalSettingsModal .btn-clasify {
+        background-color: var(--clasify-pink);
+        border-color: var(--clasify-pink);
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(255, 46, 124, 0.26);
+    }
+
+    #generalSettingsModal .btn-clasify:hover {
+        background-color: #eb286f;
+        border-color: #eb286f;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    #generalSettingsModal .btn-clasify-sync {
+        background-color: var(--clasify-brown);
+        border-color: var(--clasify-brown);
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(46, 2, 29, 0.18);
+    }
+
+    #generalSettingsModal .btn-clasify-sync:hover {
+        background-color: #46082e;
+        border-color: #46082e;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    #generalSettingsModal .btn-clasify-secondary {
+        padding: 0.7rem 1.15rem;
+        border: 1px solid rgba(46, 2, 29, 0.14);
+        background: rgba(255, 255, 255, 0.84);
+        color: var(--clasify-brown);
+        white-space: nowrap;
+    }
+
+    #generalSettingsModal .btn-clasify-secondary:hover {
+        border-color: rgba(46, 2, 29, 0.24);
+        background: #fff;
+        color: var(--clasify-brown);
+        transform: translateY(-1px);
+    }
+
+    #generalSettingsModal .btn-clasify:disabled,
+    #generalSettingsModal .btn-clasify-sync:disabled,
+    #generalSettingsModal .btn-clasify-secondary:disabled {
+        opacity: 0.72;
+        box-shadow: none;
+        transform: none;
+    }
+
+    @media (max-width: 991.98px) {
+        #generalSettingsModal .clasify-card-hero {
+            padding: 22px 24px 22px;
+        }
+
+        #generalSettingsModal .clasify-card-content {
+            padding: 22px 24px 24px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        #generalSettingsModal .clasify-card-head,
+        #generalSettingsModal .clasify-status-row {
+            flex-direction: column;
+        }
+
+        #generalSettingsModal .clasify-card-badge,
+        #generalSettingsModal .btn-clasify-secondary {
+            width: 100%;
+        }
+
+        #generalSettingsModal .clasify-card-title {
+            font-size: 1.7rem;
+        }
+    }
+</style>
+
+<div class="modal fade" id="generalSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="generalSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xxl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="KEG" class="modal-title">Настройки</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveGeneralSettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="aiServiceKey">Ключ сервиса ИИ</label>
+                    <div class="input-group">
+                        <input id="aiServiceKey" type="password" class="form-control" autocomplete="off">
+                        <div class="input-group-append"><button id="saveAiServiceKey" type="button" class="btn btn-secondary">Сохранить ключ</button></div>
+                    </div>
+                    <small class="form-text text-muted">Нужен для функций внешнего сервиса ИИ. Сохраните пустое поле, чтобы удалить ключ.</small>
+                </div>
+                <div class="container">
+                    <!-- Tab Navigation -->
+                    <ul class="nav nav-tabs mb-4" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active text-dark" data-toggle="tab" href="#general-tab" role="tab">
+                                <i class="bi bi-gear mr-2"></i>В целом
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#profile-tab" role="tab">
+                                <i class="bi bi-person mr-2"></i>Профиль
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#platform-tab" role="tab">
+                                <i class="bi bi-globe mr-2"></i>Платформы
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#backup-tab" role="tab">
+                                <i class="bi bi-shield-check mr-2"></i>Резервное копирование
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#advanced-tab" role="tab">
+                                <i class="bi bi-sliders mr-2"></i>Расширенный
+                            </a>
+                        </li>
+                        <li class="nav-item d-none" id="kega-tab-nav">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#kega-tab" role="tab">
+                                <i class="bi bi-code-square mr-2"></i>КЕГА
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Allgemein Tab -->
+                        <div class="tab-pane fade show active" id="general-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <!-- Kleinanzeigen Einstellungen -->
+                                    <div class="card mb-4">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-search mr-2"></i>
+                                                Настройки объявлений
+                                            </h2>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">Результаты поиска</h3>
+                                                        <ul class="list-group settings-container">
+                                                            <!-- `checked` als Vorgabe: der Schlüssel fehlt bei Bestandsnutzern, ohne Attribut würde
+                                                                 das erste Speichern die Badges abschalten -->
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="ShowAdAgeInList" type="checkbox"
+                                                                        class="success" checked />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex align-items-center ml-2">возраст
+                                                                    Показать объявление (Новое/Дни)</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="ShowPriceHistoryInList" type="checkbox"
+                                                                        class="success" checked />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex align-items-center ml-2">Изменение цены
+                                                                    с момента вашего последнего визита</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="NewTabInList" type="checkbox"
+                                                                        class="success" />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex align-items-center ml-2">Реклама в
+                                                                    открыть новую вкладку</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="CommentInList" type="checkbox"
+                                                                        class="success" />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex align-items-center ml-2">Примечания
+                                                                    показать</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="AdImagePreviewInList" type="checkbox"
+                                                                        class="success" />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex align-items-center ml-2">Увеличительное стекло для
+                                                                    показать увеличенное изображение для предварительного просмотра</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="BookmarkAdInList" type="checkbox"
+                                                                        class="success" />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex align-items-center ml-2">Реклама
+                                                                    поместить прямо в список наблюдения или
+                                                                    удалить</span>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">Создать новое объявление</h3>
+                                                        <ul class="list-group settings-container">
+                                                            <li class="list-group-item">
+                                                                <div class="form-inline">
+                                                                    <span class="mr-2">Текстовый шаблон по умолчанию для новых
+                                                                        Посмотреть:</span>
+                                                                    <select class="form-control"
+                                                                        id="DefaultSignatureForNewAd">
+                                                                    </select>
+                                                                </div>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <label class="switch ">
+                                                                    <input id="HideKleinanzeigenDesigns"
+                                                                        type="checkbox" class="success" />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <div class="ml-2">
+                                                                    <span class="d-flex align-items-center">Скрыть дизайны тематических объявлений в форме</span>
+                                                                    <p class="text-muted small mb-0 mt-1">
+                                                                        Скрывает предложения по дизайну при создании или редактировании объявления.
+                                                                    </p>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Nur для Basic oder Privat-Abo sichtbar -->
+                            <div class="row only-basic-or-private">
+                                <div class="col-12">
+                                    <div class="card mb-4">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-layout-sidebar mr-2"></i>
+                                                Панель управления
+                                            </h2>
+                                            <div class="row">
+                                                <div class="col-md-8 col-lg-6">
+                                                    <ul class="list-group settings-container">
+                                                        <li class="list-group-item d-flex align-items-center">
+                                                            <label class="switch mb-0">
+                                                                <input id="ShowAllNavigationItems" type="checkbox"
+                                                                    class="success" />
+                                                                <span class="slider round"></span>
+                                                            </label>
+                                                            <span class="d-flex align-items-center ml-2">
+                                                                Показать все пункты меню
+                                                            </span>
+                                                        </li>
+                                                    </ul>
+                                                    <p class="text-muted small mt-3 mb-0">
+                                                        По умолчанию в частных лицензиях отображаются только самые важные из них.
+                                                        области. Включите эту опцию, чтобы просмотреть все точки навигации.
+                                                        для отображения.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profil Tab -->
+                        <div class="tab-pane fade" id="profile-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-person-vcard mr-2"></i>
+                                                Контактные данные
+                                            </h2>
+
+                                            <div class="alert alert-info mb-4">
+                                                <i class="bi bi-info-circle mr-2"></i>
+                                                <strong>Необязательно:</strong> Эти поля являются необязательными и не требуют заполнения.
+                                                По умолчанию используются контактные данные из соответствующего предмета в инвентаре.
+                                                Если вы сохранили статьи из разных аккаунтов, здесь можно хранить единые контактные данные.
+                                            </div>
+
+                                            <div class="row settings-container">
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-person mr-2"></i>
+                                                            Контактная информация
+                                                        </h3>
+                                                        <div class="form-group">
+                                                            <label for="profileContactName">Контактное имя</label>
+                                                            <input type="text" class="form-control" id="profileContactName"
+                                                                placeholder="например Джон Доу">
+                                                            <small class="text-muted">
+                                                                Имя, которое появляется в ваших объявлениях.
+                                                            </small>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label for="profileStreetName">Улица (необязательно)</label>
+                                                            <input type="text" class="form-control" id="profileStreetName"
+                                                                placeholder="например Мустерштрассе 123">
+                                                        </div>
+                                                        <div class="form-group mb-0">
+                                                            <label for="profileZipCode">Почтовый индекс (необязательно)</label>
+                                                            <div class="form-inline input-group">
+                                                                <input type="text" class="form-control not-rounded-right" id="profileZipCode"
+                                                                    style="max-width: 100px;"
+                                                                    placeholder="Почтовый индекс" maxlength="5">
+                                                                <input id="profileCityDisplay"
+                                                                    class="form-control text-dark not-rounded-left full-rounded-right" type="text" readonly="readonly" placeholder="Расположение">
+                                                                <div class="select-wrapper ke-hide">
+                                                                    <select id="profileCitySelect"
+                                                                        class="form-control ke-hide not-rounded-left full-rounded-right"></select>
+                                                                </div>
+                                                                <div id="profileZipCodeLoader" class="ke-hide ml-2 d-flex align-items-center">
+                                                                    <div class="loader loader-sm loader-warning"></div>
+                                                                </div>
+                                                            </div>
+                                                            <input type="hidden" id="profileLocationId">
+                                                            <small class="text-muted">
+                                                                Только почтовые индексы Германии. Объявления не принимают другие.
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-building mr-2"></i>
+                                                            Imprint (commercial only)
+                                                        </h3>
+                                                        <div class="alert alert-warning mb-3">
+                                                            <i class="bi bi-exclamation-triangle mr-2"></i>
+                                                            <strong>Примечание:</strong> Это поле актуально только для пользователей с
+                                                            бесплатный коммерческий аккаунт или PRO-аккаунт объявлений.
+                                                        </div>
+                                                        <div class="form-group mb-0">
+                                                            <label for="profileImprint">Выходные данные</label>
+                                                            <textarea class="form-control" id="profileImprint" rows="6"
+                                                                placeholder="Название компании
+Номер дома на улице
+Почтовый индекс
+Телефон: ...
+Электронная почта: ..."></textarea>
+                                                            <small class="text-muted">
+                                                                Введите здесь свое полное юридическое уведомление.
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12 mt-4 ke-hide" id="profileGpsrDefaultsBlock">
+                                                    <div class="border rounded p-4">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-shield-check mr-2"></i>
+                                                            Безопасность продукта и гарантия (только коммерческая версия)
+                                                        </h3>
+                                                        <p class="text-muted small mb-3">
+                                                            Значения по умолчанию для новых коммерческих объявлений. Они устанавливаются только тогда, когда объявление
+                                                            не содержит ничего по этому поводу и в категории есть эта информация в объявлениях.
+                                                            Ничего не меняется при редактировании существующих объявлений.
+                                                        </p>
+                                                        <div class="row">
+                                                            <div class="col-md-6 form-group">
+                                                                <label for="profileGpsrManufacturerSelect">Стандартный производитель</label>
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="select-wrapper flex-grow-1">
+                                                                        <select class="form-control" id="profileGpsrManufacturerSelect">
+                                                                            <option value="">Не стандартный производитель</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <button type="button" class="btn btn-link ml-1" id="profileGpsrManufacturerReload"
+                                                                        title="Загрузка производителей из аккаунта объявлений">
+                                                                        <i class="bi bi-arrow-clockwise"></i>
+                                                                    </button>
+                                                                </div>
+                                                                <input type="hidden" id="profileGpsrManufacturer">
+                                                                <input type="hidden" id="profileGpsrManufacturerAccountId">
+                                                                <small class="form-text text-muted" id="profileGpsrManufacturerStatus">
+                                                                    Производитель из вашего аккаунта объявлений. Новые вы создаете в объявлениях или при многократном редактировании.
+                                                                </small>
+                                                            </div>
+                                                            <div class="col-md-6 form-group">
+                                                                <label for="profileGpsrWarrantyDuration">Стандартная гарантия</label>
+                                                                <div class="select-wrapper">
+                                                                    <select class="form-control" id="profileGpsrWarrantyDuration">
+                                                                        <option value="">Нет</option>
+                                                                        <option value="TWENTY_FOUR_MONTHS">24 веселья</option>
+                                                                        <option value="TWELVE_MONTHS">12 веселья</option>
+                                                                    </select>
+                                                                </div>
+                                                                <small class="form-text text-muted">
+                                                                    12 месяцев только для бывших в употреблении товаров по прямому соглашению — он никогда не устанавливается, если товар находится в «новом» состоянии.
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-12 form-group mb-0">
+                                                                <label for="profileGpsrWarnings">Стандартные предупреждения и инструкции по безопасности</label>
+                                                                <textarea class="form-control" id="profileGpsrWarnings" rows="3"
+                                                                    placeholder="Одна заметка в строке"></textarea>
+                                                                <small class="form-text text-muted">
+                                                                    Сохраняя, вы подтверждаете, что эта информация верна и полна, а также что вы осведомлены о требованиях GPSR.
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sicherung Tab -->
+                        <div class="tab-pane fade" id="backup-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-shield-check mr-2"></i>
+                                                Резервное копирование & Реставрация
+                                            </h2>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-cloud-download mr-2"></i>
+                                                            Создать резервную копию
+                                                        </h3>
+                                                        <p class="text-muted mb-3">
+                                                            Мы рекомендуем регулярное резервное копирование данных. Резервная копия
+                                                            содержит:
+                                                        </p>
+                                                        <ul class="list-unstyled mb-4">
+                                                            <li><i class="bi bi-check-circle text-success mr-2"></i>Все
+                                                                Статья с картинками</li>
+                                                            <li><i
+                                                                    class="bi bi-check-circle text-success mr-2"></i>Настройки
+                                                                & Текстовые шаблоны</li>
+                                                            <li><i
+                                                                    class="bi bi-check-circle text-success mr-2"></i>Примечания
+                                                                к рекламе и статьям</li>
+                                                            <li><i
+                                                                    class="bi bi-check-circle text-success mr-2"></i>Структура папок
+                                                            </li>
+                                                        </ul>
+                                                        <button type="button" class="btn btn-primary btn-lg w-100"
+                                                            id="btnExportAllData">
+                                                            <i class="bi bi-download mr-2"></i>
+                                                            Создать резервную копию
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-cloud-upload mr-2"></i>
+                                                            Восстановить резервную копию
+                                                        </h3>
+                                                        <p class="text-muted mb-3">
+                                                            Восстановите существующую резервную копию:
+                                                        </p>
+
+                                                        <div class="alert alert-warning mb-3">
+                                                            <i class="bi bi-exclamation-triangle mr-2"></i>
+                                                            <strong>Опасность:</strong> Существующие данные будут
+                                                            перезаписано!
+                                                        </div>
+
+                                                        <div class="form-check mb-3">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="importOnlyTemplates">
+                                                            <label class="form-check-label" for="importOnlyTemplates">
+                                                                Импортировать только элементы
+                                                                <small class="text-muted d-block">
+                                                                    Настройки и текстовые шаблоны сохраняются.
+                                                                </small>
+                                                            </label>
+                                                        </div>
+
+                                                        <button type="button" class="btn btn-warning btn-lg w-100"
+                                                            id="btnImportAllData">
+                                                            <i class="bi bi-upload mr-2"></i>
+                                                            Восстановить резервную копию
+                                                        </button>
+
+                                                        <div class="mt-3">
+                                                            <small class="text-muted">
+                                                                <a href="#" id="btnImportFolderLegacy"
+                                                                    class="text-secondary">
+                                                                    <i class="bi bi-folder2-open mr-1"></i>
+                                                                    Импортировать резервную копию папки
+                                                                </a>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="alert alert-info mt-4 mb-0">
+                                                <i class="bi bi-lightbulb mr-2"></i>
+                                                <strong>Совет:</strong> Количество импортированных товаров
+                                                ограничено в соответствии с вашей лицензией.
+                                                Для больших объемов данных (более 400 статей или 500 МБ) это делается автоматически.
+                                                сохранен в папке.
+                                            </div>
+
+                                            <div class="row mt-4">
+                                                <div class="col-12">
+                                                    <div class="border rounded p-4 bg-light">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-cloud-arrow-down mr-2"></i>
+                                                            Загрузите онлайн-резервную копию
+                                                        </h3>
+                                                        <p class="text-muted mb-3">
+                                                            Загрузите онлайн-резервную копию и перезапишите локальные данные.
+                                                        </p>
+                                                        <button type="button" class="btn btn-info btn-lg" id="btnDownloadCloudBackup">
+                                                            <i class="bi bi-cloud-download mr-2"></i>
+                                                            Скачать сейчас
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Erweitert Tab -->
+                        <div class="tab-pane fade" id="advanced-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row mb-4">
+                                        <!-- Datenschutz & System -->
+                                        <div class="col-md-6 mb-4 mb-md-0">
+                                            <div class="card h-100">
+                                                <div class="card-body p-5">
+                                                    <h2 class="h4 mb-4 text-dark">
+                                                        <i class="bi bi-shield-lock mr-2"></i>
+                                                        Защита данных & система
+                                                    </h2>
+
+                                                    <!-- Analytics -->
+                                                    <div class="mb-4 settings-container">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-graph-up mr-2"></i>
+                                                            Аналитика
+                                                        </h3>
+                                                        <div class="d-flex mb-2">
+                                                            <label class="switch">
+                                                                <input id="SetAnalytics" type="checkbox" class="success" />
+                                                                <span class="slider round"></span>
+                                                            </label>
+                                                            <span class="d-flex align-items-center ml-2">Хотите помочь улучшить расширение?</span>
+                                                        </div>
+                                                        <p class="text-muted small mb-0">
+                                                            Анонимизированные данные об использовании помогают нам оптимизировать расширение. Данные о личной добавленной стоимости на домашней странице в любом случае записываются локально. Кроме того, когда аналитика включена, передаются только сокращенные типы рекламных акций, пути платформы и количества — без заголовков, описаний, сообщений или идентификаторов товаров.
+                                                        </p>
+                                                    </div>
+
+                                                    <hr>
+
+                                                    <!-- Störungshinweis -->
+                                                    <div class="mb-4 settings-container">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-exclamation-triangle mr-2"></i>
+                                                            Уведомление о неисправности
+                                                        </h3>
+                                                        <div class="d-flex mb-2">
+                                                            <label class="switch">
+                                                                <input id="ShowOutageHint" type="checkbox" class="success" />
+                                                                <span class="slider round"></span>
+                                                            </label>
+                                                            <span class="d-flex align-items-center ml-2">Отображать уведомление, если работа торговой площадки нарушена</span>
+                                                        </div>
+                                                        <p class="text-muted small mb-0">
+                                                            Если расширение Kleinanzeigen или Vinted неоднократно обнаруживает ошибки, оно предлагает вам сообщить о проблеме на kleinanzeigen-stoerungen.de. Максимум один раз на торговую площадку в день — и после двух кликов, ни в коем случае в течение месяца.
+                                                        </p>
+                                                    </div>
+
+                                                    <hr>
+
+                                                    <!-- Diagnose -->
+                                                    <div>
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-file-text mr-2"></i>
+                                                            Диагностика
+                                                        </h3>
+                                                        <p class="text-muted mb-3">
+                                                            Загрузите диагностический отчет для анализа проблем.
+                                                        </p>
+                                                        <button id="btnDownloadLogFile" type="button" class="btn btn-success btn-block">
+                                                            <i class="bi bi-download mr-2"></i>
+                                                            Скачать отчет о диагностике
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- clasify Verbindung -->
+                                        <div class="col-md-6">
+                                            <div class="card h-100 clasify-card">
+                                                <div class="card-body p-0">
+                                                    <div class="clasify-card-shell">
+                                                        <div class="clasify-card-hero">
+                                                            <div class="clasify-card-head">
+                                                                <div class="clasify-logo-block">
+                                                                    <span class="clasify-logo-chip">
+                                                                        <img src="images/clasify.png" alt="clasify" class="clasify-logo">
+                                                                    </span>
+                                                                    <div>
+                                                                        <h2 class="clasify-card-title">классифицировать</h2>
+                                                                        <p class="clasify-card-copy">Подключите свою учетную запись, чтобы перенести свой инвентарь непосредственно в учетную запись claseify.</p>
+                                                                    </div>
+                                                                </div>
+                                                                <span class="clasify-card-badge">Инвентарь</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="clasify-card-content">
+                                                            <!-- Nicht verbunden -->
+                                                            <div id="clasifyNotConnected" class="clasify-state">
+                                                                <div class="clasify-card-panel">
+                                                                    <div class="clasify-card-panel-title">Еще не подключен</div>
+                                                                    <p class="clasify-card-panel-text mb-0">
+                                                                        Войдите один раз под своей учетной записью claseify и начните перенос своего инвентаря одним щелчком мыши.
+                                                                    </p>
+                                                                    <div class="clasify-card-highlights">
+                                                                        <span class="clasify-card-highlight">Прямой перенос запасов</span>
+                                                                        <span class="clasify-card-highlight">Синхронизировать инвентарь</span>
+                                                                        <span class="clasify-card-highlight">Без копии &amp; Вставить</span>
+                                                                    </div>
+                                                                </div>
+
+                                                                <button id="btnClasifyLogin" type="button" class="btn btn-clasify btn-block">
+                                                                    <i class="bi bi-box-arrow-in-right mr-2"></i>
+                                                                    Свяжитесь с claseify
+                                                                </button>
+                                                            </div>
+
+                                                            <!-- Verbunden -->
+                                                            <div id="clasifyConnected" class="clasify-state d-none">
+                                                                <div class="clasify-card-panel clasify-card-panel--connected">
+                                                                    <div class="clasify-status-row">
+                                                                        <div class="clasify-status-copy">
+                                                                            <span class="clasify-status-pill">
+                                                                                <i class="bi bi-check-circle-fill"></i>
+                                                                                Подключено
+                                                                            </span>
+                                                                            <div class="clasify-status-email">
+                                                                                <span class="clasify-status-label">Вошёл в аккаунт</span>
+                                                                                <span id="clasifyUserEmail"></span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <button id="btnClasifyLogout" type="button" class="btn btn-clasify-secondary">
+                                                                            <i class="bi bi-box-arrow-right mr-1"></i>
+                                                                            Отключить
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="clasify-card-panel clasify-card-panel--action">
+                                                                    <div class="d-flex align-items-start justify-content-between flex-wrap mb-3">
+                                                                        <div class="pr-3">
+                                                                            <div class="clasify-card-panel-title mb-1">Инвентарь &amp; Настройки передачи</div>
+                                                                            <p class="clasify-card-panel-text mb-0">
+                                                                                Перенесите шаблоны, живую рекламу, настройки Shopify и обмена сообщениями в свою учетную запись claseify.
+                                                                            </p>
+                                                                        </div>
+                                                                        <span class="clasify-card-highlight clasify-card-highlight--quiet mt-2 mt-sm-0">Миграция в 1 клик</span>
+                                                                    </div>
+
+                                                                    <div id="clasifySyncStatus" class="clasify-sync-status d-none"></div>
+
+                                                                    <button id="btnClasifySync" type="button" class="btn btn-clasify-sync btn-block">
+                                                                        <i class="bi bi-cloud-upload mr-2"></i>
+                                                                        Инвентарь &amp; Настройки передачи
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Wartung & Zurücksetzen -->
+                                    <div class="card">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-tools mr-2"></i>
+                                                Техническое обслуживание & Сброс
+                                            </h2>
+
+                                            <div class="alert alert-danger mb-4">
+                                                <i class="bi bi-exclamation-triangle mr-2"></i>
+                                                <strong>Внимание:</strong> Эти действия невозможно отменить.
+                                                быть сделано!
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <div class="border border-danger rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3 text-danger">
+                                                            <i class="bi bi-trash mr-2"></i>
+                                                            Кэш & Данные
+                                                        </h3>
+                                                        <button id="btnClearLocalStorage" type="button"
+                                                            class="btn btn-danger btn-block mb-3"
+                                                            title="Если табличное представление объявлений или ресурсов работает некорректно">
+                                                            <i class="bi bi-arrow-clockwise mr-2"></i>
+                                                            Очистить кеш
+                                                        </button>
+                                                        <button id="btnClearSavedSearches" type="button"
+                                                            class="btn btn-danger btn-block only-premium"
+                                                            title="Вы можете сами управлять интервалами поиска на сайте www.kleinanzeigen.de/m-meine-suche.html.">
+                                                            <i class="bi bi-search mr-2"></i>
+                                                            Очистить все интервалы поиска
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <div class="border border-danger rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3 text-danger">
+                                                            <i class="bi bi-link-45deg mr-2"></i>
+                                                            Соединения
+                                                        </h3>
+                                                        <button id="btnRemoveeBayConnection" type="button"
+                                                            class="btn btn-danger btn-block mb-3"
+                                                            title="Если у вас возникли проблемы с подключением к eBay">
+                                                            <i class="bi bi-unlink mr-2"></i>
+                                                            Отключиться от eBay
+                                                        </button>
+                                                        <a id="btnDisconnectGoogleAccount"
+                                                            href="https://kleinanzeigen-enhanced.de/anleitung/import/#15-toc-title"
+                                                            class="btn btn-danger btn-block mb-3" target="_blank"
+                                                            rel="noopener"
+                                                            title="Открывает инструкции, если возникают проблемы с Google или импортом">
+                                                            <i class="bi bi-google mr-2"></i>
+                                                            Открыть справку в Google/Импортировать
+                                                        </a>
+                                                        <button id="resetKleinanzeigenDefaultsBtn" type="button"
+                                                            class="btn btn-danger btn-block"
+                                                            title="Сбрасывает автоматически сохраненные значения по умолчанию.">
+                                                            <i class="bi bi-arrow-counterclockwise mr-2"></i>
+                                                            Сбросить данные по умолчанию
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-center mt-4">
+                                                <a id="btnDeleteAccountLink"
+                                                    href="https://kleinanzeigen-enhanced.de/anleitung/abonnement-stornieren/"
+                                                    target="_blank" class="btn btn-danger">
+                                                    <i class="bi bi-box-arrow-up-right mr-2"></i>
+                                                    Завершить подписку
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Plattformen Tab -->
+                        <div class="tab-pane fade" id="platform-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-globe mr-2"></i>
+                                                Настройки платформы
+                                            </h2>
+
+                                            <div class="row settings-container">
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">Willhaben.at</h3>
+                                                        <div class="form-group">
+                                                            <label for="willhabenAdType">Установите тип объявления:</label>
+                                                            <select class="form-control" id="willhabenAdType">
+                                                                <option value="">Пожалуйста, выберите тип объявления</option>
+                                                                <option value="privat">Частный</option>
+                                                                <option value="gewerblich">Коммерческий</option>
+                                                                <option value="marktplatz">Торговая площадка</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">eBay</h3>
+                                                        <div class="form-group">
+                                                            <label for="ebayCountrySelection">Выбор страны:</label>
+                                                            <select class="form-control" id="ebayCountrySelection">
+                                                                <option value="EBAY_DE">Германия</option>
+                                                                <option value="EBAY_AT">Австрия</option>
+                                                                <option value="EBAY_CH">Швейцария</option>
+                                                                <option value="EBAY_NL">Нидерланды</option>
+                                                                <option value="EBAY_BE">Бельгия</option>
+                                                                <option value="EBAY_FR">Франция</option>
+                                                                <option value="EBAY_IT">Италия</option>
+                                                                <option value="EBAY_ES">Испания</option>
+                                                                <option value="EBAY_UK">Великобритания</option>
+                                                            </select>
+                                                            <small class="text-muted mt-2 d-block">
+                                                                Для этого вам нужна действующая учетная запись
+                                                                соответствующую страну.
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row settings-container mt-3">
+                                                <div class="col-md-6">
+                                                    <div class="border rounded p-4 h-100">
+                                                        <h3 class="h5 mb-3">Винтед</h3>
+                                                        <div class="form-group">
+                                                            <label for="vintedTransferMode">Режим передачи:</label>
+                                                            <select class="form-control" id="vintedTransferMode">
+                                                                <option value="ai">Передача на основе искусственного интеллекта (Премиум)</option>
+                                                                <option value="simple">Легкий перенос</option>
+                                                            </select>
+                                                            <small class="text-muted mt-2 d-block">
+                                                                <strong>Передача на основе искусственного интеллекта:</strong> Умная настройка заголовков, описаний и категорий для Vinted. <span class="text-warning font-weight-bold">Доступно только для премиум-пользователей.</span><br>
+                                                                <strong>Легкий перевод:</strong> Прямой перенос без корректировок.
+                                                            </small>
+                                                            <div class="alert alert-info mt-2 d-none" id="vintedTransferModeInfo">
+                                                                <i class="bi bi-info-circle mr-2"></i>
+                                                                Как базовый пользователь, у вас есть доступ только к простой передаче.
+                                                                <a href="https://kleinanzeigen-enhanced.de/produkt/privat" target="_blank" class="alert-link">Обновите сейчас</a>
+                                                                для интеллектуальных трансмиссий с поддержкой искусственного интеллекта.
+                                                            </div>
+                                                        </div>
+                                                        <ul class="list-group mt-4 pt-3 border-top mb-0 only-premium ke-hide">
+                                                            <li class="list-group-item px-0">
+                                                                <label class="switch ">
+                                                                    <input id="vintedAutoSelectCategory" type="checkbox"
+                                                                        class="success" checked />
+                                                                    <span class="slider round"></span>
+                                                                </label>
+                                                                <span class="d-flex flex-column ml-2">
+                                                                    <span>Автоматически выбирать категорию</span>
+                                                                    <small class="text-muted mt-1">
+                                                                        Берет на себя первое в простой передаче
+                                                                        Категория предложена Vinted. Разве это не один
+                                                                        Если есть предложение, категория остается пустой.
+                                                                    </small>
+                                                                </span>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Sichtbare Marktplätze -->
+                                            <div class="row mt-4">
+                                                <div class="col-12">
+                                                    <div class="border rounded p-4">
+                                                        <h3 class="h5 mb-3">
+                                                            <i class="bi bi-eye mr-2"></i>
+                                                            Видимые торговые площадки
+                                                        </h3>
+                                                        <p class="text-muted mb-3">
+                                                            Выберите, какие торговые площадки должны отображаться в столбце «Реклама/Статья переноса» и на сайте kleinanzeigen.de в разделе «Мои объявления».
+                                                        </p>
+                                                        <!-- Checkboxen werden aus PlatformRegistry erzeugt (renderPlatformVisibilityCheckboxes) -->
+                                                        <div class="row" id="platformVisibilitySettings"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KEGA Tab -->
+                        <div class="tab-pane fade" id="kega-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body p-5">
+                                            <h2 class="h4 mb-4 text-dark">
+                                                <i class="bi bi-code-square mr-2"></i>
+                                                Расширенные настройки разработчика
+                                            </h2>
+                                            <ul class="list-group settings-container">
+                                                <li class="list-group-item d-flex flex-column">
+                                                    <div class="d-flex">
+                                                        <label class="switch">
+                                                            <input id="setWatchlistVisitorCounter" type="checkbox"
+                                                                class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="d-flex align-items-center ml-2">Счетчик для
+                                                            Список наблюдения и
+                                                            Добавить посетителей?</span>
+                                                    </div>
+
+                                                    <input type="email" class="form-control" id="InputBackupEmail"
+                                                        placeholder="электронная почта" />
+                                                    <textarea class="form-control" id="kleinanzeigenAPIJSON" cols="30"
+                                                        rows="3"></textarea>
+                                                    <button type="button" class="btn btn-success mt-1"
+                                                        id="btnSaveKleinanzeigenAPIJSON">
+                                                        Сохранить
+                                                    </button>
+                                                </li>
+                                                <li class="list-group-item d-flex flex-column">
+                                                    <div class="d-flex">
+                                                        <label class="switch">
+                                                            <input id="showProPackageName" type="checkbox"
+                                                                class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="d-flex align-items-center ml-2">Значок PRO включен
+                                                            Страница компании
+                                                            показать?</span>
+                                                    </div>
+                                                </li>
+                                                <li class="list-group-item d-flex flex-column">
+                                                    <div class="d-flex">
+                                                <label class="switch">
+                                                    <input id="showCopyAndDeleteAdButton" type="checkbox"
+                                                        class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Показать кнопку для
+                                                    Реклама
+                                                    повторно рекламировать & удалить</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item d-flex flex-column">
+                                            <div class="d-flex">
+                                                <label class="switch">
+                                                    <input id="enableAutoTemplateScheduler" type="checkbox"
+                                                        class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Показывать планировщик автоматической публикации объявлений?</span>
+                                            </div>
+                                            <label for="enableAutoTemplateScheduler" class="mt-2">
+                                                Отображает кнопку на панели инструментов инвентаризации, которая выбирает
+                                                Статьи автоматически распределяются по определенному периоду времени.
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item d-flex flex-column">
+                                            <div class="d-flex">
+                                                <label class="switch">
+                                                    <input id="enableBulkGalleryRotation" type="checkbox"
+                                                        class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Галерея изображений в
+                                                    Поворот нескольких обработок случайным образом?</span>
+                                            </div>
+                                            <label for="enableBulkGalleryRotation" class="mt-2">
+                                                Включает выбор звезды при загрузке нескольких изображений. Отмечено
+                                                Фотографии случайным образом назначаются в качестве первого изображения галереи в объявлении или статье.
+                                                набор.
+                                            </label>
+                                        </li>
+                                        <li class="list-group-item d-flex flex-column">
+                                            <div class="d-flex">
+                                                <label class="switch">
+                                                            <input id="copyAndDeleteAdWithTemplate" type="checkbox"
+                                                                class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="d-flex align-items-center ml-2">Рекламируйте новое:
+                                                            Всегда сначала
+                                                            проверить, доступны ли статьи и данные из них
+                                                            взять на себя</span>
+                                                    </div>
+                                                    <label for="copyAndDeleteAdWithTemplate" class="mt-2">
+                                                        Если статья, которую нужно отобразить, уже существует (по названию
+                                                        тот
+                                                        Реклама в статье), то
+                                                        использованы данные статьи.
+                                                    </label>
+                                                </li>
+                                                <li class="list-group-item d-flex flex-column">
+                                                    <div class="d-flex">
+                                                        <label class="switch">
+                                                            <input id="showNextBumpDays" type="checkbox"
+                                                                class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="d-flex align-items-center ml-2">Столбец с датой
+                                                            для
+                                                            показать автоматическое отжимание</span>
+                                                    </div>
+                                                    <label for="showNextBumpDays" class="mt-2">
+                                                        Базовый, Мощность, Премиум, Старт, Плюс = один раз в месяц
+                                                        подтолкнул вверх
+                                                        <br>Оптимум = отжимание два раза в месяц
+                                                    </label>
+                                                </li>
+                                                <li class="list-group-item d-flex flex-column only-premium">
+                                                    <div class="d-flex">
+                                                        <label class="switch ">
+                                                            <input id="AutoDeleteAd" type="checkbox" class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="d-flex align-items-center ml-2">Существующее объявление
+                                                            удалять автоматически,
+                                                            если рекламируется один и тот же товар</span>
+                                                    </div>
+                                                    <label for="AutoDeactivateAd" class="mt-2">
+                                                        Если товар рекламируется и уже является рекламой с
+                                                        Если такой же заголовок существует, этот дисплей будет отображаться автоматически.
+                                                        удален. Следует обратить внимание на то, часто ли элемент посещают.
+                                                        планируется,
+                                                        так
+                                                        чтобы сделать это автоматически. отжиматься И есть (2 или больше)
+                                                        Реклама, которая
+                                                        ровно дважды
+                                                        присутствуют (в зависимости от названия), то самым старым отображением будет
+                                                        обновленный
+                                                        и не последний!
+                                                    </label>
+                                                </li>
+                                                <li class="list-group-item d-flex flex-column">
+                                                    <h4>Инвентарь (предметы)</h4>
+                                                    <textarea class="form-control" id="templatesManualTextArea"
+                                                        cols="30" rows="6"></textarea>
+                                                    <button type="button" class="btn btn-success mt-1"
+                                                        id="btnSaveTemplatesManualTextArea">
+                                                        Сохранить
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,289 @@
+<div class="import-show px-3">
+  <h2 class="mx-5 mt-1 mb-2 text-white">
+    Импорт
+    <a href="https://kleinanzeigen-enhanced.de/anleitung/import" target="_blank" class="btn btn-link"
+      id="openImportDocumentary" title="Открыть инструкции">
+      <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+    </a>
+  </h2>
+  <div>
+    <div class="row mx-5">
+      <div class="col-6">
+        <!-- Excel Online -->
+        <div class="card d-none">
+          <div class="card-body p-5">
+            <h3 class="text-warning">Онлайн-импорт Excel</h3>
+            <div class="mt-5 mx-2">
+
+
+              <p class="mb-3">Выполнив простые шаги, вы можете импортировать свои данные через Excel-Online.<br>
+                Обратите внимание на информацию в <a href="https://kleinanzeigen-enhanced.de/anleitung/import"
+                  target="_blank" class="text-warning">Инструкции</a>.</p>
+
+              <a href="https://1drv.ms/x/s!AlXdCFCHokoTjyYl8v4lG2uJQrYf?e=KGtOAl" target="_blank" class="text-warning">
+                <i class="bi bi-box-arrow-up-right"></i>
+                Посмотреть пример таблицы
+              </a>
+
+              <h5 class="my-4">2. Введите данные</h5>
+              <div class="px-5">
+                <div class="settings-container">
+                  <div class="form-group">
+                    <label for="InputExcelID">Идентификатор таблицы Excel Online</label>
+                    <input type="text" class="form-control" id="InputExcelID" />
+                  </div>
+                  <div class="form-group">
+                    <label for="InputExcelSheet">Название листа</label>
+                    <input type="text" class="form-control" id="InputExcelSheet" />
+                  </div>
+                </div>
+                <button id="btnSaveExcelSettingsData" class="btn btn-secondary">
+                  Сохранить
+                </button>
+                <button id="btnSaveExcelSettingsDataLoading" class="btn btn-secondary ke-hide" type="button" disabled>
+                  <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                  Сохраняет...
+                </button>
+                <div class="mt-3"></div>
+              </div>
+              <h5 class="my-4">3. Выполнить</h5>
+              <div class="px-5">
+                <button class="btn btn-secondary" id="syncExcelOnline" type="button">
+                  Начни сейчас
+                </button>
+              </div>
+              <div class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Sheets -->
+        <div class="card">
+          <div class="card-body p-5">
+            <h3 class="text-warning">Импорт Google Таблиц</h3>
+
+            <h5 class="mt-5">1. Выберите таблицу Google.</h5>
+
+            <button class="btn btn-secondary" id="openGooglePicker" type="button">
+              Выберите таблицу Google.
+            </button>
+
+            <div id="googleSheetStatus" class="mt-3 ke-hide">
+              <span class="badge" style="background-color: rgba(40, 167, 69, 0.15); color: #8d9498; font-weight: normal; font-size: 0.8rem; padding: 0.4em 0.8em;">
+                <span style="color: #28a745;">●</span>
+                Связано: <span id="googleSheetStatusName" style="color: #ffc107;"></span>
+              </span>
+            </div>
+
+            <div class="mt-3 mb-3">
+              <a href="#googleManualSettings" class="text-muted" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="googleManualSettings" style="font-size: 0.9rem;">
+                Ручной ввод
+              </a>
+            </div>
+
+            <div class="collapse" id="googleManualSettings">
+              <div class="settings-container mb-3">
+                <div class="form-group">
+                  <label for="InputGoogleID">Идентификатор Google-листа</label>
+                  <input type="text" class="form-control" id="InputGoogleID" />
+                </div>
+                <div class="form-group">
+                  <label for="InputGoogleSheet">Название листа</label>
+                  <input type="text" class="form-control" id="InputGoogleSheet" />
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4">2. Начать импорт</h5>
+
+            <button class="btn btn-warning" id="syncGoogle" type="button">
+              Начать импорт сейчас
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <!-- CSV -->
+        <div class="card">
+          <div class="card-body p-5">
+            <h3 class="text-warning d-flex align-items-center">
+              CSV-импорт
+              <span class="badge badge-danger ml-3" style="font-size: 0.45em;">Устарело</span>
+            </h3>
+            <div class="alert alert-warning mt-3 mb-0" role="alert">
+              <div class="d-flex">
+                <i class="bi bi-exclamation-triangle mr-3" style="font-size: 1.4em;"></i>
+                <div>
+                  <strong>Этот импорт устарел.</strong><br>
+                  Для импорта новых продуктов и регулярных обновлений используйте импорт каналов.
+                  Там вы можете централизованно настроить фиды CSV, JSON, XLSX и XML и сравнивать их со своими объявлениями.
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 mx-2">
+
+              <span id="downloadCSVExample" class="text-warning cursor-pointer">
+                <i class="fa bi bi-download"></i>
+                Скачать образец таблицы
+              </span>
+
+              <h5 class="my-4">1. Выберите вариант импорта.</h5>
+              <div class="px-5">
+                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                  <label class="btn btn-outline-secondary full-rounded-left active d-flex align-items-center">
+                    <input type="radio" name="csv-import-options" id="csv-create-ad">
+                    Рекламировать объявления
+                  </label>
+                  <label class="btn btn-outline-secondary d-flex align-items-center">
+                    <input type="radio" name="csv-import-options" id="csv-create-template">
+                    Создать статью
+                  </label>
+                  <label class="btn btn-outline-secondary full-rounded-right d-flex align-items-center">
+                    <input type="radio" name="csv-import-options" id="csv-ad-edit">
+                    Редактировать объявления
+                  </label>
+                </div>
+                <div class="mt-4"></div>
+                <label id="csv-create-ad-hint-box" class="csv-hint-box" role="alert">
+                  Записи рекламируются непосредственно как реклама. Выберите
+                  при необходимости выберите статью, которая будет служить основой данных. Совет: используйте статью, которая
+                  завершен.
+                </label>
+                <label id="csv-create-template-hint-box" class="csv-hint-box ke-hide" role="alert">
+                  Записи из файла CSV сохраняются как элементы инвентаря.
+                  При необходимости выберите товар в качестве основы данных.
+                  Существующие статьи с таким же названием будут перезаписаны!
+                </label>
+                <label id="csv-ad-edit-hint-box" class="csv-hint-box ke-hide" role="alert">
+                  Данные из CSV используются с существующими на данный момент рекламными объявлениями.
+                  выровнены и отрегулированы. Идентификатор объявления важен
+                  Заголовок.
+                </label>
+                <div id="selectTemplateContainer" class="ke-hide">
+                  <h5 class="my-4">1.1 Выберите элемент</h5>
+                  <label>
+                    Пожалуйста, выберите соответствующий предмет из инвентаря здесь
+                    вся остальная информация принята
+                  </label>
+                  <!-- <select class="custom-select" id="selectTemplate">
+                  <option selected>Artikel auswählen</option>
+                </select> -->
+
+                  <select id="selectTemplate" class="selectpicker mt-3" data-live-search="true" data-style="btn-dark">
+                  </select>
+
+                </div>
+              </div>
+              <h5 class="my-4">2. Выберите CSV-файл.</h5>
+              <div class="px-5">
+                <button class="btn btn-secondary" id="openCSVImportFile" type="button">
+                  Загрузить CSV-файл
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body p-5">
+            <h5>Создать идентификатор местоположения</h5>
+            <div class="formgroup-input">
+              <div class="form-inline input-group">
+                <input id="import-pstad-zip" class="form-control not-rounded-right" placeholder="Почтовый индекс" type="text"
+                  maxlength="5">
+                <input id="import-pstad-city" class="form-control text-dark not-rounded-left full-rounded-right"
+                  type="text" readonly="readonly" placeholder="Расположение">
+                <div class="select-wrapper ke-hide">
+                  <select id="import-pstad-citychsr"
+                    class="form-control ke-hide not-rounded-left full-rounded-right"></select>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 ml-1">
+              <span class="text-warning">Идентификатор местоположения:</span> <span id="import-location-id"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Google Sheet Picker Modal -->
+<div class="modal fade" id="googleSheetPickerModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Выберите таблицу Google.</h5>
+        <div class="pull-right">
+          <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+            <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="googleSheetPickerLoading" class="text-center py-4">
+          <div class="spinner-border text-warning" role="status">
+            <span class="sr-only">Загрузка...</span>
+          </div>
+          <p class="mt-3 mb-0 text-muted small">Google Диск загружается...</p>
+        </div>
+        <div id="googleSheetPickerError" class="alert alert-warning ke-hide" role="alert">
+          <div id="googleSheetPickerErrorMessage"></div>
+          <button type="button" class="btn btn-link btn-sm px-0 mt-2 ke-hide" id="googleSheetReconnectButton">
+            Повторно подключиться к Google
+          </button>
+        </div>
+        <div id="googleSheetPickerContent" class="ke-hide">
+          <div class="mb-3">
+            <input type="search" class="form-control" id="googleSheetSearch"
+              placeholder="Искать..." />
+          </div>
+          <div class="google-sheet-picker-list" id="googleSheetPickerList"></div>
+          <div id="googleSheetPickerEmptyState" class="alert alert-info mt-3 mb-0 ke-hide" role="alert">
+            Столов не найдено.
+          </div>
+          <div class="mt-3 mb-0 ke-hide" id="googleSheetTabsContainer">
+            <label>электронная таблица</label>
+            <div id="googleSheetTabsLoading" class="text-center py-3 ke-hide">
+              <div class="spinner-border spinner-border-sm text-warning" role="status">
+                <span class="sr-only">Загрузка...</span>
+              </div>
+              <span class="ml-2 small text-muted">Таблицы загружаются...</span>
+            </div>
+            <select class="form-control" id="googleSheetTabsSelect"></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-link" data-dismiss="modal">Отмена</button>
+        <button type="button" class="btn btn-secondary" id="confirmGoogleSheetSelection" disabled>
+          Возьмите на себя
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Werbebanner для Basic und Standard Version -->
+<div class="thumbnail text-center import-show-basic-hint">
+  <img src="/images/dashboard/Vorschau_Import.png" class="img-fluid img-transparency thumbnail"
+    alt="Responsive image" />
+  <div class="caption d-flex justify-content-center">
+    <div class="card bg-warning-gradient" style="width:550px">
+      <div class="card-body px-5 pt-5 pb-0">
+        <div class="h1 text-dark-blue font-weight-bold text-left">С сегодняшнего дня более эффективно.</div>
+        <ul class="pricing-content">
+          <li class="text-dark-blue">Эксель & CSV-импорт</li>
+          <li class="text-dark-blue">Импортируйте записи как объявления или статьи.</li>
+          <li class="text-dark-blue">Перенос идентификатора объявления в Excel</li>
+        </ul>
+
+      </div>
+      <div class="card-footer pt-0 px-5 text-right">
+        <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-import-banner-button" target="_blank"
+          class="btn btn-dark btn-lg mt-4">
+          Узнайте сейчас</a>
+      </div>
+    </div>
+  </div>
+</div>

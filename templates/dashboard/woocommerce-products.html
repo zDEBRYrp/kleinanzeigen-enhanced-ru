@@ -1,0 +1,84 @@
+<div class="mx-3 feature-show-integrations">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                Продукты WooCommerce
+                <button class="btn btn-link p-0" id="reloadWooCommerceProducts" title="Перезагрузить товары">
+                    <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+                </button>
+                <a href="https://kleinanzeigen-enhanced.de/anleitung/shop-integrationen-mit-ki-uebertragung/" target="_blank" class="btn btn-link" title="Открыть инструкции">
+                    <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+                </a>
+                <span class="badge badge-warning ml-2">Бета</span>
+            </h2>
+        </div>
+        <div>
+            <button id="bulkSyncWooCommerceAds" class="btn btn-success full-rounded mt-2" title="Сопоставить все связанные продукты">
+                <i class="bi bi-arrow-repeat"></i> Сопоставить всех
+            </button>
+        </div>
+    </div>
+
+    <div class="my-5 mx-5">
+        <div class="input-group">
+            <input type="search" id="search-woocommerce-products" class="search form-control" placeholder="Поиск товаров (название, номер позиции, описание, категория)">
+            <div class="input-group-append">
+                <select id="woocommerceCategoryFilter" class="custom-select" style="border:1px solid #6c757d;border-radius:0;">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+            <div class="input-group-append filter-buttons">
+                <button id="woocommerceLinkedFilter" class="btn btn-outline-secondary hover-warning-bg" type="button">
+                    Связано
+                </button>
+            </div>
+            <div class="input-group-append">
+                <span class="input-group-text">Цена:</span>
+            </div>
+            <input type="number" id="woocommercePriceFrom" class="form-control" placeholder="От" style="width: 80px;" min="0" step="0.01">
+            <input type="number" id="woocommercePriceTo" class="form-control" placeholder="Бис" style="width: 80px;" min="0" step="0.01">
+            <div class="input-group-append">
+                <button id="woocommercePriceFilterClear" class="btn btn-outline-secondary" title="Сбросить ценовой фильтр" style="display: none;">
+                    <i class="bi bi-x-circle"></i>
+                </button>
+                <button id="woocommerceResetFilter" class="btn btn-outline-secondary full-rounded-right" type="button">
+                    Сброс
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="woocommerceTableToolbar" class="columns columns-right btn-group float-left">
+        <button id="bulkTransferWooCommerceWithAI" class="special-ai-button full-rounded" disabled>
+            <i class="bi bi-stars"></i> Реклама с помощью ИИ (выбор)
+        </button>
+        <button id="bulkSaveWooCommerceTemplates" class="btn btn-outline-primary full-rounded ml-3" disabled>
+            <i class="bi bi-box-seam"></i> Сохранить в инвентарь (выбор)
+        </button>
+        <span id="woocommerce-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+    <table id="woocommerceProductTable"></table>
+</div>
+
+<!-- only-basic -->
+<div class="thumbnail text-center feature-show-integration-basic">
+    <img src="/images/dashboard/integrations_preview.png" class="img-fluid img-transparency thumbnail"
+        alt="Responsive image" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">Подключите системы магазина</div>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Импорт продукции</li>
+                    <li class="text-dark-blue">WooCommerce & Shopify</li>
+                    <li class="text-dark-blue">Просто опубликуйте как рекламу</li>
+                </ul>
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <div class="mt-4"></div>
+                <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-integrations-banner-button" target="_blank"
+                    class="btn btn-dark btn-lg mt-4">Узнайте сейчас</a>
+            </div>
+        </div>
+    </div>
+</div>

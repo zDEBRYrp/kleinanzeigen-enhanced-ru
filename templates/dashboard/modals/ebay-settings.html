@@ -1,0 +1,129 @@
+<style>
+#ebaySettingsModal .shipping-preview-button {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+}
+
+#ebaySettingsModal .shipping-preview-button:hover {
+    background-color: #e9ecef;
+    border-color: #ccc;
+}
+
+#ebaySettingsModal .shipping-preview-button .preview-icon {
+    color: #007bff;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+}
+
+#ebaySettingsModal .shipping-preview-button .preview-text {
+    flex: 1;
+    color: #495057;
+}
+
+#ebaySettingsModal .shipping-preview-button .preview-value {
+    font-weight: 600;
+    color: #1a2035;
+}
+
+#ebaySettingsModal .shipping-preview-button .preview-arrow {
+    color: #6c757d;
+    font-size: 1rem;
+}
+</style>
+
+<div class="modal fade" id="ebaySettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="ebaySettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">настройки eBay</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveEbaySettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5>Переход в объявления</h5>
+                <ul class="list-group settings-container">
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="ebayIncludeCondition" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Размещайте описание статуса в начале текста описания.</span>
+                        </div>
+                        <small class="form-text text-muted ml-5">Добавляет «Состояние: [Описание условия eBay]» в начале описания. Если описание условия отсутствует, используется состояние (например, «использовано»).</small>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="ebayIncludeStreet" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Всегда указывайте улицу</span>
+                        </div>
+                        <div class="form-group mt-2" id="ebayStreetContainer" style="display: none;">
+                            <input type="text" class="form-control" id="ebayStreetName" placeholder="например Хауптстр. или Хауптштрассе. 12">
+                            <small class="form-text text-muted">Введите адрес, который вы хотите, чтобы он отображался в тематических объявлениях.</small>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="ebayAlwaysBuyNow" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Всегда заранее выбирайте «Купить напрямую».</span>
+                        </div>
+                        <small class="form-text text-muted ml-5">
+                            Автоматически активирует функцию оплаты объявлений при переходе с eBay.
+                        </small>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch ">
+                                <input id="ebayShippingEnabled" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Установите параметры доставки для переводов eBay</span>
+                        </div>
+                        <div class="form-group mt-2" id="ebayShippingOptionsContainer" style="display: none;">
+                            <button type="button" class="btn shipping-preview-button" id="ebayShippingPreviewButton">
+                                <i class="bi bi-cart3 preview-icon"></i>
+                                <div class="preview-text">
+                                    <div class="preview-label">Способы доставки</div>
+                                    <div class="preview-value" id="ebayShippingPreviewValue">Не исправлено</div>
+                                </div>
+                                <i class="bi bi-chevron-right preview-arrow"></i>
+                            </button>
+                            <small class="form-text text-muted mt-2">
+                                Будет автоматически для всех eBay &rarr; Объявления используются в трансляциях. Без выбора остается «Только самовывоз».
+                            </small>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mt-4">
+                    <button id="btnRemoveeBayConnection" type="button" class="btn btn-danger w-50 d-block"
+                        title="Если у вас возникли проблемы с подключением к eBay">
+                        <i class="bi bi-unlink mr-2"></i>
+                        Отключиться от eBay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

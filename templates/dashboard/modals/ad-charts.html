@@ -1,0 +1,137 @@
+<div class="modal fade" id="adChartsModal" tabindex="-1" role="dialog" aria-labelledby="adChartsModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xxl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="adChartsModalLabel">
+          Статистика по выбранным объявлениям
+        </h3>
+        <div class="pull-right">
+          <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+            <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="progress-container-ad-charts-modal" class="my-2"></div>
+        <div id="chartContainer" class="ke-hide">
+          <!-- <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item">
+              <button class="btn btn-dark active" id="chart-view-tab" data-toggle="pill" data-target="#chart-view"
+                role="tab" aria-controls="chart-view" aria-selected="false">Diagramm</button>
+            </li>
+            <li class="nav-item">
+              <button class="btn btn-dark ml-2" id="table-view-tab" data-toggle="pill" data-target="#table-view"
+                role="tab" aria-controls="table-view" aria-selected="true">Tabelle</button>
+            </li>
+          </ul> -->
+
+          <div class="btn-group btn-group-toggle mb-3" data-toggle="buttons">
+            <label class="btn btn-outline-secondary full-rounded-left active">
+              <input type="radio" name="ad-chart-options" id="table-view">
+              Таблица
+            </label>
+            <label class="btn btn-outline-secondary full-rounded-right">
+              <input type="radio" name="ad-chart-options" id="chart-view">
+              диаграмма
+            </label>
+          </div>
+
+          <!-- Ansicht: Tabelle -->
+          <div class="ad-chart-box" id="table-view-box" role="tabpanel">
+            <h3>Эффективность объявления в зависимости от даты создания</h3>
+            <table id="createdAtTable"></table>
+            <br />
+            <h3>Эффективность объявления в зависимости от дня недели</h3>
+            <table id="createdAtPlainTable"></table>
+            <br />
+            <h3>Эффективность дисплея по отношению ко времени</h3>
+            <table id="createdAtTimePlainTable"></table>
+            <br />
+            <h3>Эффективность рекламы в конкретном почтовом индексе</h3>
+            <table id="plzTable"></table>
+            <br />
+            <h3>Эффективность объявления в конкретной категории</h3>
+            <table id="categoryTable"></table>
+            <br />
+            <h3>объяснение</h3>
+            <p>
+              Индекс состоит из соответствующего значения/количества объявлений.
+              рассчитывается (например, индекс посетителей рассчитывается на основе количества посетителей/
+              количество рекламы). Это значение сохраняется очень простым и может
+              не следует рассматривать как абсолют.
+            </p>
+          </div>
+          <!-- Ansicht: Charts -->
+          <div class="ad-chart-box ke-hide" id="chart-view-box" role="tabpanel">
+            <h2 class="text-center">
+              Эффективность объявления в зависимости от даты создания
+            </h2>
+            <div class="chart-container" style="min-height: 400px">
+              <canvas id="adCharts"></canvas>
+            </div>
+            <br />
+            <div id="adWeekdayChartContainer">
+              <h2 class="text-center">
+                Эффективность объявления в зависимости от дня недели
+              </h2>
+              <div class="chart-container" style="min-height: 400px">
+                <canvas id="adWeekdayChart"></canvas>
+              </div>
+            </div>
+            <br />
+            <div id="adTimeChartContainer">
+              <h2 class="text-center">
+                Эффективность рекламы по времени
+              </h2>
+              <div class="chart-container" style="min-height: 400px">
+                <canvas id="adTimeChart"></canvas>
+              </div>
+            </div>
+            <br />
+            <div id="plzChartContainer">
+              <h2 class="text-center">
+                Эффективность рекламы в конкретном почтовом индексе
+              </h2>
+              <div class="chart-container" style="min-height: 400px">
+                <canvas id="plzChart"></canvas>
+              </div>
+            </div>
+            <br />
+            <div id="categoryChartContainer">
+              <h2 class="text-center">
+                Эффективность объявления в конкретной категории
+              </h2>
+              <div class="chart-container" style="min-height: 400px">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+            <br />
+            <h3>объяснение</h3>
+            <p>
+              Диаграммы показывают, насколько эффективно объявление с учётом даты
+              публикации, почтового индекса или категории. Это помогает понять,
+              когда и где лучше размещать объявления, чтобы получить максимальную
+              отдачу от вложений (ROI).
+            </p>
+            <h3>Оси</h3>
+            <p>
+              Левая ось Y показывает количество объявлений, списков наблюдения и
+              Новости, правая ось Y показывает количество посетителей.
+              Ось X представляет время, почтовые индексы или категории.
+            </p>
+            <h3>Точное время или эффективность почтовых индексов</h3>
+            <p>
+              Если в Настройки -&gt; Объявления -&gt; Новое объявление
+              создать -&gt; дату создания и время каждого
+              Добавить текст описания в конце нового объявления?
+              активируется, затем точное время или
+              Отображается статистика эффективности почтового индекса.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

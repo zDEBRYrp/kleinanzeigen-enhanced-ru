@@ -1,0 +1,38 @@
+<div class="modal fade" id="calendarChoiceModal" tabindex="-1" role="dialog" aria-labelledby="calendarChoiceModalLabel"
+	aria-hidden="true">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 class="modal-title" id="calendarChoiceModalLabel">Опубликовано на</h3>
+				<div class="pull-right">
+
+					<button id="removeTimeDelayedAd" type="button" class="btn btn-link control-button"
+						data-dismiss="modal">
+						<i class="bi bi-trash2 text-secondary " style="font-size:1.5em"></i>
+					</button>
+					<button id="editTimeDelayedAd" type="button" title="Открыть в объявлениях"
+						class="btn btn-link control-button" data-dismiss="modal">
+						<i class="bi bi-box-arrow-up-right text-secondary" style="font-size:1.5em"></i>
+					</button>
+					<button id="changeTimeOfTimeDelayedAd" class="btn btn-link" data-dismiss="modal">
+						<i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+					</button>
+					<button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+						<i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+					</button>
+				</div>
+			</div>
+			<div class="modal-body pt-2">
+				<div class="my-3 px-5">
+					<p id="title" class="text-warning text-left h5 mb-4 cursor-pointer"></p>
+
+					<input class="form-control px-5 mb-5 text-warning" id="change-scheduled-time-input"
+						type="datetime-local" style="font-size:3rem;">
+					<span id="processed-ad-status"></span>
+					<input class="form-control px-5 mb-1 mt-3 ke-hidden text-danger" id="processed-ad-datetime"
+						type="datetime-local" style="font-size:2rem;" disabled>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

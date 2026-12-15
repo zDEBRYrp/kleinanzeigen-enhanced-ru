@@ -1,0 +1,332 @@
+<style>
+/* Shipping Preview Button Style */
+#createAdWithAiModal .shipping-preview-button {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+}
+
+#createAdWithAiModal .shipping-preview-button:hover {
+    background-color: #e9ecef;
+    border-color: #ccc;
+}
+
+#createAdWithAiModal .shipping-preview-button .preview-icon {
+    color: #007bff;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+}
+
+#createAdWithAiModal .shipping-preview-button .preview-text {
+    flex: 1;
+    color: #495057;
+}
+
+#createAdWithAiModal .shipping-preview-button .preview-value {
+    font-weight: 600;
+    color: #1a2035;
+}
+
+#createAdWithAiModal .shipping-preview-button .preview-arrow {
+    color: #6c757d;
+    font-size: 1rem;
+}
+</style>
+
+<div class="modal fade" id="createAdWithAiModal" tabindex="-1" role="dialog" aria-labelledby="createAdWithAiModalLabel"
+    aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="d-flex flex-column">
+                    <h5 class="modal-title mb-1" id="createAdWithAiModalLabel">Создайте новое объявление с помощью ИИ</h5>
+                    <small class="text-muted" id="aiAdUsageCounter">
+                        <i class="bi bi-lightning-charge"></i> <span id="aiAdUsageRemaining">--</span> из <span id="aiAdUsageLimit">--</span> ИИ использует левую
+                    </small>
+                </div>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Container для den ursprünglichen Formularinhalt -->
+                <div id="aiAdFormContent">
+                    <!-- <p>Unser System erstellt automatisch eine Anzeige для Kleinanzeigen.de. 
+                    </p> -->
+
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Совет для профессионалов:</strong> Хотите больше контроля? Добавьте свой текст или дайте ИИ специальные инструкции в <a href="#" class="alert-link" data-toggle="collapse" data-target="#aiAdAdvancedOptions" aria-expanded="false" aria-controls="aiAdAdvancedOptions">расширенные параметры</a>.
+                    </div>
+
+                    <div class="form-group">
+                        <div id="aiAdImageUploadContainer">
+                            <!-- Der ImagePreviewer wird hier von der JS-Klasse initialisiert -->
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-1">
+                        <input type="text" class="form-control" id="aiAdHint"
+                            placeholder="например дефект, размер, марка, состояние, особенности, цена, ...">
+                    </div>
+
+                    <div class="form-group mt-3 d-flex align-items-center">
+                        <label class="switch mr-2 mb-0">
+                            <input id="aiAdSaveToInventoryOption" type="checkbox" class="success" checked />
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Сохранить в инвентарь</span>
+                    </div>
+
+                    <div class="form-group mt-3 d-flex align-items-center">
+                        <label class="switch mr-2 mb-0">
+                            <input id="aiAdSupportBadgeOption" type="checkbox" class="success" />
+                            <span class="slider round"></span>
+                        </label>
+                        <div class="d-flex flex-column">
+                            <span>Расширенная поддержка объявлений</span>
+                            <small class="form-text text-muted">Добавляет «Создано с помощью расширенных объявлений ✨» в конец описания.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <button class="btn btn-outline-secondary btn-sm" type="button" data-toggle="collapse"
+                            data-target="#aiAdAdvancedOptions" aria-expanded="false"
+                            aria-controls="aiAdAdvancedOptions">
+                            <i class="bi bi-gear"></i> Расширенные параметры
+                        </button>
+                        <div class="collapse mt-2 border p-3 rounded" id="aiAdAdvancedOptions">
+                            <h6 class="text-dark">Дополнительные настройки</h6>
+                            <hr>
+
+
+                            <div class="form-group">
+                                <p>
+                                    Загрузите изображения и, при необходимости, предоставьте краткую заметку о статье. ИИ бьет
+                                    затем выберите категорию и заполните данные объявления для Kleinanzeigen.de.
+                                    После этого вы попадете в маску редактирования Kleinanzeigen.de.<br><br>
+                                    <strong>Совет:</strong> Если возможно, добавьте изображения, содержащие соответствующую информацию.
+                                    включено –
+                                    например, информация о размере, паспортные таблички или информация о продукте
+                                    упаковка или этикетки.
+                                    Это помогает ИИ давать более точные рекомендации для вашего объявления.<br><br>
+                                    Предоставленные данные не используются для обучения ИИ.
+                                </p>
+                            </div>
+
+                            <hr>
+
+                            <div class="form-group d-flex align-items-center">
+                                <label class="switch mr-2">
+                                    <input id="aiAdDirectPublishOption" type="checkbox" class="success" />
+                                    <span class="slider round"></span>
+                                </label>
+                                <div class="d-flex flex-column">
+                                    <span class="d-flex align-items-center">
+                                        Рекламируйте напрямую (без редактора)
+                                    </span>
+                                    <small class="form-text text-muted">
+                                        Объявление публикуется прямо на объявлениях без открытия редактора.
+                                        В случае ошибок редактор автоматически открывается как запасной вариант.
+                                    </small>
+                                    <small id="aiAdDirectPublishLicenseHint" class="form-text text-warning ke-hide">
+                                        Доступно только при наличии лицензии.
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="form-group d-flex align-items-center" id="aiAdBuyNowSection">
+                                <label class="switch mr-2">
+                                    <input id="aiAdBuyNowOption" type="checkbox" class="success" />
+                                    <span class="slider round"></span>
+                                </label>
+                                <div class="d-flex flex-column">
+                                    <span class="d-flex align-items-center">Активируйте «Купить напрямую».</span>
+                                    <small class="form-text text-muted">
+                                        Активирует способ оплаты рубричных объявлений.
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="form-group d-flex align-items-center">
+                                <label class="switch mr-2">
+                                    <input id="aiAdShippingOption" type="checkbox" class="success" checked />
+                                    <span class="slider round"></span>
+                                </label>
+                                <div class="d-flex flex-column">
+                                    <span class="d-flex align-items-center">Предложить доставку</span>
+                                    <small class="form-text text-muted">
+                                        По умолчанию доставка предлагается с индивидуальной стоимостью. 
+                                        Вы можете настроить параметры доставки в любое время.
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div id="aiAdShippingOptionsContainer" style="display: none;">
+                                <div class="form-group">
+                                    <button type="button" class="btn shipping-preview-button" id="aiAdShippingPreviewButton">
+                                        <i class="bi bi-cart3 preview-icon"></i>
+                                        <div class="preview-text">
+                                            <div class="preview-label">Способы доставки</div>
+                                            <div class="preview-value" id="aiAdShippingPreviewValue">Не исправлено</div>
+                                        </div>
+                                        <i class="bi bi-chevron-right preview-arrow"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group d-flex align-items-center ke-hidden">
+                                <!-- Immer noch ke-hidden, falls es andere Logik daдля gibt -->
+                                <label class="switch mr-2">
+                                    <input id="aiAdKleinanzeigenPaymentOption" type="checkbox" class="success" />
+                                    <span class="slider round"></span>
+                                </label>
+                                <div class="d-flex flex-column">
+                                    <span class="d-flex align-items-center">Функция «Безопасная оплата» объявлений
+                                        использовать (только если активна доставка)</span>
+                                    <small class="form-text text-muted">
+                                        Эту опцию можно активировать только в том случае, если выбрано «Предложить доставку».
+                                    </small>
+                                </div>
+                            </div>
+                            <hr>
+
+                            <div class="form-group">
+                                <label class="text-dark" for="aiAdDescriptionPrepend">Текст перед описанием
+                                    (необязательно)</label>
+                                <textarea class="form-control" id="aiAdDescriptionPrepend" rows="2"
+                                    placeholder="Этот текст вставляется перед описанием, созданным ИИ. например общее введение или важная информация."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="text-dark" for="aiAdDescriptionAppend">Текст после описания
+                                    (необязательно)</label>
+                                <textarea class="form-control" id="aiAdDescriptionAppend" rows="2"
+                                    placeholder="Этот текст добавляется после описания, сгенерированного ИИ. например ваш стандартный отказ от ответственности или условия доставки."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="text-dark" for="aiAdToneSelect">Стиль письма</label>
+                                <select class="form-control" id="aiAdToneSelect">
+                                    <option value="none" selected>Нет стиля (решает ИИ)</option>
+                                    <option value="sachlich">Фактически</option>
+                                    <option value="freundlich">Дружелюбный</option>
+                                    <option value="professionell">Профессиональный</option>
+                                </select>
+                                <small class="form-text text-muted">
+                                    Если этот флажок установлен, соответствующая инструкция будет вставлена ​​в текстовое поле ниже.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="text-dark" for="aiAdGeneralInstructions">Общие инструкции ИИ
+                                    (необязательно)</label>
+                                <textarea class="form-control" id="aiAdGeneralInstructions" rows="3" maxlength="200"
+                                    placeholder="Введите здесь общие инструкции для ИИ, например. «Всегда пишите непринужденным тоном», «В основном это мужской размер одежды L», «Не используйте смайлы». Эти инструкции отправляются с каждым запросом ИИ."></textarea>
+                                <small class="form-text text-muted" id="aiAdGeneralInstructionsHelpText">
+                                    Эти инструкции влияют на категорию, название, описание и
+                                    Генерация атрибутов
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- Ende aiAdFormContent -->
+
+                <!-- Container для das Feedback-Formular (initial versteckt) -->
+                <!-- KLEINE KORREKTUR: style="display: none;" statt "block" um Aufblitzen zu verhindern -->
+                <div id="aiAdFeedbackForm" style="display: none;">
+                    <!-- NEU: Optimierte Anzeigenvorschau -->
+                    <div id="aiAdPreviewContainer" class="ka-preview-card mb-4 mx-5" style="display: none;">
+                        <a id="aiAdPreviewLink" href="#" target="_blank" style="text-decoration: none; color: inherit; display: contents;">
+                            <div class="ka-preview-image-wrapper">
+                                <img id="aiAdPreviewImage" src="#" alt="Anzeigenbild" class="ka-preview-image">
+                            </div>
+                            <div class="ka-preview-details">
+                                <div> <!-- Oberer Teil: Ort, Titel, Beschreibung -->
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <p id="aiAdPreviewLocation" class="ka-preview-location"></p>
+                                    </div>
+                                    <h5 id="aiAdPreviewTitle" class="ka-preview-title"></h5>
+                                    <p id="aiAdPreviewDescriptionExcerpt" class="ka-preview-description-excerpt"></p>
+                                </div>
+                                <div> <!-- Unterer Teil: Preis -->
+                                    <p id="aiAdPreviewPrice" class="ka-preview-price mb-0"></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- ENDE: Optimierte Anzeigenvorschau -->
+                    <p id="aiAdPreviewClickHint" class="text-center text-muted small mb-3" style="display: none;">
+                        <i class="bi bi-box-arrow-up-right"></i> Нажмите на предварительный просмотр, чтобы просмотреть свое объявление
+                    </p>
+                    <p id="aiAdFeedbackSuccessMessage" class="text-success h5 mb-3 text-center"></p>
+                    <p class="text-dark mb-2 mt-4 text-center">Насколько вы удовлетворены предложением ИИ?</p>
+                    <div class="mb-3 text-center rating-buttons">
+                        <button type="button" class="btn btn-outline-success btn-lg mr-2" data-rating="positive"
+                            title="Очень доволен">
+                            <i class="bi bi-hand-thumbs-up-fill" style="font-size:2em"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-warning btn-lg mr-2" data-rating="neutral"
+                            title="все было в порядке">
+                            <i class="bi bi-emoji-neutral-fill" style="font-size:2em"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-danger btn-lg" data-rating="negative"
+                            title="Не удовлетворен">
+                            <i class="bi bi-hand-thumbs-down-fill" style="font-size:2em"></i>
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <!-- <label for="aiAdFeedbackText" class="text-dark">Optional: Was können wir verbessern oder was hat
+                            dir gut gefallen?</label> -->
+                        <textarea id="aiAdFeedbackText" class="form-control" rows="3"
+                            placeholder="Ваши честные отзывы помогают нам улучшить качество."></textarea>
+                    </div>
+
+                    <div class="form-group mb-3 mx-4">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="aiAdShareDataCheckbox">
+                            <label class="form-check-label text-dark" for="aiAdShareDataCheckbox">
+                                Поделитесь подробностями объявления для улучшения ИИ
+                            </label>
+                        </div>
+                        <small class="form-text text-muted ml-4">
+                            Отправляет тексты, цену, категорию, атрибуты и URL-адреса изображений.
+
+                            <strong>Ваша помощь важна:</strong> Эти данные напрямую помогают нам повысить точность
+                            и оптимизировать качество создаваемых объявлений.
+                        </small>
+                    </div>
+
+                    <button type="button" id="aiSendFeedbackButton" class="btn btn-warning w-100 mt-2">
+                        Отправить отзыв
+                    </button>
+                </div> <!-- Ende aiAdFeedbackForm -->
+
+                <!-- Status-Container, wird для beide Phasen (KI-Prozess & Feedback-Senden) genutzt -->
+                <div id="aiAdProcessStatus" class="mt-3" style="display: none;">
+                    <div class="d-flex align-items-center">
+                        <div class="spinner-border spinner-border-sm text-primary mr-2" role="status">
+                            <span class="sr-only">Загрузка...</span>
+                        </div>
+                        <span id="aiAdStatusText">Процесс...</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+                <button type="button" id="aiProcessAdButton" class="btn btn-primary">
+                    <i class="bi bi-stars"></i> <span id="aiProcessAdButtonText">Создать предложение по ИИ & Открыть редактор</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

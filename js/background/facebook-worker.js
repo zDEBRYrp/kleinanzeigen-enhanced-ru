@@ -1,0 +1,1 @@
+chrome.tabs.onUpdated.addListener(async(e,a,s)=>{if("complete"===a.status&&s.url){const t=new URL(s.url);t.hostname.includes("facebook.com")&&chrome.tabs.sendMessage(e,{action:t.pathname})}});

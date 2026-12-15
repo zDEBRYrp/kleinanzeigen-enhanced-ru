@@ -1,0 +1,100 @@
+<div class="px-3">
+    <h2 class="m-5 text-white">
+        Помощь & Поддержка
+    </h2>
+
+    <div class="alert border-0 mb-4 mx-5 d-flex align-items-start" style="background-color: rgba(255,193,7,0.12); border-left: 4px solid #ffc107 !important;">
+        <i class="bi bi-info-circle-fill text-warning mt-1 mr-3" style="font-size: 1.2em; flex-shrink: 0;"></i>
+        <div>
+            <strong>Примечание:</strong> Вы в поддержку <strong>Расширенные объявления</strong> – инструмент управления рекламой Chrome.
+            Если у вас есть какие-либо вопросы о Kleinanzeigen.de напрямую (бирки посылок, транзакции, закрытие счетов), пожалуйста, свяжитесь с нами.
+            <a href="https://www.kleinanzeigen.de/hilfe" target="_blank" class="text-warning">Поддержка Kleinanzeigen.de</a>.
+        </div>
+    </div>
+
+    <div class="card shadow border-0 mb-5">
+        <div class="card-body px-5 py-4">
+            <h2 class="h5 mb-0">счет & Управляйте своей подпиской самостоятельно</h2>
+            <small class="text-muted d-block mb-3">Сделано сразу, без ожидания</small>
+            <div class="row">
+                <div class="col-6 col-md-4 mb-3">
+                    <a href="https://kleinanzeigen-enhanced.de/nutzerwelt/bestellungen/" target="_blank"
+                       class="btn btn-outline-secondary btn-block text-left px-3 py-2">
+                        <i class="bi bi-receipt mr-2"></i>Счета
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 mb-3">
+                    <a href="https://kleinanzeigen-enhanced.de/anleitung/abonnement-upgrade-downgrade/" target="_blank"
+                       class="btn btn-outline-secondary btn-block text-left px-3 py-2">
+                        <i class="bi bi-arrow-up-circle mr-2"></i>Обновление/изменение
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 mb-3">
+                    <a href="https://kleinanzeigen-enhanced.de/anleitung/abonnement-stornieren/" target="_blank"
+                       class="btn btn-outline-secondary btn-block text-left px-3 py-2">
+                        <i class="bi bi-x-circle mr-2"></i>Отменить подписку
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 mb-3">
+                    <a href="https://kleinanzeigen-enhanced.de/nutzerwelt/konto-bearbeiten/" target="_blank"
+                       class="btn btn-outline-secondary btn-block text-left px-3 py-2">
+                        <i class="bi bi-envelope mr-2"></i>Изменить адрес электронной почты
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 mb-3">
+                    <a href="https://kleinanzeigen-enhanced.de/nutzerwelt/passwort-vergessen/" target="_blank"
+                       class="btn btn-outline-secondary btn-block text-left px-3 py-2">
+                        <i class="bi bi-key mr-2"></i>Сбросить пароль
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 mb-3">
+                    <a href="https://kleinanzeigen-enhanced.de/nutzerwelt" target="_blank"
+                       class="btn btn-outline-secondary btn-block text-left px-3 py-2">
+                        <i class="bi bi-person-gear mr-2"></i>Открыть учетную запись пользователя
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow border-0 mb-5">
+        <div class="card-body px-5 pt-4 pb-5">
+            <!-- <h2 class="h4 mb-5">FAQ</h2> -->
+            <div class="d-flex justify-content-end mx-5">
+                <input id="example-search" class="form-control search-input w-25" type="search" aria-label="Поиск"
+                    placeholder="Поиск" autocomplete="off">
+            </div>
+            <div class="pb-5" id="faq-section"></div>
+        </div>
+    </div>
+
+    <div class="card shadow border-0 mb-5">
+        <div class="card-body px-5 pt-4 pb-5">
+            <h2 class="h4 mb-5">Свяжитесь сейчас</h2>
+
+            <div class="form-group">
+                <input type="email" class="form-control" id="contact-form-email" aria-describedby="emailHelp"
+                    placeholder="Ваш электронный адрес">
+            </div>
+            <div class="form-group">
+                <textarea class="form-control" id="contact-form-textarea" rows="5"
+                    placeholder="Ваше сообщение/запрос/отзыв"></textarea>
+            </div>
+            <button id="contact-form-button" type="button" class="btn btn-link text-white">
+                <svg width="2.5em" height="2.5em" viewBox="0 0 16 16" class="bi bi-arrow-right-circle mb-1 text-secondary"
+                    fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z">
+                    </path>
+                    <path fill-rule="evenodd"
+                        d="M7.646 11.354a.5.5 0 0 1 0-.708L10.293 8 7.646 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0z">
+                    </path>
+                    <path fill-rule="evenodd" d="M4.5 8a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5z"></path>
+                </svg>
+            </button>
+            <!-- Senden Button Lädt -->
+            <button id="send-contact-message-loading" class="btn btn-link ke-hide" type="button" disabled>
+                <span class="spinner-grow text-warning mb-2 mr-2" role="status" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</div>

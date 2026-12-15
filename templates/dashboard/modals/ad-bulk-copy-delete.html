@@ -1,0 +1,71 @@
+<!-- Bulk Copy & Delete Progress Modal -->
+<div class="modal fade" id="bulkCopyDeleteProgressModal" tabindex="-1" role="dialog"
+    aria-labelledby="bulkCopyDeleteProgressModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h3 class="modal-title" id="bulkCopyDeleteProgressModalLabel">Повторно рекламировать рекламу</h3>
+                <button type="button" class="btn btn-link" id="cancelBulkCopyDeleteButton" aria-label="Отмена"
+                    title="Отмена">
+                    <i class="bi bi-x-lg text-white" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Progress Bar -->
+                <div class="mb-3 mt-5" id="bulkCopyDeleteProgressBarContainer">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="font-weight-bold">Прогресс</span>
+                        <span id="bulkCopyDeleteProgressCount">0/0</span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div id="bulkCopyDeleteProgressBar"
+                            class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"
+                            style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="row mb-3">
+                    <div class="col-md-4 text-center">
+                        <div class="h4 text-success" id="bulkCopyDeleteSuccessCount">0</div>
+                        <small class="text-muted">Успешный</small>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="h4 text-danger" id="bulkCopyDeleteErrorCount">0</div>
+                        <small class="text-muted">Ошибка</small>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="h4 text-warning" id="bulkCopyDeletePendingCount">0</div>
+                        <small class="text-muted">В ожидании</small>
+                    </div>
+                </div>
+
+                <!-- Ads Table -->
+                <div class="table-responsive mt-5" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-sm table-hover" id="bulkCopyDeleteStatusTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%">Реклама</th>
+                                <th style="width: 20%">статус</th>
+                                <th style="width: 40%">информация</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Wird dynamisch gefüllt -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Info Text -->
+                <div class="alert alert-info mt-3" id="bulkCopyDeleteInfoText" style="display: none;">
+                    <i class="bi bi-info-circle"></i> 
+                    <span id="bulkCopyDeleteInfoMessage"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                    id="closeBulkCopyDeleteModalBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>

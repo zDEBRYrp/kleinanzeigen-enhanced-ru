@@ -1,0 +1,68 @@
+<div class="modal fade" id="publishTemplateLaterModal" tabindex="-1" role="dialog"
+    aria-labelledby="publishTemplateLaterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="publishTemplateLaterModalLabel">
+                    Опубликовать как объявление
+                </h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="savePublishTemplateLater">
+                        <i class="bi bi-check-lg text-dark-blue" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-dark-blue" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body d-flex flex-column">
+                <input type="hidden" id="scheduled-template-title" />
+
+                <div id="publish-later-switch-box" class="btn-group btn-group-toggle mb-4" data-toggle="buttons">
+                    <label class="btn btn-group-item full-rounded-left active">
+                        <input type="radio" name="time-plan-options" value="one-time" checked>
+                        Уникальный
+                    </label>
+                    <label class="btn btn-group-item full-rounded-right">
+                        <input type="radio" name="time-plan-options" value="frequent">
+                        преследуемый
+                    </label>
+                </div>
+                <div class="time-plan-box" id="one-time-box">
+                    <!-- Normal -->
+                    <div class="form-group">
+                        <input class="form-control" type="datetime-local" id="scheduled-template-input-start"
+                            style="font-size:3rem;">
+                    </div>
+                </div>
+                <div class="time-plan-box ke-hide" id="frequent-box">
+                    <!-- Interval -->
+                    <div class="form-group">
+                        <label class="text-dark-blue" for="scheduled-template-input-interval-start">Дата начала &
+                            момент времени</label>
+                        <input class="form-control" type="datetime-local" id="scheduled-template-input-interval-start"
+                            style="font-size:3rem;">
+                    </div>
+                    <div class="form-group">
+                        <label class="text-dark-blue" for="scheduled-template-input-interval-end">конец</label>
+                        <input class="form-control" type="date" id="scheduled-template-input-interval-end"
+                            style="font-size:3rem;">
+                    </div>
+                    <div class="form-group">
+                        <label class="text-dark-blue" for="scheduled-template-input-interval">интервал</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" id="scheduled-template-input-interval" style="font-size:3rem;">
+                                <option value="days">день</option>
+                                <option value="week">неделя</option>
+                                <option value="month">месяц</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- <button id="scheduled-template-save-interval" type="button" class="btn btn-success ml-auto mt-2">
+                        Speichern
+                    </button> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

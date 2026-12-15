@@ -1,0 +1,27 @@
+<div class="modal fade" id="scheduledAdsBulkChangeTimeModal" tabindex="-1" role="dialog"
+    aria-labelledby="scheduledAdsBulkChangeTimeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Время для <span id="bulkChangeTimeCount">0</span> Измените дисплей(и).</h3>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="bulkChangeTimeInput" class="text-white">Новое время для всех выбранных объявлений:</label>
+                    <input type="datetime-local" id="bulkChangeTimeInput" class="form-control form-control-lg" />
+                    <small class="form-text text-muted">Все выбранные объявления будут перенесены на это время.</small>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-warning" id="confirmBulkChangeTime">
+                    <i class="bi bi-clock-history mr-1"></i> Изменить время
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

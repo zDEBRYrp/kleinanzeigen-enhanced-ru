@@ -1,0 +1,1 @@
+const BrowserNotification=(i,o,t="")=>{chrome.runtime.sendMessage({action:"showNotification",title:i,message:o,clickAction:t})};

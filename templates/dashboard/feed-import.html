@@ -1,0 +1,174 @@
+<div class="mx-3 feed-import-show-div">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                Импорт кормов
+                <span id="feedProductCount" class="badge badge-secondary ml-1" style="font-size: 0.5em; vertical-align: middle;">0</span>
+                <button class="btn btn-link p-0" id="reloadFeedProducts" title="Обновить ленту">
+                    <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+                </button>
+                <a href="https://kleinanzeigen-enhanced.de/anleitung/feed-import-produkte-aus-csv-json-xml-als-kleinanzeigen-veroffentlichen" target="_blank" class="btn btn-link" title="Открыть инструкции">
+                    <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+                </a>
+                <span class="badge badge-warning ml-2">Бета</span>
+            </h2>
+        </div>
+        <div class="text-right">
+            <button id="bulkSyncFeedAds" class="btn btn-success full-rounded" title="Выполните полную сверку">
+                <i class="bi bi-arrow-repeat" id="feedLoadBtnIcon"></i>
+                <span id="feedLoadBtnLabel">Сопоставить всех</span>
+            </button>
+            <div id="feedLastLoadInfo" class="text-muted small mt-1" style="font-size: 0.75rem;">
+                Последняя синхронизация: <span id="feedLastLoadTimestamp">Никогда</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Source-Indikator: zeigt aktive Datenquelle (URL oder Datei) auf einen Blick -->
+    <div id="feedSourceIndicator" class="mx-5 mb-3" style="display: none;">
+        <div class="d-flex align-items-center">
+            <i id="feedSourceIcon" class="bi bi-cloud-download mr-2" style="font-size: 1.25em; color: #6c757d;"></i>
+            <div>
+                <div style="font-size: 0.95rem;">
+                    <strong id="feedSourceLabel">Источник:</strong>
+                    <span id="feedSourceValue" class="text-muted"></span>
+                </div>
+                <small id="feedSourceMeta" class="text-muted"></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warnungen -->
+    <div id="feedWarnings" class="mx-5 mb-3" style="display: none;"></div>
+
+    <!-- Suchleiste & Filter -->
+    <div class="my-5 mx-5">
+        <div class="input-group">
+            <input type="search" id="search-feed-products" class="search form-control" placeholder="Поиск товаров (ID, название, описание)">
+            <div class="input-group-append filter-buttons">
+                <button id="feedFilterAll" class="btn btn-outline-secondary hover-warning-bg active" type="button" data-filter="">
+                    Все
+                </button>
+                <button id="feedFilterSynced" class="btn btn-outline-secondary hover-warning-bg" type="button" data-filter="synced">
+                    синхронный
+                </button>
+                <button id="feedFilterNew" class="btn btn-outline-secondary hover-warning-bg" type="button" data-filter="new">
+                    Новый
+                </button>
+                <button id="feedFilterChanged" class="btn btn-outline-secondary hover-warning-bg" type="button" data-filter="changed">
+                    Изменено
+                </button>
+                <button id="feedFilterBlocked" class="btn btn-outline-secondary hover-warning-bg" type="button" data-filter="blocked">
+                    Заблокировано
+                </button>
+                <button id="feedFilterOrphaned" class="btn btn-outline-secondary hover-warning-bg" type="button" data-filter="orphaned">
+                    Источник отсутствует
+                </button>
+            </div>
+            <div class="input-group-append">
+                <button id="feedResetFilter" class="btn btn-outline-secondary full-rounded-right" type="button">
+                    Сброс
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk-Toolbar -->
+    <div id="feedTableToolbar" class="columns columns-right btn-group float-left">
+        <button id="bulkTransferFeedWithAI" class="special-ai-button full-rounded" disabled>
+            <i class="bi bi-stars"></i> Реклама с помощью ИИ (выбор)
+        </button>
+        <button id="bulkUnblockFeedProducts" class="btn btn-outline-warning full-rounded ml-2 ke-hidden" disabled>
+            <i class="bi bi-unlock mr-1"></i>Повторно активировать заблокированные
+        </button>
+        <button id="bulkRemoveFeedOrphans" class="btn btn-outline-danger full-rounded ml-2 ke-hidden" disabled>
+            <i class="bi bi-trash3 mr-1"></i>Удалить записи
+        </button>
+        <span id="feed-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+    <table id="feedProductTable"></table>
+
+    <!-- Empty State (kein Feed konfiguriert) -->
+    <div id="feedEmptyState" class="text-center py-5 mx-5" style="display: none;">
+        <i class="bi bi-rss text-muted" style="font-size: 4em;"></i>
+        <h4 class="text-white mt-3">Настроить фид</h4>
+        <p class="text-muted mb-4">
+            Импортируйте продукты из фида CSV, JSON или XML и публикуйте их как объявления.
+        </p>
+        <ol class="text-muted text-left mx-auto" style="max-width: 400px;">
+            <li class="mb-2">Укажите URL канала или загрузите файл</li>
+            <li class="mb-2">Продукты распознаются автоматически</li>
+            <li class="mb-2">Публикуйте как рекламу с помощью ИИ</li>
+        </ol>
+        <button id="feedSetupBtn" class="btn btn-warning btn-lg mt-3 full-rounded">
+            <i class="bi bi-gear"></i> Настроить фид
+        </button>
+    </div>
+
+    <!-- Hinweis-Modal: Browser-Limitation bei lokalen Dateien (einmaliger Hinweis) -->
+    <div class="modal fade" id="feedFileLimitationModal" tabindex="-1" role="dialog" aria-labelledby="feedFileLimitationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="feedFileLimitationModalLabel">
+                        <i class="bi bi-info-circle text-primary mr-2"></i>
+                        Примечание о локальных файлах
+                    </h5>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        По соображениям безопасности расширение не может быть открыто само по себе.
+                        Доступ к файлам на жестком диске. Вам нужен файл
+                        поэтому <strong>каждый раз выбирать заново</strong>, если
+                        Что-то изменилось – даже если вы изменили только отдельные значения
+                        обновлено.
+                    </p>
+                    <p class="text-muted small mb-3">
+                        Совет: Если вы хотите применить изменения автоматически, вы можете
+                        вы размещаете файл в Интернете
+                        и вместо этого используйте URL-канал.
+                    </p>
+                    <div class="form-check ml-3">
+                        <input class="form-check-input" type="checkbox" id="feedFileLimitationDontShow">
+                        <label class="form-check-label" for="feedFileLimitationDontShow">
+                            Больше не показывать это уведомление
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="feedFileLimitationContinue">
+                        Понятно, выберите файл
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- only-basic -->
+<div class="thumbnail text-center feed-import-show-hint">
+    <img src="/images/dashboard/feed_import_preview.png" class="img-fluid img-transparency thumbnail"
+        alt="Feed-Import Vorschau" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">Импорт кормов</div>
+                <p class="text-dark-blue text-left mb-2">Доступно в Бизнес 200</p>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Импортируйте фиды CSV, JSON или XML.</li>
+                    <li class="text-dark-blue">URL-адрес канала или загрузка файла</li>
+                    <li class="text-dark-blue">Автоматическое обнаружение поля</li>
+                    <li class="text-dark-blue">Автоматическая синхронизация с объявлениями (из Бизнес 400)</li>
+                </ul>
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <div class="mt-4"></div>
+                <a href="https://kleinanzeigen-enhanced.de/produkt/business" target="_blank"
+                    class="btn btn-dark btn-lg mt-4">Узнайте сейчас</a>
+            </div>
+        </div>
+    </div>
+</div>

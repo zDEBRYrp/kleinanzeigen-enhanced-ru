@@ -1,0 +1,1 @@
+const alert=(e,t="",s="success")=>{window.createNotification({theme:s,showDuration:4e3})({title:t,message:e})};

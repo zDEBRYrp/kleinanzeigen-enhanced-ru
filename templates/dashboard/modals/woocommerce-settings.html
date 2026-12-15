@@ -1,0 +1,239 @@
+<style>
+#woocommerceSettingsModal .shipping-preview-button {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+}
+
+#woocommerceSettingsModal .shipping-preview-button:hover {
+    background-color: #e9ecef;
+    border-color: #ccc;
+}
+
+#woocommerceSettingsModal .shipping-preview-button .preview-icon {
+    color: #007bff;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+}
+
+#woocommerceSettingsModal .shipping-preview-button .preview-text {
+    flex: 1;
+    color: #495057;
+}
+
+#woocommerceSettingsModal .shipping-preview-button .preview-value {
+    font-weight: 600;
+    color: #1a2035;
+}
+
+#woocommerceSettingsModal .shipping-preview-button .preview-arrow {
+    color: #6c757d;
+    font-size: 1rem;
+}
+</style>
+
+<div class="modal fade" id="woocommerceSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="woocommerceSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Настройки WooCommerce</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveWooCommerceSettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5>Переход в объявления</h5>
+                <ul class="list-group settings-container">
+                    <!-- Preistyp -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-tag mr-3" style="font-size: 1.5rem; color: #007bff;"></i>
+                            <div class="flex-grow-1">
+                                <label for="woocommercePriceType" class="mb-1 font-weight-bold">Тип цены</label>
+                                <select id="woocommercePriceType" class="form-control">
+                                    <option value="FIXED">Фиксированная цена</option>
+                                    <option value="NEGOTIABLE">ВБ (переговорная основа)</option>
+                                    <option value="GIVE_AWAY">Отдать</option>
+                                </select>
+                            </div>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Будет работать для всех WooCommerce. &rarr; Объявления о трансферах используются в стандартной комплектации.
+                        </small>
+                    </li>
+
+                    <!-- Nur ganze Euro -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="woocommerceWholeEuroOnly" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Принимайте только целые евро (не округляйте)</span>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Если эта опция активирована, суммы в центах будут сокращены (например, 19,99 евро → 19 евро).
+                        </small>
+                    </li>
+
+                    <!-- Netto zu Brutto -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="woocommerceNetToGross" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Трансфертная цена брутто (с учетом НДС)</span>
+                        </div>
+                        <div class="form-group mt-2 ml-5" id="woocommerceVatRateContainer" style="display: none;">
+                            <label for="woocommerceVatRate" class="mb-1">Ставка НДС (%)</label>
+                            <input type="number" class="form-control" id="woocommerceVatRate" value="19" min="0" max="100" step="0.1" style="max-width: 120px;">
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Если эта опция активирована, чистая цена из WooCommerce будет конвертирована в цену брутто с использованием ставки НДС.
+                        </small>
+                    </li>
+
+                    <!-- Versandoptionen -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="woocommerceShippingEnabled" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Установите параметры доставки для переводов WooCommerce</span>
+                        </div>
+                        <div class="form-group mt-2" id="woocommerceShippingOptionsContainer" style="display: none;">
+                            <button type="button" class="btn shipping-preview-button" id="woocommerceShippingPreviewButton">
+                                <i class="bi bi-cart3 preview-icon"></i>
+                                <div class="preview-text">
+                                    <div class="preview-label">Способы доставки</div>
+                                    <div class="preview-value" id="woocommerceShippingPreviewValue">Не исправлено</div>
+                                </div>
+                                <i class="bi bi-chevron-right preview-arrow"></i>
+                            </button>
+                            <small class="form-text text-muted mt-2">
+                                Будет автоматически для всей WooCommerce. &rarr; Объявления используются в трансляциях. Без выбора остается «Только самовывоз».
+                            </small>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Abgleich-Einstellungen -->
+                <h5 class="mt-4">Сравнение существующих объявлений</h5>
+                <ul class="list-group settings-container">
+                    <!-- Titel 1:1 übernehmen -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="woocommerceSyncTitle" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Взять титул 1:1</span>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Если активировано, при сравнении название будет перезаписано из магазина (максимум 50 символов).
+                        </small>
+                    </li>
+
+                    <!-- Beschreibung 1:1 übernehmen -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="woocommerceSyncDescription" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Принять описание 1:1</span>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Если активировано, описание будет принято магазином при сравнении (макс. 4000 символов).
+                        </small>
+                    </li>
+
+                    <!-- Bereits inserierte überspringen -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="woocommerceSkipExisting" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Для нескольких рекламных объявлений: пропустите те, которые уже рекламировались.</span>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Если активирована функция «Реклама с помощью ИИ (выбор)», она будет пропускать уже рекламируемые продукты, а не соответствовать им.
+                        </small>
+                    </li>
+
+                    <!-- Lagerbestand = 0 -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-box-seam mr-3" style="font-size: 1.5rem; color: #dc3545;"></i>
+                            <div class="flex-grow-1">
+                                <label for="woocommerceSyncStockZero" class="mb-1 font-weight-bold">Если инвентарь = 0</label>
+                                <select id="woocommerceSyncStockZero" class="form-control">
+                                    <option value="ignore">Игнорировать (без действий)</option>
+                                    <option value="pause">Приостановить рекламу</option>
+                                    <option value="delete">Удалить объявление</option>
+                                </select>
+                            </div>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Что должно произойти при сравнении, если инвентарь в магазине равен 0?
+                        </small>
+                    </li>
+
+                    <!-- Lagerbestand > 0 -->
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-box-seam-fill mr-3" style="font-size: 1.5rem; color: #28a745;"></i>
+                            <div class="flex-grow-1">
+                                <label for="woocommerceSyncStockPositive" class="mb-1 font-weight-bold">В наличии &gt; 0 (и отображение приостановлено)</label>
+                                <select id="woocommerceSyncStockPositive" class="form-control">
+                                    <option value="ignore">Игнорировать (без действий)</option>
+                                    <option value="reactivate">Повторно активировать дисплей</option>
+                                </select>
+                            </div>
+                        </div>
+                        <small class="form-text text-muted ml-5 mt-2">
+                            Что произойдет, если товар снова появится в наличии, а реклама будет приостановлена?
+                        </small>
+                    </li>
+                </ul>
+
+                <!-- WooCommerce Verbindung -->
+                <div class="mt-4">
+                    <h5>соединение</h5>
+                    <div class="form-group">
+                        <label for="woocommerceSettingsUrl">URL-адрес</label>
+                        <input type="text" class="form-control" id="woocommerceSettingsUrl" placeholder="https://dein-shop.de">
+                        <small class="form-text text-muted">Основной URL магазина WooCommerce (включая https://).</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="woocommerceSettingsKey">Потребительский ключ</label>
+                        <input type="text" class="form-control" id="woocommerceSettingsKey" placeholder="ск_...">
+                        <small class="form-text text-muted">«Ключ потребителя» из вашей пары ключей REST API WooCommerce.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="woocommerceSettingsSecret">Секрет потребителя</label>
+                        <input type="password" class="form-control" id="woocommerceSettingsSecret" placeholder="cs_...">
+                        <small class="form-text text-muted">Соответствующий «Потребительский секрет».</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

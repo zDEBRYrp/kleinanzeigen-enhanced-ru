@@ -1,0 +1,72 @@
+<div id="loginModal" class="modal fade">
+    <div class="modal-dialog modal-login">
+        <div class="modal-content">
+            <div class="modal-header pt-3">
+                <div class="avatar">
+                    <img src="/images/Logo.svg" width="65" height="65" alt="Avatar">
+                </div>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12 p-1">
+                            <form>
+                                <div class="form-group">
+                                    <input id="login-email" type="email" class="form-control" name="email"
+                                        placeholder="электронная почта" required="required">
+                                </div>
+                                <div class="form-group">
+                                    <input id="login-password" type="password" class="form-control" name="password"
+                                        placeholder="Пароль" required="required">
+                                </div>
+                                <div id="login-error-text" class="form-group pb-2 ke-hide">
+                                    <small class="text-danger">Адрес электронной почты или пароль неправильный!</small>
+                                    <a href="https://kleinanzeigen-enhanced.de/password/reset" target="_blank"
+                                        class="text-center text-muted mt-3">Забыли пароль?</a>
+                                </div>
+                                <div class="form-group">
+                                    <button id="login-button" type="submit"
+                                        class="btn btn-warning btn-block login-btn">Активировать лицензию</button>
+                                    <button id="login-button-loading" class="btn btn-warning btn-block ke-hide"
+                                        type="button" disabled>
+                                        <span class="spinner-grow spinner-grow-sm" role="status"
+                                            aria-hidden="true"></span>
+                                        Загрузка...
+                                    </button>
+                                </div>
+                                <p class="text-center"><a
+                                        href="https://kleinanzeigen-enhanced.de/nutzerwelt/passwort-vergessen/"
+                                        target="_blank">Забыли пароль?</a></p>
+                            </form>
+                            
+                            <hr class="mt-4 mb-3">
+                            
+                            <p class="text-center mb-2">
+                                <a href="https://kleinanzeigen-enhanced.de/extension-login" 
+                                   target="_blank" 
+                                   id="web-login-link"
+                                   style="color: #007bff; text-decoration: none;">
+                                    <i class="bi bi-box-arrow-up-right" style="font-size: 0.9em;"></i> Зарегистрируйтесь через Интернет
+                                </a>
+                            </p>
+                            <p class="text-center">
+                                <small class="text-muted">Поддерживает менеджеры паролей, такие как 1Password, Bitwarden и т. д.</small>
+                            </p>
+                            
+                            <hr class="mt-3 mb-4">
+
+                            <p class="text-center">Лицензии еще нет? <a target="_blank"
+                                    href="https://kleinanzeigen-enhanced.de/go/erweiterung-lizenz-aktivieren-modal-lizenz-button">Здесь
+                                    перейдите к нашим предложениям!</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

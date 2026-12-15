@@ -1,0 +1,89 @@
+<div class="modal fade" id="messageSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="messageSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Настройки</h3>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveMessageSettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group settings-container">
+                    <li class="list-group-item only-premium">
+                        <label class="switch ">
+                            <input id="ShowMessageNote" type="checkbox" class="success" />
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="d-flex align-items-center ml-2">Просмотр примечаний к сообщениям</span>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="form-inline">
+                            <label class="switch">
+                                <input id="AutoRefresh" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="mx-2">Автоматическое обновление для новых сообщений</span>
+                            <select class="form-control" id="AutoRefreshInterval">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <label class="switch">
+                            <input id="ShowUserProfileAge" type="checkbox" class="success">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="d-flex align-items-center ml-2">Показать возраст учетной записи пользователя
+                            (Предотвращение мошенничества)</span>
+                    </li>
+                    <li class="list-group-item">
+                        <label class="switch">
+                            <input id="MessageBulkActions" type="checkbox" class="success">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="d-flex align-items-center ml-2">Множественное удаление и удаление после
+                            Показать период времени</span>
+                    </li>
+                    <li class="list-group-item d-flex flex-column">
+                        <div class="d-flex">
+                            <label class="switch">
+                                <input id="AutoInsertSender" type="checkbox" class="success" />
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="d-flex align-items-center ml-2">Генерировать приветствие</span>
+                        </div>
+                        <label for="MessageSalutation" class="mt-2">
+                            Введите здесь индивидуальный адрес. Передатчик может с
+                            {передатчик} можно использовать. Например: «Привет, {sender}» или
+                            "Привет, {sender}!"
+                        </label>
+                        <div class="mt-2">
+                            <textarea class="form-control" id="MessageSalutation" cols="30" rows="3"
+                                placeholder="Здравствуйте, {sender}!"></textarea>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex d-row">
+                        <button id="reset-messages" class="btn btn-danger" type="button">
+                            Перечитать все сообщения
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

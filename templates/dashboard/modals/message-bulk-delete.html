@@ -1,0 +1,35 @@
+<div class="modal fade" id="messageBulkDeleteModal" tabindex="-1" role="dialog"
+    aria-labelledby="messageBulkDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="messageBulkDeleteModalLabel">Удалить сообщения по периоду времени</h5>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="messageBulkDeleteFrom">Откуда (необязательно)</label>
+                        <input type="date" id="messageBulkDeleteFrom" class="form-control">
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="messageBulkDeleteTo">Пока, наконец,</label>
+                        <input type="date" id="messageBulkDeleteTo" class="form-control">
+                    </div>
+                </div>
+                <p id="messageBulkDeletePreview" class="mb-1"></p>
+                <p id="messageBulkDeleteQuotaInfo" class="small text-secondary mb-1"></p>
+                <p class="small text-secondary mb-0">Применяется ко всему почтовому ящику, независимо от
+                    Поиск, фильтр и папка. Новости наконец-то закончились
+                    Почтовый ящик с объявлениями удален.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+                <button type="button" id="messageBulkDeleteStart" class="btn btn-danger" disabled>
+                    Удалить сообщения</button>
+            </div>
+        </div>
+    </div>
+</div>

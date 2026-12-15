@@ -1,0 +1,683 @@
+<style>
+    #feedSettingsModal .nav-tabs .nav-link {
+        color: #6c757d;
+        border-color: #dee2e6 #dee2e6 #fff;
+    }
+    #feedSettingsModal .nav-tabs .nav-link:hover {
+        color: #495057;
+    }
+    #feedSettingsModal .nav-tabs .nav-link.active {
+        color: #495057;
+        background-color: #ffc107;
+        border-color: #dee2e6 #dee2e6 #ffc107;
+    }
+    #feedSettingsModal .source-type-toggle .btn {
+        min-width: 120px;
+    }
+    #feedSettingsModal .source-type-toggle .btn.active {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: #212529;
+    }
+    #feedSettingsModal .file-upload-zone {
+        border: 2px dashed #dee2e6;
+        border-radius: 0.375rem;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    #feedSettingsModal .file-upload-zone:hover {
+        border-color: #ffc107;
+        background-color: #fafafa;
+    }
+    #feedSettingsModal .file-upload-zone.has-file {
+        border-color: #28a745;
+        background-color: #f0fff0;
+    }
+    #feedSettingsModal .shipping-preview-button {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        padding: 0.625rem 0.875rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: all 0.15s;
+        width: 100%;
+        text-align: left;
+    }
+    #feedSettingsModal .shipping-preview-button:hover {
+        background-color: #e9ecef;
+        border-color: #ced4da;
+    }
+    #feedSettingsModal .feed-sync-order-item {
+        display: block;
+    }
+    #feedSettingsModal .feed-sync-order-row {
+        display: flex;
+        align-items: center;
+    }
+    #feedSettingsModal .feed-sync-order-row .switch {
+        margin-bottom: 0;
+        flex: 0 0 auto;
+    }
+    #feedSettingsModal .feed-sync-order-label {
+        margin-left: 0.75rem;
+        line-height: 1.4;
+    }
+    #feedSettingsModal .feed-sync-order-hint {
+        display: block;
+        margin-top: 0.5rem;
+    }
+</style>
+
+<div class="modal fade" id="feedSettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="feedSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Настройки ленты</h5>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveFeedSettingsModal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.25em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <!-- Tab Navigation -->
+                    <ul class="nav nav-tabs mb-4" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active text-dark" data-toggle="tab" href="#feed-source-tab" role="tab">
+                                Источник
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#feed-transfer-tab" role="tab">
+                                Трансмиссия
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#feed-sync-tab" role="tab">
+                                Синхронизация
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#feed-advanced-tab" role="tab">
+                                Расширенный
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+
+                        <!-- Quelle Tab -->
+                        <div class="tab-pane fade show active" id="feed-source-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Источник данных</h3>
+
+                                        <!-- Source Type Toggle -->
+                                        <div class="btn-group source-type-toggle mb-3 d-flex" role="group">
+                                            <button type="button" class="btn btn-outline-secondary active" id="feedSourceTypeUrl" data-type="url">
+                                                <i class="bi bi-link-45deg mr-1"></i> URL-адрес
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary" id="feedSourceTypeFile" data-type="file">
+                                                <i class="bi bi-file-earmark-arrow-up mr-1"></i> файл
+                                            </button>
+                                        </div>
+
+                                        <!-- URL Input -->
+                                        <div id="feedSourceUrlContainer">
+                                            <div class="form-group">
+                                                <label for="feedSourceUrl">URL-адрес фида</label>
+                                                <input type="url" class="form-control" id="feedSourceUrl"
+                                                    placeholder="https://example.com/feed.csv">
+                                                <small class="text-muted">CSV, JSON или XML-URL-канал</small>
+                                            </div>
+                                        </div>
+
+                                        <!-- File Upload -->
+                                        <div id="feedSourceFileContainer" style="display: none;">
+                                            <div class="file-upload-zone" id="feedFileDropZone">
+                                                <input type="file" id="feedFileInput" accept=".csv,.json,.xml,.xlsx,.xls" style="display: none;">
+                                                <i class="bi bi-cloud-upload" style="font-size: 2em; color: #6c757d;"></i>
+                                                <p class="mb-0 mt-2 text-muted">Перетащите или щелкните файл сюда</p>
+                                                <small class="text-muted">CSV, JSON, XML или XLSX</small>
+                                            </div>
+                                            <div id="feedFileInfo" class="mt-2" style="display: none;">
+                                                <span class="badge badge-success" id="feedFileName"></span>
+                                                <button type="button" class="btn btn-link btn-sm text-danger" id="feedFileRemove">
+                                                    <i class="bi bi-x-circle"></i> Удалить
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-warning full-rounded mt-3" id="readFeedSourceFromSettings">
+                                            <i class="bi bi-arrow-repeat mr-1"></i> Читать источник
+                                        </button>
+                                        <!-- Beispieldateien -->
+                                        <div class="mt-3 pt-3 border-top">
+                                            <small class="text-muted d-block mb-2">
+                                                <i class="bi bi-info-circle mr-1"></i>Загрузите файлы примеров:
+                                            </small>
+                                            <a href="#" id="feedDownloadExampleCSV" class="btn btn-outline-secondary btn-sm mr-1">
+                                                <i class="bi bi-filetype-csv mr-1"></i>CSV-файл
+                                            </a>
+                                            <a href="#" id="feedDownloadExampleXML" class="btn btn-outline-secondary btn-sm mr-1">
+                                                <i class="bi bi-filetype-xml mr-1"></i>XML
+                                            </a>
+                                            <a href="#" id="feedDownloadExampleXLSX" class="btn btn-outline-secondary btn-sm">
+                                                <i class="bi bi-filetype-xlsx mr-1"></i>XLSX
+                                            </a>
+                                        </div>
+                                        <div class="mt-3 pt-3 border-top">
+                                            <small class="text-muted">
+                                                <a href="#" id="feedResetFileLimitationHint">Показать примечание к файлу еще раз</a>
+                                            </small>
+                                        </div>
+                                        <div class="mt-3 pt-3 border-top">
+                                            <button type="button" class="btn btn-outline-danger btn-sm" id="feedResetAllFromSource">
+                                                <i class="bi bi-trash mr-1"></i> Полностью сбросить фид
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <!-- Erkannte Felder -->
+                                    <div class="border rounded p-4 mb-3" id="feedDetectedFieldsContainer" style="display: none;">
+                                        <h3 class="h5 mb-3">
+                                            Обнаруженные поля
+                                            <span class="badge badge-success ml-1" id="feedDetectedFieldsBadge">Автоматически</span>
+                                        </h3>
+                                        <div class="form-group">
+                                            <label for="feedFieldId">Поле идентификатора</label>
+                                            <select class="form-control w-100" id="feedFieldId">
+                                                <option value="">— Не признан —</option>
+                                            </select>
+                                            <small class="text-muted">Уникальный идентификатор каждого продукта</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldTitle">Поле заголовка</label>
+                                            <select class="form-control w-100" id="feedFieldTitle">
+                                                <option value="">— Не признан —</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldPrice">Поле цены</label>
+                                            <select class="form-control w-100" id="feedFieldPrice">
+                                                <option value="">— Не признан —</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldPriceType">Поле типа цены</label>
+                                            <select class="form-control w-100" id="feedFieldPriceType">
+                                                <option value="">— Недоступно —</option>
+                                            </select>
+                                            <small class="text-muted">Опционально для каждой линии подачи. Разрешено: Фиксированная цена/ФИКСИРОВАННАЯ, VB/ДОГОВОРНАЯ, Отдача/ОТДАЧА.</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldDescription">Поле описания</label>
+                                            <select class="form-control w-100" id="feedFieldDescription">
+                                                <option value="">— Не признан —</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Поля изображения</label>
+                                            <select class="form-control w-100" id="feedFieldImages" multiple size="3">
+                                            </select>
+                                            <small class="text-muted">Множественный выбор с помощью Ctrl/Cmd</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldStock">Поле инвентаря</label>
+                                            <select class="form-control w-100" id="feedFieldStock">
+                                                <option value="">— Недоступно —</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldStatus">Поле статуса</label>
+                                            <select class="form-control w-100" id="feedFieldStatus">
+                                                <option value="">— Недоступно —</option>
+                                            </select>
+                                            <small class="text-muted">Допустимые значения: активный/неактивный (также активный/неактивный, да/нет, 1/0, правда/ложь). Определяет, будет ли объявление опубликовано или удалено.</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="feedFieldZipCode">Поле почтового индекса</label>
+                                            <select class="form-control w-100" id="feedFieldZipCode">
+                                                <option value="">— Недоступно —</option>
+                                            </select>
+                                            <small class="text-muted">5-значный почтовый индекс для каждого объявления. Без этого столбца вступает в силу почтовый индекс профиля.</small>
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label for="feedFieldPartnerAdLink">Внешняя ссылка (партнерская ссылка)</label>
+                                            <select class="form-control w-100" id="feedFieldPartnerAdLink">
+                                                <option value="">— Недоступно —</option>
+                                            </select>
+                                            <small class="text-muted">Только для коммерческих объявлений о вакансиях. Игнорируется, если объявление не попадает в категорию вакансий.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Übertragung Tab -->
+                        <div class="tab-pane fade" id="feed-transfer-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Настройки ИИ</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedUseOriginalTitle" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Использовать оригинальное название</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedUseOriginalDescription" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Использовать оригинальное описание</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedAiInstructions">Инструкции ИИ</label>
+                                                    <textarea class="form-control" id="feedAiInstructions" rows="3"
+                                                        placeholder="например Используйте дружелюбный тон и упомяните бренд в заголовке..."></textarea>
+                                                    <small class="text-muted">Дополнительные инструкции для ИИ при создании рекламы</small>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4">
+                                        <h3 class="h5 mb-3">Сравнение существующих объявлений</h3>
+                                        <p class="text-muted small mb-3">
+                                            Сопоставляет существующие объявления с записями вашего фида. Это означает, что существующие объявления не воссоздаются.
+                                            но в будущем будет синхронизирован с фидом по идентификатору продукта, SKU, названию, описанию и цене.
+                                        </p>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedMatchSearchScope">Область поиска</label>
+                                                    <select id="feedMatchSearchScope" class="form-control">
+                                                        <option value="both">Название и описание</option>
+                                                        <option value="title">Только заголовок</option>
+                                                        <option value="description">Только описание</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedMatchMode">Режим поиска</label>
+                                                    <select id="feedMatchMode" class="form-control">
+                                                        <option value="contains">Содержит</option>
+                                                        <option value="word">Целое слово</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <button id="feedMatchExistingAds" type="button" class="btn btn-outline-primary full-rounded">
+                                                    <i class="bi bi-link-45deg"></i> Сравните существующие объявления
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Настройки цен</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedPriceType">Тип цены</label>
+                                                    <select class="form-control" id="feedPriceType">
+                                                        <option value="FIXED">Фиксированная цена</option>
+                                                        <option value="NEGOTIABLE">ВБ (переговорная основа)</option>
+                                                        <option value="GIVE_AWAY">Отдать</option>
+                                                    </select>
+                                                    <small class="text-muted">Резервный вариант, если поле типа цены не назначено или значение фида пусто/недействительно.</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedWholeEuroOnly" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Принимайте только целые евро</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Раунды корректируют цены до полных евро перед рекламой и синхронизацией.</small>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedNetToGross" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Преобразовать нетто в брутто</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Добавляет выбранную ниже ставку НДС к чистым ценам из фида.</small>
+                                                <div class="mt-2 ml-5" id="feedVatRateContainer" style="display: none;">
+                                                    <label class="small text-muted">Ставка НДС (%)</label>
+                                                    <input type="number" class="form-control" id="feedVatRate" value="19" min="0" max="100" step="0.1" style="max-width: 100px;">
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Доставка &amp; Расположение</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedShippingEnabled" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Установить параметры доставки</span>
+                                                </div>
+                                                <div id="feedShippingOptionsContainer" class="mt-2" style="display: none;">
+                                                    <button type="button" class="btn shipping-preview-button" id="feedShippingPreviewButton">
+                                                        <span id="feedShippingPreviewValue" class="text-muted">Не исправлено</span>
+                                                        <i class="bi bi-chevron-right text-muted"></i>
+                                                    </button>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedShowPhoneNumber" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Показывать номер телефона в объявлении</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">При создании новых объявлений установите флажок «Объявления» для номера телефона.</small>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedShowAddress" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Опубликовать адрес в объявлении</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">При создании новых объявлений установите флажок «Объявления» для адреса.</small>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Synchronisation Tab -->
+                        <div class="tab-pane fade" id="feed-sync-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Сравнение изменений</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedSyncPrice" type="checkbox" class="success" checked />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Цена синхронизации</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedSyncTitle" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Синхронизировать треки</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedSyncDescription" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Описание синхронизации</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedSyncImages" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Синхронизировать изображения</span>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedSyncShipping" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Синхронизировать доставку</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Поворачивает нижнюю часть <em>Доставка &amp; Расположение</em> Выбранный параметр также применяется к существующим дисплеям при каждой синхронизации.</small>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Создать новые объявления</h3>
+                                        <div class="form-group mb-0">
+                                            <label for="feedMaxCreationsPerSync">Макс. творений за синхронизацию</label>
+                                            <input type="number" class="form-control" id="feedMaxCreationsPerSync" value="20" min="1" max="100" />
+                                            <small class="text-muted">Применяется к параметрам «Сопоставить все» и «Автосинхронизация».</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3" id="feedAutoSyncContainer">
+                                        <h3 class="h5 mb-3">Автоматическая синхронизация</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="feedAutoSyncEnabled" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Включить автоматическую синхронизацию</span>
+                                            </li>
+                                        </ul>
+                                        <div id="feedAutoSyncOptions" style="display: none;">
+                                            <div class="form-group mt-3 mb-2">
+                                                <label for="feedAutoSyncInterval">Интервал (минуты)</label>
+                                                <select id="feedAutoSyncInterval" class="form-control">
+                                                    <option value="60">Ежечасно</option>
+                                                    <option value="120">Каждые 2 часа</option>
+                                                    <option value="360" selected>Каждые 6 часов</option>
+                                                    <option value="720">Каждые 12 часов</option>
+                                                    <option value="1440">Ежедневно</option>
+                                                </select>
+                                            </div>
+                                            <ul class="list-group settings-container mb-2">
+                                                <li class="list-group-item">
+                                                    <label class="switch">
+                                                        <input id="feedAutoSyncAutoCreate" type="checkbox" class="success" checked />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Рекламируйте новые продукты автоматически</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div id="feedAutoSyncStatus" class="mt-2" style="display: none;">
+                                            <small class="text-muted">
+                                                <span id="feedAutoSyncStatusText"></span>
+                                            </small>
+                                        </div>
+                                        <div id="feedAutoSyncPermissionHint" class="alert alert-warning mt-2 mb-0 small" style="display: none;">
+                                            <i class="bi bi-exclamation-triangle mr-1"></i>
+                                            Требуется разрешение за кадром.
+                                            <a href="#" id="feedAutoSyncRequestPermission">Предоставить авторизацию</a>
+                                        </div>
+                                        <div id="feedAutoSyncLicenseHint" class="alert alert-info mt-2 mb-0 small" style="display: none;">
+                                            <i class="bi bi-info-circle mr-1"></i>
+                                            Автосинхронизация доступна начиная с пакета «Бизнес».
+                                        </div>
+                                        <div id="feedAutoSyncUrlOnlyHint" class="alert alert-secondary mt-2 mb-0 small" style="display: none;">
+                                            <i class="bi bi-info-circle mr-1"></i>
+                                            Автосинхронизация доступна только для URL-каналов.
+                                        </div>
+                                        <div id="feedAutoSyncLastRun" class="mt-2" style="display: none;">
+                                            <small class="text-muted">
+                                                Последняя синхронизация: <span id="feedAutoSyncLastRunTime">-</span>
+                                            </small>
+                                            <button type="button" class="btn btn-outline-primary btn-sm ml-2" id="feedTriggerManualSync">
+                                                <i class="bi bi-arrow-clockwise mr-1"></i>Синхронизировать сейчас
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Если товар отсутствует в ленте</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedOnSourceDeleted">действие</label>
+                                                    <select id="feedOnSourceDeleted" class="form-control">
+                                                        <option value="mark">Просто отметьте</option>
+                                                        <option value="pause">Приостановить рекламу</option>
+                                                        <option value="delete">Удалить объявление</option>
+                                                    </select>
+                                                    <small class="text-muted">Пауза/удаление только после успешного запуска ленты</small>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Если продукт помечен как «Неактивный»</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedInactiveAction">действие</label>
+                                                    <select id="feedInactiveAction" class="form-control">
+                                                        <option value="delete">Удалить объявление</option>
+                                                        <option value="pause">Приостановить рекламу</option>
+                                                    </select>
+                                                    <small class="text-muted">Применяется только в том случае, если назначен столбец состояния. С частыми сменами активных/неактивных <strong>Пауза</strong> рекомендуется — в противном случае новые adId и AI будут стоить при каждой повторной активации.</small>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Erweitert Tab -->
+                        <div class="tab-pane fade" id="feed-advanced-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Опции парсинга</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item" id="feedAdvancedDelimiterContainer" style="display: none;">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedAdvancedDelimiter">CSV-разделитель</label>
+                                                    <select id="feedAdvancedDelimiter" class="form-control">
+                                                        <option value="">Автоматическое обнаружение</option>
+                                                        <option value=",">запятая (,)</option>
+                                                        <option value=";">точка с запятой (;)</option>
+                                                        <option value="	">Вкладка</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item" id="feedAdvancedHasHeaderRowContainer" style="display: none;">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="feedAdvancedHasHeaderRow" type="checkbox" class="success" checked />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Первая строка содержит имена столбцов</span>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item" id="feedAdvancedEncodingContainer" style="display: none;">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedAdvancedEncoding">Datei-кодирование</label>
+                                                    <select id="feedAdvancedEncoding" class="form-control">
+                                                        <option value="utf-8">UTF-8</option>
+                                                        <option value="windows-1252">Windows 1252</option>
+                                                        <option value="iso-8859-1">ИСО-8859-1</option>
+                                                    </select>
+                                                    <small class="text-muted">Только для локальных файловых каналов. После внесения изменений выберите файл еще раз.</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item" id="feedAdvancedArrayKeyContainer" style="display: none;">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedAdvancedArrayKey">Путь к массиву JSON</label>
+                                                    <input type="text" class="form-control" id="feedAdvancedArrayKey"
+                                                        placeholder="например данные.продукты">
+                                                    <small class="text-muted">Путь к массиву для вложенного JSON</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item" id="feedAdvancedRecordPathContainer" style="display: none;">
+                                                <div class="form-group mb-0">
+                                                    <label for="feedAdvancedRecordPath">Путь к записи XML</label>
+                                                    <input type="text" class="form-control" id="feedAdvancedRecordPath"
+                                                        placeholder="например канал.элемент">
+                                                    <small class="text-muted">Путь к повторяющемуся элементу</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item" id="feedAdvancedNoOptions">
+                                                <span class="text-muted">Опции парсинга появляются после первоначальной загрузки.</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Порядок синхронизации</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item feed-sync-order-item">
+                                                <div class="feed-sync-order-row">
+                                                    <label class="switch">
+                                                        <input id="feedDeleteOrphansBeforeCreate" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="feed-sync-order-label">Сначала удалите отсутствующие объявления в фиде.</span>
+                                                </div>
+                                                <small class="text-muted feed-sync-order-hint">
+                                                    Действует только в том случае, если для параметра «Если товар отсутствует в ленте» установлено значение «Удалить объявление». Полезно для полностью занятых PRO-аккаунтов, чтобы свободные места создавались до появления новой рекламы.
+                                                </small>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Неудачные попытки синхронизации</h3>
+                                        <p class="text-muted small mb-3">
+                                            Удаляет старые сбои в подаче, блокировки продуктов и текущие состояния синхронизации. Назначения и настройки фидов сохраняются.
+                                        </p>
+                                        <button type="button" class="btn btn-outline-warning btn-sm" id="feedResetRetryQueue">
+                                            <i class="bi bi-arrow-counterclockwise mr-1"></i>Неудачные попытки & Сброс блокировок
+                                        </button>
+                                    </div>
+
+                                    <div class="border border-danger rounded p-4" id="feedResetContainer">
+                                        <h3 class="h5 mb-3 text-danger">Сбросить данные фида</h3>
+                                        <p class="text-muted small mb-3">Удаляет все ассоциации и настройки каналов. Реклама на объявлениях останется.</p>
+                                        <button type="button" class="btn btn-outline-danger btn-sm" id="feedResetAll">
+                                            <i class="bi bi-trash mr-1"></i>Сброс
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

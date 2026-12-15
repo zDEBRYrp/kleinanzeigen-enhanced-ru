@@ -1,0 +1,533 @@
+<style>
+    #shopifySettingsModal .nav-tabs .nav-link {
+        color: #6c757d;
+        border-color: #dee2e6 #dee2e6 #fff;
+    }
+    #shopifySettingsModal .nav-tabs .nav-link:hover {
+        color: #495057;
+    }
+    #shopifySettingsModal .nav-tabs .nav-link.active {
+        color: #495057;
+        background-color: #ffc107;
+        border-color: #dee2e6 #dee2e6 #ffc107;
+    }
+    #shopifySettingsModal .shipping-preview-button {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        padding: 0.625rem 0.875rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: all 0.15s;
+        width: 100%;
+        text-align: left;
+    }
+    #shopifySettingsModal .shipping-preview-button:hover {
+        background-color: #e9ecef;
+        border-color: #ced4da;
+    }
+    #shopifySettingsModal .attribute-metafield-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border: 1px solid #e9ecef;
+        border-radius: 0.375rem;
+        margin-bottom: 0.5rem;
+        background-color: #fafafa;
+    }
+    #shopifySettingsModal .attribute-metafield-row .attr-field {
+        flex: 1;
+        min-width: 0;
+    }
+    #shopifySettingsModal .attribute-metafield-row .attr-field-level {
+        flex: 0 0 130px;
+    }
+    #shopifySettingsModal .attribute-metafield-row .attr-field label {
+        display: block;
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-bottom: 0.25rem;
+    }
+    #shopifySettingsModal .attribute-metafield-row .btn-remove-attribute {
+        flex-shrink: 0;
+        padding: 0.375rem 0.5rem;
+        color: #dc3545;
+        border: none;
+        background: none;
+        cursor: pointer;
+        margin-bottom: 0.125rem;
+    }
+    #shopifySettingsModal .attribute-metafield-row .btn-remove-attribute:hover {
+        color: #a71d2a;
+    }
+</style>
+
+<div class="modal fade" id="shopifySettingsModal" tabindex="-1" role="dialog"
+    aria-labelledby="shopifySettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Настройки Shopify</h5>
+                <div class="pull-right">
+                    <button class="btn btn-link" id="saveShopifySettingsModal" data-dismiss="modal">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.25em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <!-- Tab Navigation -->
+                    <ul class="nav nav-tabs mb-4" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active text-dark" data-toggle="tab" href="#shopify-transfer-tab" role="tab">
+                                Трансмиссия
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#shopify-sync-tab" role="tab">
+                                Синхронизация
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#shopify-auto-tab" role="tab">
+                                автоматизация
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" data-toggle="tab" href="#shopify-connection-tab" role="tab">
+                                соединение
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+
+                        <!-- Übertragung Tab -->
+                        <div class="tab-pane fade show active" id="shopify-transfer-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Настройки цен</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifyPriceType">Тип цены</label>
+                                                    <select id="shopifyPriceType" class="form-control">
+                                                        <option value="FIXED">Фиксированная цена</option>
+                                                        <option value="NEGOTIABLE">ВБ (переговорная основа)</option>
+                                                        <option value="GIVE_AWAY">Отдать</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="shopifyWholeEuroOnly" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Принимайте только целые евро</span>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifyNetToGross" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Преобразовать нетто в брутто</span>
+                                                </div>
+                                                <div class="mt-2 ml-5" id="shopifyVatRateContainer" style="display: none;">
+                                                    <label class="small text-muted">Ставка НДС (%)</label>
+                                                    <input type="number" class="form-control" id="shopifyVatRate" value="19" min="0" max="100" step="0.1" style="max-width: 100px;">
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4">
+                                        <h3 class="h5 mb-3">Атрибут (метаполя)</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifyCategoryMetafield">Категория из Метафилда</label>
+                                                    <input type="text" class="form-control" id="shopifyCategoryMetafield" placeholder="например custom.product_type">
+                                                    <small class="text-muted">Для присвоения категории тематическим объявлениям. Формат: пространство имен.ключ.</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item d-block">
+                                                <label class="mb-2">Атрибут-Метаполя</label>
+                                                <small class="text-muted d-block mb-2">Значения автоматически сопоставляются с вариантами тематических объявлений.</small>
+                                                <div id="shopifyAttributeMetafieldsList"></div>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="shopifyAddAttributeMetafield">
+                                                    <i class="bi bi-plus-circle mr-1"></i>Добавить атрибут
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Доставка & Расположение</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifyShippingEnabled" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Установить параметры доставки</span>
+                                                </div>
+                                                <div id="shopifyShippingOptionsContainer" class="mt-2" style="display: none;">
+                                                    <button type="button" class="btn shipping-preview-button" id="shopifyShippingPreviewButton">
+                                                        <span id="shopifyShippingPreviewValue" class="text-muted">Не исправлено</span>
+                                                        <i class="bi bi-chevron-right text-muted"></i>
+                                                    </button>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifyPlzMetafield">Почтовый индекс Метаполя</label>
+                                                    <input type="text" class="form-control" id="shopifyPlzMetafield" placeholder="например custom.plz">
+                                                    <small class="text-muted">Индивидуальный почтовый индекс для каждого продукта. Формат: пространство имен.ключ.</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifyDescriptionMetafield">Описание из Метафилда</label>
+                                                    <input type="text" class="form-control" id="shopifyDescriptionMetafield" placeholder="например custom.description">
+                                                    <small class="text-muted">Перезаписывает описание по умолчанию. Формат: пространство имен.ключ.</small>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4">
+                                        <h3 class="h5 mb-3">язык</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifyUseGermanTranslation" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Используйте немецкий перевод</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Активируйте это, если ваш магазин НЕ на немецком языке и вы хотите использовать немецкий перевод для тематических объявлений. Убедитесь, что в Shopify есть переводы на немецкий язык — в противном случае будут использоваться значения по умолчанию.</small>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Synchronisation Tab -->
+                        <div class="tab-pane fade" id="shopify-sync-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 h-100">
+                                        <h3 class="h5 mb-3">Новый & удаленные продукты</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifySyncAutoCreateNew" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Рекламируйте новые продукты автоматически</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Создавайте тематические объявления с помощью ИИ</small>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifySyncOnProductDeleted">Если товар удален</label>
+                                                    <select id="shopifySyncOnProductDeleted" class="form-control">
+                                                        <option value="ignore">Удалить ссылку</option>
+                                                        <option value="pause">Приостановить рекламу</option>
+                                                        <option value="delete">Удалить объявление</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifySyncTitleRepairEnabled" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Сопоставление ремонтов на основе названия</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Полная синхронизация информационной панели: не связана&uuml;pfte активных/приостановленных объявлений по точному заголовку в соответствии со списком синхронизации Shopify&uuml;фен</small>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifySyncExcludeTerms">Исключить продукты</label>
+                                                    <input type="text" class="form-control" id="shopifySyncExcludeTerms" placeholder="Тест, черновик">
+                                                    <small class="text-muted">Термины в названии, разделенные запятыми</small>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifySyncFilterEnabled" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Фильтр товаров (белый список)</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Синхронизируйте только продукты с определенными значениями</small>
+                                                <div id="shopifySyncFilterContainer" class="mt-2 ml-5" style="display: none;">
+                                                    <!-- Filter 1 -->
+                                                    <div class="border rounded p-3 mb-3">
+                                                        <h6 class="mb-2 text-muted">Фильтр 1</h6>
+                                                        <div class="form-group mb-2">
+                                                            <label for="shopifySyncFilterSource" class="small text-muted">Источник фильтра</label>
+                                                            <select id="shopifySyncFilterSource" class="form-control form-control-sm">
+                                                                <option value="productType">Категория (тип продукта Shopify)</option>
+                                                                <option value="tags">теги</option>
+                                                                <option value="metafield">Метаполе (собственный ключ)</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group mb-2" id="shopifySyncFilterMetafieldContainer" style="display: none;">
+                                                            <label for="shopifySyncFilterMetafield" class="small text-muted">Метаполе (пространство имен.ключ)</label>
+                                                            <input type="text" class="form-control form-control-sm" id="shopifySyncFilterMetafield"
+                                                                   placeholder="например custom.product_type">
+                                                            <small class="text-muted">Формат: пространство имен.ключ.</small>
+                                                        </div>
+                                                        <div class="form-group mb-0">
+                                                            <label for="shopifySyncFilterValues" class="small text-muted">Допустимые значения</label>
+                                                            <input type="text" class="form-control form-control-sm" id="shopifySyncFilterValues"
+                                                                   placeholder="например распродажа, распродажа, торговая точка">
+                                                            <small class="text-muted">Значения, разделенные запятыми (подстановочный знак: * или % f&uuml;r заполнитель, например &bdquo;Таблица *&ldquo;)</small>
+                                                        </div>
+                                                    </div>
+                                                    <!-- Filter 2 -->
+                                                    <div class="border rounded p-3 mb-3">
+                                                        <div class="d-flex align-items-center mb-2">
+                                                            <label class="switch mb-0">
+                                                                <input id="shopifySyncFilter2Enabled" type="checkbox" class="success" />
+                                                                <span class="slider round"></span>
+                                                            </label>
+                                                            <h6 class="mb-0 ml-2 text-muted">Фильтр 2</h6>
+                                                        </div>
+                                                        <div id="shopifySyncFilter2Container" style="display: none;">
+                                                            <div class="form-group mb-2">
+                                                                <label for="shopifySyncFilter2Source" class="small text-muted">Источник фильтра</label>
+                                                                <select id="shopifySyncFilter2Source" class="form-control form-control-sm">
+                                                                    <option value="productType">Категория (тип продукта Shopify)</option>
+                                                                    <option value="tags">теги</option>
+                                                                    <option value="metafield">Метаполе (собственный ключ)</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group mb-2" id="shopifySyncFilter2MetafieldContainer" style="display: none;">
+                                                                <label for="shopifySyncFilter2Metafield" class="small text-muted">Метаполе (пространство имен.ключ)</label>
+                                                                <input type="text" class="form-control form-control-sm" id="shopifySyncFilter2Metafield"
+                                                                       placeholder="например custom.product_type">
+                                                                <small class="text-muted">Формат: пространство имен.ключ.</small>
+                                                            </div>
+                                                            <div class="form-group mb-0">
+                                                                <label for="shopifySyncFilter2Values" class="small text-muted">Допустимые значения</label>
+                                                                <input type="text" class="form-control form-control-sm" id="shopifySyncFilter2Values"
+                                                                       placeholder="например диван, стол, стул">
+                                                                <small class="text-muted">Значения, разделенные запятыми (подстановочный знак: * или % f&uuml;r заполнитель, например &bdquo;Таблица *&ldquo;)</small>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- AND-Hinweis -->
+                                                    <div id="shopifySyncFilterAndNotice" class="small text-info mb-2" style="display: none;">
+                                                        <i class="bi bi-info-circle mr-1"></i>Оба фильтра связаны оператором AND.&uuml;пфт. Продукт должен пройти оба фильтра.
+                                                    </div>
+                                                    <!-- Tabellen-Toggle -->
+                                                    <div class="d-flex align-items-center mt-2">
+                                                        <label class="switch mb-0">
+                                                            <input id="shopifySyncFilterTableEnabled" type="checkbox" class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="ml-2 small">Также применяется в таблице продуктов</span>
+                                                    </div>
+                                                    <small class="text-muted ml-5">Также фильтрует таблицу продуктов</small>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 mb-3">
+                                        <h3 class="h5 mb-3">Сравнение существующих объявлений</h3>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="shopifySyncPrice" type="checkbox" class="success" checked />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Цена синхронизации</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="shopifySyncTitle" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Синхронизировать треки</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="shopifySyncDescription" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Описание синхронизации</span>
+                                            </li>
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex">
+                                                    <label class="switch">
+                                                        <input id="shopifySyncPlz" type="checkbox" class="success" />
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="d-flex align-items-center ml-2">Синхронизировать почтовый индекс</span>
+                                                </div>
+                                                <small class="text-muted ml-5 mt-1">Требуется настроенное метаполе почтового индекса в разделе «Передача» → «Доставка». & Расположение</small>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="shopifySyncImages" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Синхронизировать изображения</span>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <label class="switch">
+                                                    <input id="shopifySkipExisting" type="checkbox" class="success" />
+                                                    <span class="slider round"></span>
+                                                </label>
+                                                <span class="d-flex align-items-center ml-2">Пропускайте те, которые уже рекламировались</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="border rounded p-4">
+                                        <h3 class="h5 mb-3">Акции</h3>
+                                        <p class="text-muted small mb-3">
+                                            <strong>Уникальные предметы без управления запасами?</strong> Оставьте оба на «Игнорировать».<br>
+                                            <strong>С управлением запасами?</strong> При 0 → пауза/удаление, при &gt;0 → повторно активировать.
+                                        </p>
+                                        <ul class="list-group settings-container">
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifySyncStockZero">Если инвентарь = 0</label>
+                                                    <select id="shopifySyncStockZero" class="form-control">
+                                                        <option value="ignore">игнорировать</option>
+                                                        <option value="pause">Приостановить рекламу</option>
+                                                        <option value="delete">Удалить объявление</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item">
+                                                <div class="form-group mb-0">
+                                                    <label for="shopifySyncStockPositive">В наличии &gt; 0</label>
+                                                    <select id="shopifySyncStockPositive" class="form-control">
+                                                        <option value="ignore">игнорировать</option>
+                                                        <option value="reactivate">Повторно активировать</option>
+                                                    </select>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Automatisierung Tab -->
+                        <div class="tab-pane fade" id="shopify-auto-tab" role="tabpanel">
+                            <!-- Hinweis для Nutzer ohne passende Online-Automatisierung -->
+                            <div class="alert alert-warning d-none" id="shopifyAutoSyncUpgradeNotice">
+                                <i class="bi bi-lock mr-2"></i>
+                                <strong>Shopify теперь в claseify Business</strong>
+                                <p class="mb-2 mt-1">Подключитесь один раз, а затем уточните. Business полностью автоматически синхронизирует ваши продукты Shopify онлайн.</p>
+                                <a href="https://zdebry.ru/business" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm">
+                                    <i class="bi bi-arrow-up-circle mr-1"></i>Посмотреть автосинхронизацию
+                                </a>
+                            </div>
+
+                            <div id="shopifyAutoSyncContent">
+                                <div class="alert alert-info mb-3">
+                                    <i class="bi bi-info-circle mr-2"></i>
+                                    <strong>Примечание:</strong> Во время синхронизации ваш компьютер и браузер должны быть активны.
+                                    Новый <a href="https://zdebry.ru/business" target="_blank" rel="noopener noreferrer" class="alert-link">классифицировать бизнес</a> Автоматическая синхронизация работает онлайн: вы управляете Shopify, мы позаботимся о синхронизации.
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-4 h-100">
+                                            <h3 class="h5 mb-3">Автоматическая синхронизация <span class="badge badge-warning ml-2">Бета</span></h3>
+                                            <p class="text-muted small mb-3">Синхронизирует только продукты Shopify. Существующие объявления не будут затронуты, и ими можно будет управлять независимо.</p>
+                                            <ul class="list-group settings-container">
+                                                <li class="list-group-item d-flex flex-column">
+                                                    <div class="d-flex">
+                                                        <label class="switch">
+                                                            <input id="shopifyAutoSyncEnabled" type="checkbox" class="success" />
+                                                            <span class="slider round"></span>
+                                                        </label>
+                                                        <span class="d-flex align-items-center ml-2">Включить автоматическую синхронизацию</span>
+                                                    </div>
+                                                    <small class="text-muted ml-5 mt-1">Синхронизирует продукты в фоновом режиме</small>
+                                                </li>
+                                                <li class="list-group-item" id="shopifyAutoSyncIntervalContainer" style="display: none;">
+                                                    <div class="form-group mb-0">
+                                                        <label for="shopifyAutoSyncInterval">Интервал синхронизации</label>
+                                                        <select id="shopifyAutoSyncInterval" class="form-control">
+                                                            <option value="360">Каждые 6 часов</option>
+                                                            <option value="720">Каждые 12 часов</option>
+                                                            <option value="1440">Каждые 24 часа</option>
+                                                        </select>
+                                                    </div>
+                                                </li>
+                                                <li class="list-group-item" id="shopifyAutoSyncStatusContainer" style="display: none;">
+                                                    <div class="form-group mb-0">
+                                                        <label>статус</label>
+                                                        <div id="shopifyAutoSyncStatus" class="text-muted small mb-2">Автосинхронизация еще не выполнена.</div>
+                                                        <button type="button" class="btn btn-outline-secondary btn-sm" id="shopifyTriggerAutoSync">
+                                                            <i class="bi bi-arrow-clockwise mr-1"></i>Теперь синхронизируйте вручную
+                                                        </button>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="border border-danger rounded p-4" id="shopifySyncCacheContainer" style="display: none;">
+                                            <h3 class="h5 mb-3 text-danger">Сбросить данные синхронизации</h3>
+                                            <p class="text-muted small mb-3">Удаляет все ссылки и индекс синхронизации. Реклама на объявлениях останется.</p>
+                                            <button type="button" class="btn btn-outline-danger btn-sm" id="shopifyClearSyncCache">
+                                                <i class="bi bi-trash mr-1"></i>Сброс
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Verbindung Tab -->
+                        <div class="tab-pane fade" id="shopify-connection-tab" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-4 h-100">
+                                        <h3 class="h5 mb-3">Статус подключения</h3>
+                                        <p id="shopifySettingsConnectionStatus" class="text-muted mb-2"></p>
+                                        <button type="button" id="shopifySettingsDisconnectButton" class="btn btn-outline-danger btn-sm d-none">
+                                            <i class="bi bi-unlink mr-1"></i>Отключить
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+<div class="px-3">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                Вдохновение для объявлений
+            </h2>
+
+        </div>
+        <!-- <div>
+            <button id="example-usage-rules" class="btn btn-link p-0 mr-3">
+                <i class="bi bi-info-circle" style="font-size:1.8em;"></i>
+            </button>
+            <a href="https://youtu.be/AHzIyHwxH_M" target="_blank" id="example-usage-youtube" class="btn btn-link p-0">
+                <i class="bi bi-youtube" style="font-size:1.8em;"></i>
+            </a>
+        </div> -->
+    </div>
+    <p class="mx-5">Используйте эти идеи в качестве основы для своих объявлений.<br>Хочешь нашу?
+        Используйте дизайн тематических объявлений, а затем смело смотрите <a target="_blank"
+            href="https://kleinanzeigen-enhanced.de/go/erweiterung-inspirationen-designs-link">здесь</a>.</p>
+
+    <!-- <div id="exampleTableToolbar" class="d-flex align-items-center">
+        <div class="btn-group ml-2" role="group" aria-label="Actions">
+            <button id="openExamplesBulkEK" class="btn btn-link text-decoration-none" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor"
+                    class="bi bi-box-arrow-up-right mb-1 text-warning" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z" />
+                    <path fill-rule="evenodd"
+                        d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z" />
+                </svg>
+                <span class="text-warning">Bei Kleinanzeigen öffnen</span>
+            </button>
+        </div>
+    </div> -->
+
+    <table id="templateExamplesTable"></table>
+
+</div>
+
+<!-- Custom View -->
+<template id="TemplateExamplesCardView">
+    <div class="col mt-3">
+        <div class="card h-100 card-hover">
+            <img src="%IMAGE%" class="card-view-image">
+            <!-- <div class="card-img-overlay d-flex align-items-start justify-content-end h-25">
+                <label>
+                    <input data-index="%ROWID%" type="checkbox" class="customViewCheckboxExamples">
+                    <span></span>
+                </label>
+            </div> -->
+            <div class="card-body">
+                <h5 class="card-title">%ЗАГОЛОВОК%</h5>
+                <p class="card-text">%ОПИСАНИЕ%</p>
+            </div>
+            <!-- <div class="card-footer">
+                %ONLYIMAGES%
+            </div> -->
+            <div class="card-footer d-flex justify-content-center">
+                <div class="d-flex flex-row" role="group" aria-label="Действия">
+                    <button data-example-id="%ID%" title="Загрузить в объявления" type="button"
+                        class="btn btn-link editTemplateEK">
+                        <i class="bi bi-box-arrow-up-right" style="font-size: 1.5em;"></i>
+                    </button>
+                    <button data-example-id="%ID%" title="Сохранить в инвентарь" type="button"
+                        class="btn btn-link saveExampleAsTemplate ml-2">
+                        <i class="bi bi-box-seam" style="font-size: 1.5em;"></i>
+                    </button>
+                    <!-- <button data-example-id="%ID%" title="Link zum teilen abrufen" type="button"
+                        class="btn btn-link createExampleShareLink ml-2">
+                        <i class="bi bi-share" style="font-size: 1.5em;"></i>
+                    </button> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

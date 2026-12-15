@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Kleinanzeigen-Enhanced Dashboard" />
+  <meta name="author" content="Richard Kerber" />
+
+  <title>
+    Экспорт объявления в формате PDF — из Kleinanzeigen-Enhanced
+  </title>
+
+  <link rel="stylesheet" href="css/libs/bootstrap.css">
+  <link rel="stylesheet" href="css/atlantis.css">
+  <style>
+    .conversations-body .message-in .message-body .message-content {
+      background: #fff;
+      border: 2px solid #000;
+      color: #000;
+      border-radius: 1.25rem;
+    }
+
+    .conversations-body .message-out .message-body .message-content .content {
+      color: #000 !important;
+    }
+
+    .conversations-body .message-out .message-body .date,
+    .conversations-body .message-in .message-body .date {
+      color: #2c2c2c;
+    }
+
+    .conversations-body .message-in {
+      margin-right: 20%;
+    }
+
+    .conversations-body .message-out {
+      margin-left: 20%;
+    }
+
+    .pdf-attachment {
+      display: block;
+      margin-top: 8px;
+      break-inside: avoid;
+      break-inside: avoid-page;
+      page-break-inside: avoid;
+    }
+
+    .pdf-attachment .img-thumbnail {
+      display: block;
+      width: 50% !important;
+      max-width: 100%;
+      height: auto;
+      margin-top: 0;
+      break-inside: avoid;
+      break-inside: avoid-page;
+      page-break-inside: avoid;
+    }
+
+    .pdf-system-message {
+      margin: 12px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: #6c757d;
+    }
+
+    .pdf-attachment-error {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #6c757d;
+    }
+
+    @media print {
+      .conversations-body .message-content-wrapper {
+        display: block;
+        clear: both;
+      }
+
+      .conversations-body .message {
+        display: block;
+        float: none;
+        clear: both;
+        table-layout: auto;
+        overflow: visible;
+      }
+
+      .conversations-body .message-in {
+        margin-left: 0;
+        margin-right: 20%;
+      }
+
+      .conversations-body .message-out {
+        margin-left: 20%;
+        margin-right: 0;
+      }
+
+      .conversations-body .message-in .message-body,
+      .conversations-body .message-out .message-body {
+        display: block;
+        float: none;
+      }
+
+      .pdf-attachment,
+      .pdf-attachment .img-thumbnail {
+        break-inside: avoid;
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+      }
+
+      .pdf-attachment .img-thumbnail {
+        max-height: 260mm;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loadingDashboard" style="position:fixed;
+    height:100%;
+    width:100%;
+    background: linear-gradient(-45deg, #0A0B11, #1f283e) !important;
+    z-index:99999;">
+    <div style="position:absolute; top: 50%;
+    left: 50%;transform: translate(-50%,-50%);">
+      <object width="100" height="100" type="image/svg+xml" data="/images/LogoAnimation.svg" style="display: block; width: auto; 
+      margin: 0 auto;">
+        <!-- Your fall back here -->
+        <img src="/images/Logo.svg" />
+      </object>
+      <p class="h2 text-secondary">PDF создается...</p>
+    </div>
+  </div>
+  <div class="conversations-body">Загрузка...</div>
+
+  <script src="js/libs/jquery.js"></script>
+  <script src="js/libs/jquery-ui.js"></script>
+  <script src="js/components/globals.js"></script>
+  <script src="js/components/storage.js"></script>
+  <script src="js/components/helper.js"></script>
+  <script src="js/components/log.js"></script>
+  <script src="js/components/user.js"></script>
+  <script src="js/dashboard/components/conversation.js"></script>
+  <script src="js/sites/pdf-export.js"></script>
+</body>
+
+</html>

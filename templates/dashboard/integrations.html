@@ -1,0 +1,64 @@
+<div class="px-3 feature-show-integrations">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <div class="alert alert-warning" role="alert">
+                ❗ Эта функция будет <strong>Конец марта 2026 г.</strong> набор. Вы можете передавать товары напрямую через сайт Shopify, WooCommerce или Shopware — быстрее и без шаблона товара.
+            </div>
+            <h2 class="text-white">
+                <span id="integrations-counter"></span>
+                Соединения
+                <a href="https://kleinanzeigen-enhanced.de/anleitung/integrationen-woocommerce" target="_blank"
+                    class="btn btn-link" id="" title="Открыть инструкции">
+                    <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+                </a>
+            </h2>
+        </div>
+        <div>
+            <button id="addIntegrationsButton" type="button" class="btn btn-link text-secondary mt--3">
+                <i class="bi bi-plus-lg" style="font-size:3em;"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="connectionsTableToolbar">
+        <button id="syncIntegrations" class="btn btn-success mr-2">
+            <span class="button-text">Синхронизировать сейчас</span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+        </button>
+        <button id="bulkEditIntegrations" title="Редактировать выбранные соединения"
+            class="btn btn-link btn-xxl" disabled>
+            <i class="bi bi-pencil-square"></i>
+        </button>
+        <button id="bulkDeleteIntegrations" title="Удалить выбранные соединения"
+            class="btn btn-link btn-xxl" disabled>
+            <i class="bi bi-trash2"></i>
+        </button>
+        <span id="integrations-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+    <table id="integrationsTable"></table>
+</div>
+
+<!-- only-basic -->
+<div class="thumbnail text-center feature-show-integration-basic">
+    <img src="/images/dashboard/integrations_preview.png" class="img-fluid img-transparency thumbnail"
+        alt="Responsive image" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">Подключите системы магазина</div>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Импорт продукции</li>
+                    <li class="text-dark-blue">WooCommerce & Shopify</li>
+                    <li class="text-dark-blue">Просто опубликуйте как рекламу</li>
+                </ul>
+
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <div class="mt-4"></div>
+                <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-integrations-banner-button" target="_blank"
+                    class="btn btn-dark btn-lg mt-4">Сейчас
+                    информировать</a>
+            </div>
+        </div>
+    </div>
+</div>

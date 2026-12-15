@@ -1,0 +1,42 @@
+<div class="modal fade" id="onboardingModal" tabindex="-1" role="dialog"
+     aria-labelledby="onboardingModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content onboarding-modal-content">
+            <!-- Header mit Progress -->
+            <div class="modal-header onboarding-modal-header">
+                <span class="onboarding-step-counter" id="onboardingStepCounter">Шаг 1 из 10</span>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрыть">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="progress onboarding-progress mx-4 mb-4">
+                <div class="progress-bar onboarding-progress-bar" id="onboardingProgressBar"
+                     role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+
+            <!-- Body: Scrollbarer Content-Bereich -->
+            <div class="modal-body onboarding-modal-body">
+                <div id="onboardingStepContent">
+                    <!-- Step-Inhalt wird per JS eingefügt -->
+                </div>
+            </div>
+
+            <!-- Footer mit Navigation -->
+            <div class="modal-footer onboarding-modal-footer">
+                <button type="button" class="btn btn-outline-secondary" id="onboardingBtnSkip">
+                    Пропустить
+                </button>
+                <div class="onboarding-footer-nav">
+                    <button type="button" class="btn btn-outline-secondary d-none" id="onboardingBtnBack">
+                        <i class="bi bi-arrow-left mr-1"></i> Назад
+                    </button>
+                    <button type="button" class="btn btn-warning" id="onboardingBtnNext">
+                        Далее <i class="bi bi-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

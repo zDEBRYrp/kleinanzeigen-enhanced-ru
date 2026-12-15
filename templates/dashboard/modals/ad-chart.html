@@ -1,0 +1,32 @@
+<div class="modal fade" id="adChartModal" tabindex="-1" role="dialog" aria-labelledby="adChartModalLabel"
+	aria-hidden="true">
+	<div class="modal-dialog modal-xxl" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 class="modal-title" id="adChartModalLabel">Текущая статистика</h3>
+				<div class="pull-right">
+					<button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+						<i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+					</button>
+				</div>
+			</div>
+			<div class="modal-body">
+				<div class="dropdown">
+					<button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+						data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						период
+					</button>
+					<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+						<button class="dropdown-item btn btn-primary" type="button" data-value="7">7 Взять</button>
+						<button class="dropdown-item btn btn-primary" type="button" data-value="30">30 дублей</button>
+						<button class="dropdown-item btn btn-primary" type="button" data-value="90">90 крыш</button>
+						<button class="dropdown-item btn btn-primary" type="button" data-value="all">Все</button>
+					</div>
+				</div>
+				<div class="chart-container" style="min-height: 300px">
+					<canvas id="adChart"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

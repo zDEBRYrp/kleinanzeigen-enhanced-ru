@@ -1,0 +1,22 @@
+<div class="modal fade" id="addMessageFolderModal" tabindex="-1" role="dialog"
+    aria-labelledby="addMessageFolderModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addMessageFolderModalLabel">Выбрать папку</h5>
+                <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                    <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small mb-3">Выберите папку, в которую вы хотите переместить текущее сообщение. Совет: Щелкните сообщение правой кнопкой мыши, чтобы открыть контекстное меню.</p>
+                <select id="messageFolderSelect" class="form-control">
+                    <option value="">Пожалуйста, выберите</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="confirmAddMessageFolder">Добавить</button>
+            </div>
+        </div>
+    </div>
+</div>

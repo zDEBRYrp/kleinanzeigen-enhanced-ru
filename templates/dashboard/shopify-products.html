@@ -1,0 +1,90 @@
+<div class="mx-3 feature-show-integrations">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                Покупайте продукты
+                <button class="btn btn-link p-0" id="reloadShopifyProducts" title="Перезагрузить товары">
+                    <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+                </button>
+                <a href="https://kleinanzeigen-enhanced.de/anleitung/shop-integrationen-mit-ki-uebertragung/" target="_blank" class="btn btn-link" title="Открыть инструкции">
+                    <i class="bi bi-question-circle text-secondary" style="font-size:1.8em"></i>
+                </a>
+                <span class="badge badge-warning ml-2">Бета</span>
+            </h2>
+        </div>
+        <div class="text-right">
+            <button id="bulkSyncShopifyAds" class="btn btn-success full-rounded" title="Выполнить полную синхронизацию">
+                <i class="bi bi-arrow-repeat"></i> Сопоставить всех
+            </button>
+            <div id="shopifyLastSyncInfo" class="text-muted small mt-1" style="font-size: 0.75rem;">
+                Последняя синхронизация: <span id="shopifyLastSyncTimestamp">Никогда</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-5 mx-5">
+        <div class="input-group">
+            <input type="search" id="search-shopify-products" class="search form-control" placeholder="Поиск товаров (название, номер позиции, описание, категория)">
+            <div class="input-group-append">
+                <select id="shopifyCategoryFilter" class="custom-select" style="border:1px solid #6c757d;border-radius:0;">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+            <div class="input-group-append filter-buttons">
+                <button id="shopifyLinkedFilter" class="btn btn-outline-secondary hover-warning-bg" type="button">
+                    Связано
+                </button>
+            </div>
+            <div class="input-group-append">
+                <span class="input-group-text">Цена:</span>
+            </div>
+            <input type="number" id="shopifyPriceFrom" class="form-control" placeholder="От" style="width: 80px;" min="0" step="0.01">
+            <input type="number" id="shopifyPriceTo" class="form-control" placeholder="Бис" style="width: 80px;" min="0" step="0.01">
+            <div class="input-group-append">
+                <button id="shopifyPriceFilterClear" class="btn btn-outline-secondary" title="Сбросить ценовой фильтр" style="display: none;">
+                    <i class="bi bi-x-circle"></i>
+                </button>
+                <button id="shopifyResetFilter" class="btn btn-outline-secondary full-rounded-right" type="button">
+                    Сброс
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shopifyTableToolbar" class="columns columns-right btn-group float-left">
+        <button id="bulkTransferShopifyWithAI" class="special-ai-button full-rounded" disabled>
+            <i class="bi bi-stars"></i> Реклама с помощью ИИ (выбор)
+        </button>
+        <button id="bulkSaveShopifyTemplates" class="btn btn-outline-primary full-rounded ml-3" disabled>
+            <i class="bi bi-box-seam"></i> Сохранить в инвентарь (выбор)
+        </button>
+        <span id="shopify-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+    <table id="shopifyProductTable"></table>
+</div>
+
+<!-- only-basic -->
+<div class="thumbnail text-center feature-show-integration-basic">
+    <img src="/images/dashboard/integrations_preview.png" class="img-fluid img-transparency thumbnail"
+        alt="Responsive image" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">Shopify теперь доступен в claseify Business</div>
+                <p class="text-dark-blue text-left mb-3">
+                    Новое соединение Shopify работает онлайн через Clasify Business, а не локально в Classifieds-Enhanced.
+                </p>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Настройте его один раз, а затем синхронизируйте полностью автоматически.</li>
+                    <li class="text-dark-blue">Продолжайте поддерживать продукты в Shopify в обычном режиме.</li>
+                    <li class="text-dark-blue">claseify Business позаботится о синхронизации</li>
+                </ul>
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <div class="mt-4"></div>
+                <a href="https://zdebry.ru/business" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-dark btn-lg mt-4">Посмотреть классификацию Бизнес</a>
+            </div>
+        </div>
+    </div>
+</div>

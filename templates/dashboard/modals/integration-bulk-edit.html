@@ -1,0 +1,56 @@
+<!-- Bulk Edit Modal -->
+<div class="modal fade" id="integrationBulkEditModal" tabindex="-1" role="dialog"
+    aria-labelledby="integrationBulkEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="integrationBulkEditModalLabel">Редактировать соединения</h3>
+                <div>
+                    <button class="btn btn-link" id="saveIntegrationBulkEdit">
+                        <i class="bi bi-check-lg text-secondary" style="font-size:2em"></i>
+                    </button>
+                    <button class="btn btn-link ke-hide" disabled id="saveIntegrationBulkEditLoading">
+                        <span class="spinner-grow spinner-grow" role="status" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="btn btn-link" data-dismiss="modal" aria-label="Закрывать">
+                        <i class="bi bi-x-lg text-secondary" style="font-size:1.5em"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="integrationBulkEditForm">
+                    <!-- Status ändern -->
+                    <div class="form-group">
+                        <label>Изменить статус</label>
+                        <select class="form-control" id="bulkEditStatus">
+                            <option value="">Без изменений</option>
+                            <option value="active">Активный</option>
+                            <option value="inactive">Неактивный</option>
+                        </select>
+                    </div>
+
+                    <!-- Aktion bei Lagerbestand 0 -->
+                    <div class="form-group">
+                        <label>Действие на уровне запаса 0</label>
+                        <select class="form-control" id="bulkEditStockAction">
+                            <option value="">Без изменений</option>
+                            <option value="ignore">Игнорировать инвентарь (всегда синхронизировать)</option>
+                            <option value="pauseAd">Приостановить рекламу</option>
+                            <option value="deleteAd">Удалить объявление</option>
+                            <option value="noAction">Нет действий</option>
+                        </select>
+                    </div>
+
+                    <!-- Import Template ändern -->
+                    <div class="form-group">
+                        <label>Изменить базовый артикул</label>
+                        <select class="form-control" id="bulkEditImportTemplate">
+                            <option value="">Пожалуйста, выберите</option>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

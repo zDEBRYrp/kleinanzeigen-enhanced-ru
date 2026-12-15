@@ -1,0 +1,92 @@
+<div class="px-3 only-premium">
+    <div class="d-flex mx-5 mt-1 mb-2">
+        <div class="mr-auto">
+            <h2 class="text-white">
+                <span id="ebay-ads-counter"></span>
+                объявления eBay
+                <button class="btn btn-link p-0" id="reloadEbayListings">
+                    <i class="bi bi-arrow-clockwise text-secondary" style="font-size:2em;"></i>
+                </button>
+            </h2>
+            <div id="ebayConnectedAccount" class="text-muted ke-hidden">
+                <i class="bi bi-person-check"></i>
+                Подключено как:
+                <a id="ebayConnectedAccountLink" target="_blank" rel="noopener"
+                    title="Открыть профиль eBay">
+                    <strong id="ebayConnectedAccountName"></strong>
+                    <i class="bi bi-box-arrow-up-right small"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info mb-3" role="alert">
+        <p class="mb-1">
+            Перенесите свои продукты eBay <strong>с ИИ</strong> прямо в объявления или загрузите их в редактор.
+            Передача AI <strong>ограничено ежемесячно</strong> (<span class="ai-transfer-quota">соответствует вашему количеству предметов</span>), редактор можно использовать бесконечно.
+        </p>
+        <p class="mb-0">
+            <strong>Примечание:</strong> Благодаря передаче AI, <strong>новое объявление</strong> создано.
+            <a href="#" class="alert-link" data-toggle="modal" data-target="#feedbackModal" style="text-decoration: underline;">Оставьте отзыв</a>
+        </p>
+    </div>
+
+    <div class="my-5 mx-5">
+        <div class="input-group">
+            <input type="search" id="search-ebay-listings" class="search form-control" placeholder="Поисковые объявления (название, артикул, номер eBay, категория)">
+            <div class="input-group-append">
+                <select id="ebayStatusFilter" class="custom-select" style="border:1px solid #6c757d;border-radius:0;">
+                    <option value="">Все объявления</option>
+                    <option value="Aktiv">Только активные</option>
+                    <option value="Verkauft">Только продано</option>
+                    <option value="Nicht verkauft">Только не проданные</option>
+                </select>
+            </div>
+            <div class="input-group-append">
+                <select id="ebayCategoryFilter" class="custom-select" style="border:1px solid #6c757d;border-radius:0;" disabled>
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+            <div class="input-group-append">
+                <button id="ebayResetFilter" class="btn btn-outline-secondary full-rounded-right" type="button">
+                    Сброс
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ebayTableToolbar" class="columns columns-right btn-group float-left">
+        <button id="bulkTransferEbayWithAI" class="special-ai-button full-rounded" disabled>
+            <i class="bi bi-stars"></i> Реклама с помощью ИИ (выбор)
+        </button>
+        <button id="bulkSaveEbayTemplates" class="btn btn-outline-primary full-rounded ml-3" disabled>
+            <i class="bi bi-box-seam"></i> Сохранить в инвентарь (выбор)
+        </button>
+        <span id="ebay-selection-counter" class="table-selection-counter ke-hidden" aria-live="polite"></span>
+    </div>
+
+    <table id="ebayListingTable"></table>
+</div>
+
+<div class="thumbnail text-center only-basic">
+    <img src="/images/dashboard/Vorschau_eBay-Listings.png" class="img-fluid img-transparency thumbnail"
+        alt="Responsive image" />
+    <div class="caption d-flex justify-content-center">
+        <div class="card bg-warning-gradient" style="width:550px">
+            <div class="card-body px-5 pt-5 pb-0">
+                <div class="h1 text-dark-blue font-weight-bold text-left">С сегодняшнего дня более эффективно.</div>
+                <ul class="pricing-content">
+                    <li class="text-dark-blue">Легкий перенос объявлений eBay в объявления</li>
+                    <li class="text-dark-blue">Очистить список всех ваших объявлений eBay</li>
+                    <li class="text-dark-blue">Всего от 4,99 евро в месяц — с годовой подпиской всего за 2,50 евро в месяц.</li>
+                </ul>
+
+            </div>
+            <div class="card-footer pt-0 px-5 text-right">
+                <a href="https://kleinanzeigen-enhanced.de/go/erweiterung-ebay-listings-banner-button" target="_blank"
+                    class="btn btn-dark btn-lg mt-4">Сейчас
+                    информировать</a>
+            </div>
+        </div>
+    </div>
+</div>

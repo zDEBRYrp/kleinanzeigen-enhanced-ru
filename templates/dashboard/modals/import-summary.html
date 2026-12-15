@@ -1,0 +1,103 @@
+<div class="modal fade" id="importSummaryModal" tabindex="-1" role="dialog" aria-labelledby="importSummaryModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title" id="importSummaryModalLabel">
+                    <i class="fa fa-check-circle text-success"></i> Импорт завершен
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success mb-3">
+                    <i class="fa fa-check"></i> Импорт успешно завершен!
+                </div>
+                
+                <div id="importSummaryContent">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+                
+                <div class="text-muted mt-3 pt-3 border-top">
+                    <i class="fa fa-info-circle"></i> Страница перезагрузится после подтверждения.
+                </div>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <button type="button" class="btn btn-warning px-5" id="btnImportSummaryOK">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+#importSummaryModal .modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+#importSummaryModal .modal-header {
+    padding: 2rem 2rem 1rem;
+}
+
+#importSummaryModal .modal-body {
+    padding: 1rem 2rem 2rem;
+}
+
+#importSummaryModal .modal-footer {
+    padding: 1rem 2rem 2rem;
+}
+
+#importSummaryModal .alert {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+#importSummaryModal .import-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+#importSummaryModal .import-item i {
+    width: 20px;
+    margin-right: 0.75rem;
+    text-align: center;
+}
+
+#importSummaryModal .import-item.success i {
+    color: #28a745;
+}
+
+#importSummaryModal .import-item.warning i {
+    color: #ffc107;
+}
+
+#importSummaryModal .import-item.sub-item {
+    padding-left: 2rem;
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+#importSummaryModal .btn-warning {
+    background: #ffc107;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #212529;
+    padding: 0.5rem 2.5rem;
+    transition: all 0.2s ease;
+}
+
+#importSummaryModal .btn-warning:hover {
+    background: #ffb300;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+    color: #212529;
+}
+
+#importSummaryModal .btn-warning:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    outline: none;
+}
+</style>

@@ -1,0 +1,87 @@
+<div class="modal fade" id="clasifyAppIntroModal" tabindex="-1" role="dialog" aria-labelledby="clasifyAppIntroModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content clasify-app-intro-modal">
+            <button type="button" class="clasify-close-btn" data-dismiss="modal" aria-label="Закрывать">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="modal-body p-0">
+                <div class="clasify-app-intro-shell" id="clasifyAppIntroShell">
+                    <div class="clasify-app-intro-logo-row">
+                        <span class="clasify-app-intro-logo-chip">
+                            <img src="images/clasify.png" alt="clasify" class="clasify-app-intro-logo">
+                        </span>
+                        <span class="clasify-app-intro-badge" id="clasifyAppIntroBadge">Перенос инвентаря</span>
+                    </div>
+
+                    <h3 class="clasify-app-intro-title" id="clasifyAppIntroModalLabel">
+                        Используйте свой инвентарь в claseify
+                    </h3>
+
+                    <p class="clasify-app-intro-copy" id="clasifyAppIntroCopy">
+                        Вы можете перенести сохраненные статьи из Classifieds-Enhanced в свою учетную запись clasify всего несколькими щелчками мыши.
+                        Это означает, что вам не нужно заново создавать инвентарь или копировать его вручную.
+                    </p>
+
+                    <div class="clasify-app-intro-inventory" id="clasifyAppIntroInventorySummary">
+                        <i class="bi bi-box-seam"></i>
+                        <div>
+                            <strong id="clasifyAppIntroInventoryCount">Инвентарь проверен...</strong>
+                            <span id="clasifyAppIntroInventoryHint">Будет перенесен только ваш инвентарь. Shopify, сообщения и бизнес-настройки не учитываются.</span>
+                        </div>
+                    </div>
+
+                    <ul class="clasify-app-intro-benefits">
+                        <li>
+                            <i class="bi bi-collection"></i>
+                            <span><strong>Проведите инвентаризацию</strong> - Перенос сохраненных статей, включая изображения.</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-files"></i>
+                            <span><strong>Без копии &amp; Вставить</strong> - Существующие данные перенимаются напрямую.</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-arrow-right-circle"></i>
+                            <span><strong>Продолжайте работать прямо сейчас</strong> - затем откройте и используйте свой инвентарь в claseify.</span>
+                        </li>
+                    </ul>
+
+                    <div class="clasify-app-intro-status d-none" id="clasifyAppIntroStatus" role="status" aria-live="polite">
+                        <div class="clasify-app-intro-status-row">
+                            <i class="bi bi-info-circle" id="clasifyAppIntroStatusIcon"></i>
+                            <div>
+                                <strong id="clasifyAppIntroStatusTitle">Готов к переносу</strong>
+                                <p id="clasifyAppIntroStatusText">Ваш инвентарь может быть передан непосредственно для классификации.</p>
+                            </div>
+                        </div>
+                        <div class="clasify-app-intro-progress d-none" id="clasifyAppIntroProgress">
+                            <div class="clasify-app-intro-progress-bar" id="clasifyAppIntroProgressBar"></div>
+                        </div>
+                        <small class="clasify-app-intro-progress-text" id="clasifyAppIntroProgressText"></small>
+                    </div>
+
+                    <div class="clasify-app-intro-actions">
+                        <button type="button" class="btn btn-clasify-sync clasify-app-intro-transfer-action" id="clasifyAppIntroTransferBtn">
+                            <i class="bi bi-cloud-upload mr-2"></i>
+                            Перенесите инвентарь сейчас
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary clasify-app-intro-secondary" id="clasifyAppIntroOpenAppBtn">
+                            Открыть приложение Clasify
+                            <i class="bi bi-arrow-up-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <div class="clasify-app-intro-footer">
+                        <label class="clasify-app-intro-skip" for="clasifyAppIntroDontShow">
+                            <input type="checkbox" id="clasifyAppIntroDontShow">
+                            Пропустить заметку в будущем
+                        </label>
+                        <button type="button" class="clasify-app-intro-later" data-dismiss="modal">
+                            Позже
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
