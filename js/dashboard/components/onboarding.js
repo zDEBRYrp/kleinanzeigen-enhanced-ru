@@ -71,11 +71,7 @@ class OnboardingModal{constructor(){this.modal=document.getElementById("onboardi
                         <li><i class="bi bi-check text-success mr-2"></i>Создание текстовых шаблонов</li>
                         <li><i class="bi bi-check text-success mr-2"></i>Ручной кросспостинг</li>
                     </ul>
-                    <p class="mt-3">
-                        <a href="https://kleinanzeigen-enhanced.de/preise" target="_blank" class="text-warning">
-                            <i class="bi bi-arrow-up-circle mr-1"></i>Разблокировать больше функций с лицензией
-                        </a>
-                    </p>
+
                 </div>
             `;else{const t=[];State.AdBulkEdit&&t.push('<li><i class="bi bi-check text-success mr-2"></i>Массовое редактирование</li>'),State.OneClickInsert&&t.push('<li><i class="bi bi-check text-success mr-2"></i>Реклама в 1 клик</li>'),State.Autoresponder&&t.push('<li><i class="bi bi-check text-success mr-2"></i>Автоответчик</li>'),State.Calendar&&t.push('<li><i class="bi bi-check text-success mr-2"></i>Календарь и планирование</li>'),State.Import&&t.push('<li><i class="bi bi-check text-success mr-2"></i>Функции импорта</li>'),State.Integrations&&t.push('<li><i class="bi bi-check text-success mr-2"></i>Интеграция магазина</li>'),n=`
                 <div class="onboarding-plan-info">
